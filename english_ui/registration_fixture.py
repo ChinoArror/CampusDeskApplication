@@ -435,20 +435,35 @@ class FixtureRegistrationRouter:
     exercise isolation. All other operations use the generic fixture provider.
     """
 
-    def __init__(self, fixtures=None, store=None, power=None, client_factory=None):
+    def __init__(self, fixtures=None, store=None, power=None, client_factory=None, service_clients=None):
         from pathlib import Path
         import os
         import tempfile
 
+        from activity_log import ActivityLog
         from app.selection.store import SelectionStore
         from desktop_ui.fixtures import FixtureTransport
         from live import LiveProvider
+        from student_contract import NEW_OPERATIONS, register_student_extension
+        from student_fixture import SyntheticServiceClients, live_page_rows, seed_activity
+        from student_services import PreferenceFile
+
+        register_student_extension()
+        self.student_operations = set(NEW_OPERATIONS)
 
         self.fixtures = fixtures or FixtureTransport()
         if store is None:
             root = os.environ.get("CAMPUS_DESK_OFFLINE_ROOT") or tempfile.mkdtemp(prefix="campus-desk-fixture-")
             store = SelectionStore(Path(root) / "fixture-registration.sqlite")
+        root = Path(getattr(store, "path", None) or tempfile.mkdtemp(prefix="campus-desk-fixture-")).parent
         self.store = store
+        # Live-only pages (Campus card, Exams, Check-ins) get synthetic rows in the generic fixtures (X06).
+        for page, rows in live_page_rows().items():
+            self.fixtures.rows.setdefault(page, rows)
+        self.services = service_clients or SyntheticServiceClients()
+        self.activity_log = ActivityLog(root / "fixture-activity.sqlite")
+        if self.activity_log.count("fixture-acct-1") == 0:
+            seed_activity(self.activity_log, "fixture-acct-1")
         self.power = power or RecordingPower()
         self.client_factory = client_factory or (lambda key: SyntheticSelectionClient(account=key))
         self.clients: dict[str, SyntheticSelectionClient] = {}
@@ -456,7 +471,9 @@ class FixtureRegistrationRouter:
 
         # The legacy conversion with a synthetic gateway host, so offline evidence shows no real gateway.
         self.provider = LiveProvider(None, selection_store=store, power=self.power,
-                                     webvpn=WebVpnCodec.legacy("webvpn.campus.test"))
+                                     webvpn=WebVpnCodec.legacy("webvpn.campus.test"),
+                                     activity_log=self.activity_log, service_clients=self.services,
+                                     preferences=PreferenceFile(root / "fixture-services.json"))
         self.provider.selection = self._client
         self.lock = threading.Lock()
 
@@ -485,7 +502,8 @@ class FixtureRegistrationRouter:
         return key
 
     def __call__(self, request):
-        if not request["operation"].startswith(REGISTRATION_PREFIXES):
+        operation = request["operation"]
+        if operation not in self.student_operations and not operation.startswith(REGISTRATION_PREFIXES):
             return self.fixtures(request)
         if request["operation"].startswith("webvpn."):
             return self.provider(request)  # Pure conversion: no profile or account involved.

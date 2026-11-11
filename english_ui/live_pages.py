@@ -6,6 +6,8 @@ from desktop_ui.gateway import CONTRACT, PAGES
 
 
 def register_live_pages():
+    if "card" in PAGES:
+        return  # Idempotent: the owner launcher and the student-services extension both call this.
     operations = CONTRACT["operations"]
     paging = operations["favorites.list"]
     record_id = {"type": "string", "minLength": 1}

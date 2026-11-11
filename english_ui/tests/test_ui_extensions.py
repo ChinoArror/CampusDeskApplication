@@ -358,15 +358,22 @@ class CatalogViewTest(UICase):
         catalog._reselect("ma210-1")
         catalog.send_action(spec(catalog, "registration.submit"), {"section_id": "ma210-1"},
                             catalog.selected(), "Submit").fire()
-        activity = self.open("activity") if False else None
         self.window.show_route("activity")
         activity = self.window.pages["activity"]
-        self.assertTrue(wait_for(lambda: activity.table.topLevelItemCount() > 0 and "Running" in
-                                 activity.table.topLevelItem(0).text(0), 3000))
+        view = activity.view
+
+        def first(status):
+            records = [item for item in view.items if item["feature_id"] == "enrollment"]
+            return bool(records) and records[0]["status"] == status
+
+        # The unified log shows the write while it runs (refreshed without the provider lock), then its outcome.
+        self.assertTrue(wait_for(lambda: first("Running"), 3000))
         settle(self.window, 8000)
-        self.assertTrue(wait_for(lambda: "Completed" in activity.table.topLevelItem(0).text(0), 6000))
-        stages = [activity.table.topLevelItem(0).child(index).text(0)
-                  for index in range(activity.table.topLevelItem(0).childCount())]
+        self.assertTrue(wait_for(lambda: first("Completed"), 6000))
+        row = next(index for index, item in enumerate(view.items) if item["feature_id"] == "enrollment")
+        view.table.selectRow(row)
+        self.assertTrue(wait_for(lambda: view.stages.rowCount() > 0, 3000))
+        stages = [view.stages.item(index, 0).text() for index in range(view.stages.rowCount())]
         self.assertIn("Exact verification", stages)
 
 

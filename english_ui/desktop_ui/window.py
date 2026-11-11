@@ -4,6 +4,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from PyQt5.QtCore import QLocale, QObject, QRunnable, QThreadPool, QTimer, Qt, pyqtSignal
+from PyQt5 import sip
 from PyQt5.QtGui import QCursor, QKeySequence
 from PyQt5.QtWidgets import (
     QApplication, QFrame, QHBoxLayout, QLabel, QMenu, QShortcut, QStackedWidget, QVBoxLayout, QWidget,
@@ -22,6 +23,20 @@ from .theme import apply_theme, polish_controls
 from .views import WorkspacePage
 from .webvpn_page import WebVpnPage
 from .workflow_editor import WorkflowPage
+from .activity_page import ActivityPage
+from .facilities_page import FacilitiesPage
+from .library_page import LibraryPage
+from .notices_page import NoticePoller, NoticesPage
+from .rooms_page import RoomsPage
+from .service_pages import CardPage, FitnessPage, ProfilePage, WalletPage
+from .watch_page import WatchPage
+
+# Redesigned pages and the operation each one needs from the provider (student-services-1.0).
+SERVICE_PAGES = {"profile": (ProfilePage, "profile.get"), "wallet": (WalletPage, "wallet.transactions"),
+                 "card": (CardPage, "wallet.summary"), "facilities": (FacilitiesPage, "facilities.venues"),
+                 "library": (LibraryPage, "library.campuses"), "rooms": (RoomsPage, "rooms.day"),
+                 "fitness": (FitnessPage, "fitness.report"), "notices": (NoticesPage, "notices.feed"),
+                 "activity": (ActivityPage, "activity.records"), "watchlist": (WatchPage, "watchlist.status")}
 from .widgets import NavList, refresh_field_icons
 
 
@@ -167,6 +182,8 @@ class Workspace(WorkspaceWindow):
         configure_title_bar(self, shell)
         # No status bar: page messages appear as notices, so an empty bar would only add a strip at the bottom.
         self.notices = NotificationHost(root)
+        self.all_logs = None
+        self.notice_poller = None
         self.save_timer = QTimer(self)
         self.save_timer.setSingleShot(True)
         self.save_timer.timeout.connect(self._save_appearance)
@@ -181,6 +198,9 @@ class Workspace(WorkspaceWindow):
         QShortcut(QKeySequence("Ctrl+B"), self, self.toggle_sidebar)
         self._fit_rail()
         self.show_route(initial_route)
+        if "notices.feed" in CONTRACT["operations"] and self.offers_services():
+            self.notice_poller = NoticePoller(self)  # Background notice checks at the chosen interval (N02).
+            self.notice_poller.start()
 
     def toggle_sidebar(self):
         """Collapse or expand the rail on the next paint; no theme work is involved (U04)."""
@@ -245,7 +265,13 @@ class Workspace(WorkspaceWindow):
             if key not in self.pages:
                 # S13: the registration queue is edited as a workflow graph when the provider offers it.
                 editor = key == "queue" and "workflow.list" in CONTRACT["operations"] and self.offers_workflows()
-                self.pages[key] = WorkflowPage(self, key) if editor else WorkspacePage(self, key)
+                service = SERVICE_PAGES.get(key)
+                if editor:
+                    self.pages[key] = WorkflowPage(self, key)
+                elif service and service[1] in CONTRACT["operations"] and self.offers_services(key):
+                    self.pages[key] = service[0](self) if key != "watchlist" else service[0](self, key)
+                else:
+                    self.pages[key] = WorkspacePage(self, key)
                 self.stack.addWidget(self.pages[key])
             page = self.pages[key]
         else:
@@ -269,6 +295,18 @@ class Workspace(WorkspaceWindow):
             crossfade(self.stack, change, Motion.FAST)
         else:
             change()
+
+    def offers_services(self, key=None):
+        """True when the provider implements the shared student-service, activity and watch-status operations."""
+        transport = self.gateway.transport
+        provider = getattr(transport, "provider", transport)
+        if getattr(provider, "services", None) is None:
+            return False
+        return key != "watchlist" or getattr(provider, "automation", None) is not None
+
+    def notice_settings_changed(self):
+        if self.notice_poller is not None:
+            self.notice_poller.reset()
 
     def offers_workflows(self):
         """True when the provider behind the gateway implements the S13 workflow operations."""
@@ -308,6 +346,12 @@ class Workspace(WorkspaceWindow):
                 page.status.setText("")
                 page.banner.clear()
         self.home.generation += 1
+        if self.all_logs is not None:
+            self.all_logs.view.clear()  # Another account's history never stays on screen.
+            if self.all_logs.isVisible():
+                self.all_logs.view.search_now()
+        if self.notice_poller is not None:
+            self.notice_poller.reset()
 
     # ----- provider calls -------------------------------------------------
 
@@ -452,6 +496,25 @@ class Workspace(WorkspaceWindow):
             "error.workflow_not_paused": "This run is not paused.",
             "error.webvpn": "{message}",
             "error.provider_shape": "The service returned data in an unexpected format.",
+            # student-services-1.0
+            "error.acknowledge_required": "Confirm the action before it is sent.",
+            "error.activity_range": "Choose a start time before the end time.",
+            "error.wallet_range": "Choose a From date on or before the To date.",
+            "error.venue_slot": "One of the selected slots is no longer available. Refresh and choose again.",
+            "error.venue_limit": "This venue allows up to {limit} slots per booking.",
+            "error.venue_order": "This order cannot be cancelled in its current state.",
+            "error.venue_captcha": "The venue's verification step failed three times. Try again shortly.",
+            "error.venue_uncertain": "The booking result is not confirmed ({detail}). Check My orders before trying "
+                                     "again.",
+            "error.venue_not_applied": "The booking did not appear in My orders, so it was not made ({detail}).",
+            "error.library_change_seat": "You already have a booking. Use Change to this seat instead.",
+            "error.library_no_booking": "There is no current booking to change.",
+            "error.library_swap_failed": "The seat change did not take effect; you still have seat {kept}. {message}",
+            "error.library_action_unavailable": "Your booking no longer offers this action. It has been refreshed.",
+            "error.rooms_building": "Choose at least one building.",
+            "error.rooms_snapshot": "Search again before exporting; the earlier result is no longer available.",
+            "error.room_period": "Choose periods from 1 to 11 with the last at or after the first.",
+            "error.notice_missing": "This notice is no longer in the list. Refresh the notices.",
         }
         return self.tr_text(error.message_key, defaults.get(error.message_key,
                             self.tr_text("error.generic", "The action could not be completed.")), **error.message_args)
@@ -475,7 +538,16 @@ class Workspace(WorkspaceWindow):
                                                 "still verified.",
                     "result.workflow_late_start": "Late start approved. The run starts now.",
                     "result.workflow_resumed": "Resumed. Run state: {state}.",
-                    "result.workflow_rematched": "Matched the section in the current round."}
+                    "result.workflow_rematched": "Matched the section in the current round.",
+                    "result.venue_booked": "{count} slot(s) booked, ¥{amount}. Pay from My orders or the Pay "
+                                           "button.",
+                    "result.venue_reconciled": "Order {order} was found in My orders after an unclear response.",
+                    "result.venue_cancelled": "Order {order} is cancelled, confirmed in the order list.",
+                    "result.library_booked": "Seat {seat} is booked, confirmed in My booking.",
+                    "result.library_swapped": "Your booking is now seat {seat}, confirmed in My booking.",
+                    "result.library_action": "Done: {action}. Booking status: {state}.",
+                    "result.notices_saved": "Notice subscriptions saved.",
+                    "result.notice_opened": "Opening the original notice."}
         key = result["message_key"]
         return self.tr_text(key, defaults.get(key, self.tr_text("result.completed", "Action completed.")),
                             **result["message_args"])
@@ -564,6 +636,8 @@ class Workspace(WorkspaceWindow):
         refresh_field_icons(self)
         self._fit_rail(force=True)
         self.notices.refresh_theme()
+        if self.all_logs is not None:
+            self.all_logs.refresh_theme()
         visible = self.current_page()
         for key, view in (*self.pages.items(), ("home", self.home), ("settings", self.settings)):
             if view is visible:
@@ -612,4 +686,6 @@ class Workspace(WorkspaceWindow):
             self.hide()
         else:
             self.cancel_deferred(self.tr_text("notice.cancelled_quit", "Cancelled because Campus Desk closed."))
+            if self.all_logs is not None and not sip.isdeleted(self.all_logs):
+                self.all_logs.close()
             super().closeEvent(event)

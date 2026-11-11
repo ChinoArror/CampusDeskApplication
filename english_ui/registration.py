@@ -63,7 +63,9 @@ STAGE_NAMES = {
 START_PHASES = {"rush_started": "queue", "target_started": "watch"}
 END_PHASES = {"rush_finished", "rush_needs_review", "watch_result"}
 # Frequent bookkeeping events that are not part of a write run.
-IGNORED_PHASES = {"watch_scan", "rush_waiting_open", "watch_waiting_open"}
+# Scan outcomes are separate top-level records in the unified activity log (A01), not journal runs.
+IGNORED_PHASES = {"watch_scan", "rush_waiting_open", "watch_waiting_open", "watch_scan_result", "watch_blocked",
+                  "watch_expired", "watch_paused", "scheduler_restarted"}
 TERMINAL_RESULTS = {"selected": "Completed", "already_selected": "Completed", "rejected": "Rejected",
                     "failed": "Failed", "uncertain": "Needs review", "timeout": "Needs review",
                     "cancelled": "Cancelled", "withdrawn": "Completed", "already_absent": "Completed"}
@@ -143,6 +145,9 @@ class ActivityJournal:
         self.order: list[str] = []
         self.local = threading.local()
         self.loaded_scope = None
+        # Bridges to the unified activity log: a pending record at start, the terminal record once at finish.
+        self.on_start: Callable[[dict[str, Any]], None] | None = None
+        self.on_finish: Callable[[dict[str, Any]], None] | None = None
 
     def _load(self):
         scope = self.scope()
@@ -166,6 +171,11 @@ class ActivityJournal:
             self.runs[run_id] = run
             self.order.append(run_id)
         self.local.run_id = run_id
+        if self.on_start is not None:
+            try:
+                self.on_start(json.loads(json.dumps(run)))
+            except Exception:  # noqa: BLE001 - the journal must keep working if the log is unavailable.
+                pass
         return run_id
 
     def current(self) -> str | None:
@@ -222,6 +232,11 @@ class ActivityJournal:
             snapshot = json.loads(json.dumps(run))
         if getattr(self.local, "run_id", None) == run_id:
             self.local.run_id = None
+        if self.on_finish is not None:
+            try:
+                self.on_finish(snapshot)
+            except Exception:  # noqa: BLE001
+                pass
         scope = run.get("scope")
         if self.store is not None and scope:
             self.store.put(scope[0], scope[1], "run", run_id, snapshot)

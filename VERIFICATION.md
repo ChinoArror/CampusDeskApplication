@@ -10,6 +10,151 @@ Result values follow CHECKPOINT.md:
 
 In fixture mode every write is a **mocked write** to `SyntheticSelectionClient`. A **production write** happens only in the owner's live launcher, through the same `RegistrationService` and executor code.
 
+## Delivery of 2026-11-11 (afternoon): vacancy watch, unified activity and student services
+
+This section reports the handoff in `2026-11-11-1500/` (REVIEW.md, CHECKLIST.md, API_AND_DATA_CONTRACT.md, AGENT_HANDOFF.md). Each checklist ID is reported separately below.
+
+All evidence is offline: synthetic data, mocked transports and temporary stores. No service was contacted and no login was made. No owner screenshot, portrait or response was used. The live checks are listed under "Owner-only verification", items 15 to 22.
+
+**Composition.** One adapter, `english_ui/student_services.py`, and one set of pages serve both modes:
+
+- **Offline (`run.py`):** fixture router → `LiveProvider` → `StudentServices` → `student_fixture.SyntheticServiceClients`. These synthetic clients return the production dataclasses built from `english_ui/fixtures/student_services.json`.
+- **Owner (`run_live.py --owner-live`):** `compose_window` → `LiveProvider` → `StudentServices` → `LiveServiceClients`. These are the existing clients on the account's sessions, keeping their CAS/WebVPN routing and headers.
+- **Same pages:** `test_same_page_arrangement_in_the_owner_composition` builds the owner window around the synthetic provider and checks that every redesigned page is the same class.
+
+**Contract.** The extension `student-services-1.0` (`english_ui/student_contract.py`) only adds operations, so 1.0 and registration-1.1 callers keep working:
+
+| Area | New operations |
+|---|---|
+| Activity and watch | `activity.records`, `activity.detail`, `activity.sources`, `watchlist.status` |
+| Profile and card | `profile.get`, `profile.photo`, `wallet.summary`, `wallet.transactions` |
+| Facilities | `facilities.venues`, `slots`, `book`, `orders`, `order_cancel` |
+| Library | `library.campuses`, `floor`, `layout`, `image`, `bookings`, `book`, `swap`, `action` |
+| Rooms | `rooms.campuses`, `day`, `range`, `export` |
+| Fitness | `fitness.years`, `report` |
+| Notices | `notices.sources`, `update_subscriptions`, `feed`, `detail`, `open`, `set_read` |
+
+The proposed `activity.list` record feed is served as `activity.records`, because `activity.list` still carries the 1.0 stage rows used by existing callers. The field mapping, with measured, inferred and synthetic structure kept separate, is in `STUDENT_SERVICES_MAPPING.md`.
+
+**Suite.** `python -B check.py` runs **238 tests, all passing** (about 100 s). The new modules are:
+
+- `english_ui/tests/test_watch_activity.py`: 21 tests (W01–W07, A01–A07).
+- `english_ui/tests/test_student_services.py`: 17 tests (production clients over mocked HTTP, client-model mapping, scenarios).
+- `english_ui/tests/test_service_pages.py`: 11 tests (the pages in the real window, and the owner composition).
+
+One existing test, `test_activity_tree_updates_while_a_write_runs`, now reads the unified Execution activity page. It still checks Running during a write, then Completed, and the "Exact verification" stage.
+
+**Screenshots.** `outputs/evidence/services/` holds 78 renders of the app's own window: desktop 1280×820 and compact 760×600, light and dark, on the native platform. No screen grab was used. `python -B english_ui\tools\capture_services.py outputs\evidence\services` regenerates them.
+
+### W: Vacancy watch
+
+| ID | Result | UI entry | Source | Offline evidence | Remaining |
+|---|---|---|---|---|---|
+| W01 | **Pass** | Registration → Vacancy watch; Execution activity | `app/selection/scheduler.py` `_scan_watch` (due times anchored to the schedule, one `watch_scan_result` per scan); `live.py` `_scan_record` | `test_w01_180_seconds_at_15_seconds_records_twelve_full_scans`: fake time, 15 s interval, 180 s run, 12 stored scans at t = 0, 15, …, 165, each "No vacancy" with 40 of 40 seats. Boundary policy: a scan due exactly at t = 180 belongs to the next window and is not counted. | Wall-clock run on the owner's machine (item 15) |
+| W02 | **Pass** | Scheduler band on Vacancy watch | `SelectionScheduler.heartbeat_at`, `alive()`; `automation.watch_status`; `watch_page.py` | `test_w02_failed_read_moves_last_attempt_but_not_last_success`; `test_w03…` (stopped without a scheduler); `test_w04…` (stalled after the thread dies). The band shows the heartbeat age and warns when it is late. | — |
+| W03 | **Pass** | Columns State, Last attempt, Last success, Next scan, Observed interval, Seats | `automation.watch_status` (status envelope); `watchlist.list` rows enriched with it | `test_w03_status_envelope_fields_and_states`: every contract field, offsets on every timestamp, next scan = last + 15 s. `*-watch-status.png` | — |
+| W04 | **Pass** | Band: "Restarted n times" | `automation._start` replaces a dead scheduler, reconciles open writes first, and installs a write guard | `test_w04_dead_scheduler_is_restarted_and_reconciles_before_writing`: the pending write is resolved as not applied, never replayed. `test_w04_pending_write_blocks_a_vacancy_write` | — |
+| W05 | **Pass** | State and reason on each row | `_auth_pause` (blocked reason, backoff); `SerializedScheduler.tick` (lock wait); `_pause_scope` (round change) | `test_w05_auth_loss_backoff_and_visible_reason`; `test_w05_provider_lock_wait_delays_the_scan_and_says_why` (the record says "scan delayed: provider lock held by another operation"); `test_w05_round_change_pauses_every_rule` | Real sign-in loss (item 15) |
+| W06 | **Pass** | — | `vacancy_state` (string, number or boolean flags; full counts win; otherwise unknown, never open) | `test_w06_fullness_normalization` (13 cases); `test_w06_lost_vacancy_race_keeps_watching` (one rejected write, then watching resumes); `test_w06_vacancy_enrolls_once_and_verifies_exact_section` | Live wire values of the full flag (item 15) |
+| W07 | **Pass** | — | The scheduler thread is independent of pages and the tray; expiry and power handling | `test_w07_expiry_disables_the_rule_and_releases_keep_awake`; `test_a04_a05…` (navigating and closing All logs leave automation in place) | Tray close and restart on the owner's machine (item 15) |
+
+### A: Unified Execution activity
+
+| ID | Result | UI entry | Source | Offline evidence |
+|---|---|---|---|---|
+| A01 | **Pass** | Registration → Execution activity | `activity_log.py`; scan records from `report_selection`; journal bridge `_journal_record` (outcome taken from stages) | `test_w01…`, `test_w02…` (full and failed scans are stored); `test_a01_manual_enrollment_run_has_stages_and_verification`; `test_w06_lost_vacancy_race…` (a rejected write is stored as Rejected) |
+| A02 | **Pass** | Feature column, Features filter, detail heading | `SOURCES` (17 features) and `OPERATION_FEATURES`; `OperationRecorder` wraps every provider operation; `describe()` builds readable targets | `test_a02_sources_cover_features_and_reads_are_recorded_with_labels` |
+| A03 | **Pass** | Features, time range, search, Reset | `ActivityLog.query` (SQL predicates before `LIMIT`; `from_at` inclusive, `to_at` exclusive) | `test_a03_predicates_apply_before_the_limit` (fitness 20 of 123; failed 11; ranges add up to 123; reversed range and malformed cursor are rejected) |
+| A04 | **Pass** | Latest 50, Newer/Older | Opaque (started, record_id) cursor | `test_a04_default_fifty_with_stable_paging_over_123_records` (50 + 50 + 23; a record arriving mid-paging neither shifts nor repeats a page); `test_a04_a05…` in the window |
+| A05 | **Pass** | All logs button | `AllLogsWindow`: frameless top-level window, its own filters, lazy "Load more" | `test_a04_a05_activity_default_fifty_filters_and_all_logs_window`; `*-all-logs-window.png` |
+| A06 | **Pass** | Record details: IDs, scope, timestamps, transport and business outcome, message, stages, children | Journal stages copied as child phases; scans keep their capacity read | `test_a06_parent_child_links_and_stages`; the W01 stage check |
+| A07 | **Pass** | Footer: earliest retained record and retention policy | Per-call SQLite file `campus-desk-activity.sqlite`; 90 days or 20,000 records per account; `redact()` | `test_a07_redaction_terminal_once_reopen_and_retention` (tokens, passwords, cookies, signed link queries, OTP and long digit runs never stored or searchable; a terminal outcome is written once; reopen; prune); `test_a07_logs_stay_readable_while_the_provider_lock_is_held` |
+
+### P: Student profile
+
+| ID | Result | Source | Offline evidence | Remaining |
+|---|---|---|---|---|
+| P01 | **Pass** | `StudentServices.profile` and `photo` (the photo address stays in the provider; the page gets an opaque reference) | `test_p01_profile_fields_roles_and_authenticated_photo` (the real `HelloProfile` over mocked HTTP; photo fetched with the authenticated session); `*-profile.png` (generated placeholder, never a portrait) | Real photo display (item 16) |
+| P02 | **Pass** | Separate `class_teacher` and `counselor` objects; Copy and Call use the card's own number | `test_p01…`; `test_p01_p03_profile_photo_roles_and_account_switch` (copies the counselor's number) | — |
+| P03 | **Pass** | Null fields with `missing[]`; photo states; account change clears the page | `test_p03_missing_photo_and_empty_fields_are_null`; `test_p03_photo_unavailable_and_service_error`; the window test checks that clearing works | — |
+
+### C: Campus card and wallet
+
+| ID | Result | Source | Offline evidence | Remaining |
+|---|---|---|---|---|
+| C01 | **Pass** | `wallet.summary` reuses `get_card_info`, shared by Campus card and Wallet; date controls and server count | `test_c01_c03_card_summary_and_every_transaction_page`; `test_c01_c03_wallet_summary_paging_and_card_link`; `*-wallet.png`, `*-card.png` | The card and wallet reads failed in the structural sample; the live shape needs confirming (item 17) |
+| C02 | **Pass** | Integer cents, signed amounts, balance-after, raw time kept | Mocked turnover with expense and recharge; client-model mapping test | Item 17 |
+| C03 | **Pass** | Server paging; a search reads every page of the range and states its scope | 143 records over pages of 50, 50 and 43; the search reads 2 pages of 80 and reports "Searched all 143" | Item 17 |
+
+### V: Facilities
+
+| ID | Result | Source | Offline evidence | Remaining |
+|---|---|---|---|---|
+| V01 | **Pass** | Full directory (every page of 8), address, rules, dates | `test_v01_v04…` (23 venues over 3 mocked pages); `*-facilities-selection.png` | — |
+| V02 | **Pass** | Court-by-time matrix from available and locked stock; selection within `max_slots` | `test_v02_v04_matrix_selection_limit_booking_and_orders`; `test_v02_v05…` | — |
+| V03 | **Pass** offline; owner verification pending | Exact `area_id`/`stock_id` pairs, amount, limit; the existing slider solver in live | `test_v02_v05…` (limit, fresh availability, race rejection) | The live booking and verification step is a real write (item 18) |
+| V04 | **Pass** | My orders, details, `allowed_actions`, explicit Pay, cancel verified against the order list | `test_v01_v04…` (mocked cancel and verification); `*-facilities-orders.png` | Item 18 |
+| V05 | **Pass** | A lost booking response is looked up in My orders before reporting; cancellation is confirmed by the list | `test_v02_v05_booking_limits_race_reconcile_and_cancel` | — |
+
+### L: Library
+
+| ID | Result | Source | Offline evidence | Remaining |
+|---|---|---|---|---|
+| L01 | **Pass** | Floor cards grouped by campus, floor map with area hotspots, area map, breadcrumb and Back | `test_l01_l04…`; `*-library-floors.png`, `*-library-floor-map.png` | — |
+| L02 | **Pass** | Base image and layers; positions in base-image pixels; the view scales image and hit boxes together; zoom, pan and fit; all states | `test_l01_l05…` over mocked HTTP (all five codes, back hotspot dropped, natural image size); a window test shows a hit box twice as wide at 2× zoom; `*-library-area-zoomed.png` | Real image variants (item 19) |
+| L03 | **Pass** | Area counts; the area is read again before booking | Count tests; `book_seat` re-reads the layout first | — |
+| L04 | **Pass** | Explicit Change seat (`library.swap`), verified against `get_my_booking`; a failure reports the seat kept | `test_l03_l06…` (the failed change keeps S003; a later change verifies S001) | Real seat change (item 19) |
+| L05 | **Pass** | Booking actions limited to the links the current booking offers | Mocked `/my/` page, with only leave and cancel offered; Check in rejected when not offered | Item 19 |
+| L06 | **Pass** offline; owner verification pending | Campus change through the existing form (fresh CSRF token, email and phone resent as given), confirmed by reading the campus again | `test_l01_l05…` (the posted token comes from the form; the switch is confirmed); contact values are never logged | Real campus change (item 19) |
+
+### R: Room finder
+
+| ID | Result | Source | Offline evidence | Remaining |
+|---|---|---|---|---|
+| R01 | **Pass** | Campus and multi-building selectors from the dictionaries; building lists per campus from the client constant | `test_r01_r05…`; `*-rooms-day-partial-failure.png` | Live dictionary names (item 20) |
+| R02 | **Pass** | One read per period (1–11) per building; up to 4 at a time; break labels | Mocked reads (11 single-period reads with pageSize 500); synthetic matrix of 13 rooms | — |
+| R03 | **Pass** | `rooms.range` for continuous periods; last settings saved and restored | `test_r01_r05…` (the last query is restored); `*-rooms-range.png` | — |
+| R04 | **Pass** | The page draws the whole matrix with its query heading into a PNG; `rooms.export` validates the snapshot | `test_r02_r04_day_matrix_and_full_image_export`; `light/dark-desktop-rooms-export.png` | — |
+| R05 | **Pass** | A failed period read shows as Unknown; occupied only when a complete read omits a known room; cached results labeled; Read again forces a fresh read | `test_r02_r05…` (mocked HTTP error → unknown); `test_r01_r05…` (cache and force_refresh) | — |
+| R06 | **Pass** (audit) | Direct reads only. The legacy proxy ("Cloudflare") mode is **not wired**: its endpoints exist only in the legacy UI source and have not been verified, so nothing calls them. | This entry and `STUDENT_SERVICES_MAPPING.md` | Owner decision on proxy mode (item 20) |
+
+### F: Fitness
+
+| ID | Result | Source | Offline evidence | Remaining |
+|---|---|---|---|---|
+| F01 | **Pass** | Year selector from `get_years` | `test_f01_f02…` (mocked); `*-fitness.png` | — |
+| F02 | **Pass** for every field the client provides | Fractional scores (89.5), summary, grade, not-tested state; the 1.0 `fitness.list` no longer drops fractions or non-numeric scores | `test_f01_f02…` (mocked: 89.5, 88.5, empty → not tested); `test_f02_decimal_scores_also_kept_by_the_1_0_rows` | The client returns no measured values or units. Those fields come only from the synthetic fixture; in production the page says the service returns scores and grades only. Their wire keys are unconfirmed (item 21). |
+
+### N: Notices
+
+| ID | Result | Source | Offline evidence | Remaining |
+|---|---|---|---|---|
+| N01 | **Pass** | Source list from the registry; every followed source is read | `test_n01_n03…` (three sources, one not followed) | Live crawlers (item 22) |
+| N02 | **Pass** | Subscriptions and title rules, polling interval, notification switch, read state persisted per account; `NoticePoller` in the window | `test_n01_n03…` (rules, settings and read state survive a new provider); `test_n02_n03…` (read toggle) | Polling notices appear inside the app; tray forwarding is not wired for notices |
+| N03 | **Pass** | Detail without the link; the original link only through an explicit `notices.open`; a failing source is reported with Try again while the others stay readable | `test_n01_n03…`; `test_n02_n03_notice_read_toggle_and_explicit_open`; `*-notices-source-error.png` | — |
+
+### X: Cross-cutting
+
+| ID | Result | Evidence |
+|---|---|---|
+| X01 | **Pass** | English labels this app owns; upstream strings (venue names, area labels, notice titles, error messages) pass through unchanged; the current theme tokens in light and dark |
+| X02 | **Pass** | Every new operation has a contract entry and a fixture answer (`test_x02…`); the 1.0 operations are unchanged and the existing suite passes |
+| X03 | **Pass** | 78 native renders in `outputs/evidence/services/` (desktop and compact, light and dark) |
+| X04 | **Pass** | Owner-only items 15–22 below, with reads and writes separated |
+| X05 | **Pass** | This section |
+| X06 | **Pass** | The live-only pages (Campus card, Exams, Check-in history) are registered in the offline composition and have synthetic rows; `test_x01_x06…` opens Campus card; `*-card.png` |
+
+**Visual review.**
+
+- **First pass**, on desktop and compact in both themes:
+  - Selected court cells in dark mode were unreadable, because the table stylesheet overrides per-cell backgrounds. They now show a bold accent "✓ Selected".
+  - In compact mode the library map was squeezed and the booking buttons overlapped. The booking panel now scrolls, and the map keeps most of the height.
+  - The room-name column collapsed in compact mode; it now has a minimum width.
+  - The activity detail listed not-applicable fields as "Not provided"; they are now omitted.
+  - Image layer loads cluttered the log; they are no longer recorded as operations.
+- **Second pass**, after recapture: no clipped controls or overlapping text, readable states in both themes, and the export image includes every row.
+- **About the all-caps text in earlier screenshots:** those renders came from the headless offscreen mode, which substitutes the font. They were never evidence; every delivered image uses the native platform.
+
 ## Follow-up of 2026-11-11: owner feedback on the delivery
 
 All of this was tested offline with synthetic data. No live session was started, and the owner entry point was not run.
@@ -356,3 +501,11 @@ These are separate from the offline results above. Use OWNER_TEST.md to launch.
 12. WebVPN (VPN-01): generate the WebVPN address for one campus page you use, choose Open, and confirm it loads through the gateway. Decode one address copied from the browser.
 13. Account settings (UI-11): check the credentials explanation against your storage setting, and change the keep-alive interval once.
 14. Owner window (follow-up): on your own display, confirm the window opens fully on screen with no strip at the bottom. Open Catalog → Filters for a category with many filters and check that every row shows without a scroll bar. In Registration queue, toggle the retry switch on a connected Try node; this edits a draft only and sends nothing.
+15. Vacancy watch (W01, W05-W07): arm one 15-second rule on a full section for three minutes, and compare the stored scans in Execution activity with the clock. Sign out once to see the reason and the backoff. Close to the tray and reopen, and restart the app, checking that scanning resumes without a duplicate write. Note how the service sends the full flag.
+16. Profile (P01): check every field and both adviser cards against the official profile, and that the photo loads. The photo is fetched with your session and is not saved.
+17. Campus card and wallet (C01-C03): these reads failed during structural sampling. Open Campus card and Campus wallet, compare the balance, unsettled amount, card status, transaction count, signs and cents with the official card page, and page past 50 records.
+18. Facilities (V03, V04), a separately authorized write: book one low-cost slot, confirm the order appears in My orders, open Pay only if you intend to pay, then cancel and check the order list.
+19. Library (L02, L04-L06), separately authorized writes: open a floor and an area and check that seat positions line up with the image at several zoom levels. Then try in order: book a seat, change seat, a booking action the page offers, and a campus change. Confirm your contact details are unchanged afterwards.
+20. Room finder (R01, R06): check that the campus and building names and a day matrix match the official free-room query for one building. Decide whether the legacy proxy mode should be assessed; it is not wired.
+21. Fitness (F02): check that scores with fractions and untested items match the official report, and note whether the report response contains measured values. Their keys are unconfirmed, so they are not shown.
+22. Notices (N01-N03): follow two sources, check that titles and dates match each source, open one notice explicitly, and let one polling interval pass.

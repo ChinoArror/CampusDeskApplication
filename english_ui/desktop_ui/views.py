@@ -1741,9 +1741,12 @@ class WorkspacePage(QWidget):
             header.setSectionResizeMode(column, QHeaderView.Interactive if column else QHeaderView.Stretch)
 
     def _live_refresh(self, generation):
-        """Re-read progress while a run is active; a newer request or a hidden page stops it."""
-        if generation != self.generation or self.loading or not self.isVisible():
-            return
+        """Re-read progress while a run is active; a newer request, a hidden or a closed page stops it."""
+        try:
+            if generation != self.generation or self.loading or not self.isVisible():
+                return
+        except RuntimeError:
+            return  # The window was closed before the timer fired.
         self.fetch(self.cursor)
 
     # ----- catalog context, selectors, history and presets ---------------

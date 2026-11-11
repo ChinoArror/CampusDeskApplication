@@ -21,6 +21,7 @@ from desktop_ui.views import default_query
 from desktop_ui.window import Workspace, place_on_screen
 from live_pages import register_live_pages
 from registration_contract import register_registration_extension
+from student_contract import register_student_extension
 
 
 def account_vault(window, provider):
@@ -162,6 +163,7 @@ def compose_window(provider, prompts, appearance, appearance_path, initial_route
 def main():
     register_live_pages()
     register_registration_extension()
+    register_student_extension()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--page", default="accounts", choices=("home", "registration", "settings", "webvpn", *PAGES))
     parser.add_argument("--postgraduate", action="store_true")

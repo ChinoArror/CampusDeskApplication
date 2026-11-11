@@ -1,0 +1,2745 @@
+{
+  "provenance": "Independently generated English values. Observed type structures are recorded separately. No original identity, photos, cookies, tokens or source images are included.",
+  "profile": {
+    "name": "Alex Morgan",
+    "student_no": "SYN-1042",
+    "sex": "Female",
+    "birthdate": "2007-04-18",
+    "grade": "2026",
+    "campus": "Central Campus",
+    "academy": "North Residential College",
+    "department": "School of Engineering",
+    "major": "Computer Engineering",
+    "class_name": "Engineering 26-A",
+    "schooling_len": "4",
+    "enter_school_date": "2026-09-01",
+    "card_id": "SYN-CARD-42",
+    "picture_url": "fixture://profile/avatar-placeholder",
+    "class_teacher": "Jordan Lee",
+    "class_teacher_phone": "+1-555-0101",
+    "counselor": "Casey Taylor",
+    "counselor_phone": "+1-555-0102",
+    "counselor_office": "Student Center / Room 204"
+  },
+  "card": {
+    "name": "Alex Morgan",
+    "balance_cents": 8642,
+    "pending_amount_cents": 125,
+    "expire_date": "2030-08-31",
+    "card_type": "Student Card",
+    "lost": false,
+    "frozen": false,
+    "student_no": "SYN-1042",
+    "account": "SYN-CARD-42"
+  },
+  "wallet": {
+    "total": 143,
+    "transactions": [
+      {
+        "id": "TXN-SYN-001",
+        "time": "2026-11-02 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1251,
+        "balance_cents": 8641,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-002",
+        "time": "2026-11-03 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8640,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-003",
+        "time": "2026-11-04 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1253,
+        "balance_cents": 8639,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-004",
+        "time": "2026-11-05 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1254,
+        "balance_cents": 8638,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-005",
+        "time": "2026-11-06 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8637,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-006",
+        "time": "2026-11-07 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1256,
+        "balance_cents": 8636,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-007",
+        "time": "2026-11-08 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1257,
+        "balance_cents": 8635,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-008",
+        "time": "2026-11-09 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8634,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-009",
+        "time": "2026-11-10 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1259,
+        "balance_cents": 8633,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-010",
+        "time": "2026-11-01 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1260,
+        "balance_cents": 8632,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-011",
+        "time": "2026-11-02 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8631,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-012",
+        "time": "2026-11-03 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1262,
+        "balance_cents": 8630,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-013",
+        "time": "2026-11-04 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1263,
+        "balance_cents": 8629,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-014",
+        "time": "2026-11-05 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8628,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-015",
+        "time": "2026-11-06 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1265,
+        "balance_cents": 8627,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-016",
+        "time": "2026-11-07 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1266,
+        "balance_cents": 8626,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-017",
+        "time": "2026-11-08 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8625,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-018",
+        "time": "2026-11-09 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1268,
+        "balance_cents": 8624,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-019",
+        "time": "2026-11-10 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1269,
+        "balance_cents": 8623,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-020",
+        "time": "2026-11-01 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8622,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-021",
+        "time": "2026-11-02 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1271,
+        "balance_cents": 8621,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-022",
+        "time": "2026-11-03 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1272,
+        "balance_cents": 8620,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-023",
+        "time": "2026-11-04 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8619,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-024",
+        "time": "2026-11-05 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1274,
+        "balance_cents": 8618,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-025",
+        "time": "2026-11-06 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1275,
+        "balance_cents": 8617,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-026",
+        "time": "2026-11-07 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8616,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-027",
+        "time": "2026-11-08 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1277,
+        "balance_cents": 8615,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-028",
+        "time": "2026-11-09 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1278,
+        "balance_cents": 8614,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-029",
+        "time": "2026-11-10 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8613,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-030",
+        "time": "2026-11-01 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1280,
+        "balance_cents": 8612,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-031",
+        "time": "2026-11-02 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1281,
+        "balance_cents": 8611,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-032",
+        "time": "2026-11-03 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8610,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-033",
+        "time": "2026-11-04 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1283,
+        "balance_cents": 8609,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-034",
+        "time": "2026-11-05 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1284,
+        "balance_cents": 8608,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-035",
+        "time": "2026-11-06 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8607,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-036",
+        "time": "2026-11-07 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1286,
+        "balance_cents": 8606,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-037",
+        "time": "2026-11-08 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1287,
+        "balance_cents": 8605,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-038",
+        "time": "2026-11-09 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8604,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-039",
+        "time": "2026-11-10 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1289,
+        "balance_cents": 8603,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-040",
+        "time": "2026-11-01 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1290,
+        "balance_cents": 8602,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-041",
+        "time": "2026-11-02 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8601,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-042",
+        "time": "2026-11-03 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1292,
+        "balance_cents": 8600,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-043",
+        "time": "2026-11-04 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1293,
+        "balance_cents": 8599,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-044",
+        "time": "2026-11-05 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8598,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-045",
+        "time": "2026-11-06 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1295,
+        "balance_cents": 8597,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-046",
+        "time": "2026-11-07 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1296,
+        "balance_cents": 8596,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-047",
+        "time": "2026-11-08 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8595,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-048",
+        "time": "2026-11-09 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1298,
+        "balance_cents": 8594,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-049",
+        "time": "2026-11-10 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1299,
+        "balance_cents": 8593,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-050",
+        "time": "2026-11-01 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8592,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-051",
+        "time": "2026-11-02 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1301,
+        "balance_cents": 8591,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-052",
+        "time": "2026-11-03 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1302,
+        "balance_cents": 8590,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-053",
+        "time": "2026-11-04 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8589,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-054",
+        "time": "2026-11-05 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1304,
+        "balance_cents": 8588,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-055",
+        "time": "2026-11-06 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1305,
+        "balance_cents": 8587,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-056",
+        "time": "2026-11-07 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8586,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-057",
+        "time": "2026-11-08 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1307,
+        "balance_cents": 8585,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-058",
+        "time": "2026-11-09 12:30:00",
+        "merchant": "Campus Store",
+        "description": "Stationery purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1308,
+        "balance_cents": 8584,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-059",
+        "time": "2026-11-10 12:30:00",
+        "merchant": "Transit Office",
+        "description": "Account recharge",
+        "type_name": "Recharge",
+        "amount_cents": 20000,
+        "balance_cents": 8583,
+        "currency": "CNY"
+      },
+      {
+        "id": "TXN-SYN-060",
+        "time": "2026-11-01 12:30:00",
+        "merchant": "North Dining Hall",
+        "description": "Lunch purchase",
+        "type_name": "Purchase",
+        "amount_cents": -1310,
+        "balance_cents": 8582,
+        "currency": "CNY"
+      }
+    ]
+  },
+  "library": {
+    "campuses": [
+      {
+        "id": "C1",
+        "name": "Central Campus"
+      },
+      {
+        "id": "C2",
+        "name": "River Campus"
+      }
+    ],
+    "floors": [
+      {
+        "id": "F2",
+        "campus": "C1",
+        "name": "Level 2"
+      },
+      {
+        "id": "F3",
+        "campus": "C1",
+        "name": "Level 3"
+      }
+    ],
+    "areas": [
+      {
+        "id": "A-W",
+        "floor": "F2",
+        "name": "West Reading Room",
+        "available": 12,
+        "total": 24
+      }
+    ],
+    "layout": {
+      "area_code": "A-W",
+      "image_width": 850,
+      "image_height": 450,
+      "image_reference": "fixture://library/west-room",
+      "seats": [
+        {
+          "seat_id": "S001",
+          "available": true,
+          "status": "available",
+          "x": 140,
+          "y": 50,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S002",
+          "available": true,
+          "status": "reserved",
+          "x": 230,
+          "y": 50,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S003",
+          "available": true,
+          "status": "away",
+          "x": 320,
+          "y": 50,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S004",
+          "available": false,
+          "status": "occupied",
+          "x": 410,
+          "y": 50,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S005",
+          "available": true,
+          "status": "available",
+          "x": 500,
+          "y": 50,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S006",
+          "available": true,
+          "status": "reserved",
+          "x": 590,
+          "y": 50,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S007",
+          "available": true,
+          "status": "away",
+          "x": 680,
+          "y": 50,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S008",
+          "available": false,
+          "status": "occupied",
+          "x": 50,
+          "y": 125,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S009",
+          "available": true,
+          "status": "available",
+          "x": 140,
+          "y": 125,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S010",
+          "available": true,
+          "status": "reserved",
+          "x": 230,
+          "y": 125,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S011",
+          "available": true,
+          "status": "away",
+          "x": 320,
+          "y": 125,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S012",
+          "available": false,
+          "status": "occupied",
+          "x": 410,
+          "y": 125,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S013",
+          "available": true,
+          "status": "available",
+          "x": 500,
+          "y": 125,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S014",
+          "available": true,
+          "status": "reserved",
+          "x": 590,
+          "y": 125,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S015",
+          "available": true,
+          "status": "away",
+          "x": 680,
+          "y": 125,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S016",
+          "available": false,
+          "status": "occupied",
+          "x": 50,
+          "y": 200,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S017",
+          "available": true,
+          "status": "available",
+          "x": 140,
+          "y": 200,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S018",
+          "available": true,
+          "status": "reserved",
+          "x": 230,
+          "y": 200,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S019",
+          "available": true,
+          "status": "away",
+          "x": 320,
+          "y": 200,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S020",
+          "available": false,
+          "status": "occupied",
+          "x": 410,
+          "y": 200,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S021",
+          "available": true,
+          "status": "available",
+          "x": 500,
+          "y": 200,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S022",
+          "available": true,
+          "status": "reserved",
+          "x": 590,
+          "y": 200,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S023",
+          "available": true,
+          "status": "away",
+          "x": 680,
+          "y": 200,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "seat_id": "S024",
+          "available": false,
+          "status": "occupied",
+          "x": 50,
+          "y": 275,
+          "width": 50,
+          "height": 50
+        }
+      ]
+    },
+    "booking": {
+      "reserve_id": "BOOK-SYN-01",
+      "seat_id": "S003",
+      "area": "West Reading Room",
+      "status_text": "Checked in",
+      "allowed_actions": [
+        "leave",
+        "cancel"
+      ],
+      "action_urls": {}
+    },
+    "booking_states": [
+      {
+        "state": "Reserved",
+        "allowed_actions": [
+          "check_in",
+          "cancel"
+        ]
+      },
+      {
+        "state": "Away",
+        "allowed_actions": [
+          "return",
+          "cancel"
+        ]
+      },
+      {
+        "state": "None",
+        "allowed_actions": []
+      }
+    ]
+  },
+  "facilities": {
+    "venues": [
+      {
+        "service_id": 101,
+        "name": "Central Sports Hall",
+        "address": "12 University Lane",
+        "rules": "Choose up to two adjacent slots."
+      }
+    ],
+    "slots": [
+      {
+        "area_id": 1,
+        "stock_id": 1001,
+        "area_name": "Court 1",
+        "date": "2026-11-12",
+        "time_slot": "18:00-19:00",
+        "price": 15.5,
+        "status": "Available"
+      },
+      {
+        "area_id": 2,
+        "stock_id": 1002,
+        "area_name": "Court 2",
+        "date": "2026-11-12",
+        "time_slot": "18:00-19:00",
+        "price": 15.5,
+        "status": "Available"
+      },
+      {
+        "area_id": 3,
+        "stock_id": 1003,
+        "area_name": "Court 3",
+        "date": "2026-11-12",
+        "time_slot": "18:00-19:00",
+        "price": 15.5,
+        "status": "Locked"
+      },
+      {
+        "area_id": 4,
+        "stock_id": 1004,
+        "area_name": "Court 4",
+        "date": "2026-11-12",
+        "time_slot": "18:00-19:00",
+        "price": 15.5,
+        "status": "Available"
+      }
+    ],
+    "orders": [
+      {
+        "orderid": "ORDER-SYN-01",
+        "status": "Awaiting payment",
+        "amount": 31.0,
+        "created_at": "2026-11-11T05:00:00Z",
+        "allowed_actions": [
+          "pay",
+          "cancel"
+        ],
+        "details": [
+          {
+            "area": "Court 1",
+            "date": "2026-11-12",
+            "time": "18:00-19:00"
+          }
+        ]
+      }
+    ]
+  },
+  "rooms": {
+    "campuses": [
+      {
+        "code": "C1",
+        "name": "Central Campus"
+      }
+    ],
+    "buildings": [
+      {
+        "code": "B1",
+        "name": "Science Hall"
+      },
+      {
+        "code": "B2",
+        "name": "Main Building C"
+      }
+    ],
+    "date": "2026-11-12",
+    "rows": [
+      {
+        "id": "ROOM-SYN-1",
+        "name": "Science 301",
+        "capacity": 52,
+        "exam_capacity": 26,
+        "campus_code": "C1",
+        "building_code": "B1",
+        "periods": {
+          "1": "free",
+          "2": "occupied",
+          "3": "free",
+          "4": "free",
+          "5": "occupied",
+          "6": "free",
+          "7": "free",
+          "8": "occupied",
+          "9": "free",
+          "10": "free",
+          "11": "occupied"
+        }
+      },
+      {
+        "id": "ROOM-SYN-2",
+        "name": "Science 302",
+        "capacity": 64,
+        "exam_capacity": 32,
+        "campus_code": "C1",
+        "building_code": "B1",
+        "periods": {
+          "1": "occupied",
+          "2": "free",
+          "3": "free",
+          "4": "occupied",
+          "5": "free",
+          "6": "free",
+          "7": "occupied",
+          "8": "free",
+          "9": "free",
+          "10": "occupied",
+          "11": "free"
+        }
+      },
+      {
+        "id": "ROOM-SYN-3",
+        "name": "Science 303",
+        "capacity": 76,
+        "exam_capacity": 38,
+        "campus_code": "C1",
+        "building_code": "B1",
+        "periods": {
+          "1": "free",
+          "2": "free",
+          "3": "occupied",
+          "4": "free",
+          "5": "free",
+          "6": "occupied",
+          "7": "free",
+          "8": "free",
+          "9": "unknown",
+          "10": "unknown",
+          "11": "unknown"
+        }
+      },
+      {
+        "id": "ROOM-SYN-4",
+        "name": "Science 304",
+        "capacity": 88,
+        "exam_capacity": 44,
+        "campus_code": "C1",
+        "building_code": "B1",
+        "periods": {
+          "1": "free",
+          "2": "occupied",
+          "3": "free",
+          "4": "free",
+          "5": "occupied",
+          "6": "free",
+          "7": "free",
+          "8": "occupied",
+          "9": "free",
+          "10": "free",
+          "11": "occupied"
+        }
+      },
+      {
+        "id": "ROOM-SYN-5",
+        "name": "Science 305",
+        "capacity": 100,
+        "exam_capacity": 50,
+        "campus_code": "C1",
+        "building_code": "B1",
+        "periods": {
+          "1": "occupied",
+          "2": "free",
+          "3": "free",
+          "4": "occupied",
+          "5": "free",
+          "6": "free",
+          "7": "occupied",
+          "8": "free",
+          "9": "free",
+          "10": "occupied",
+          "11": "free"
+        }
+      },
+      {
+        "id": "ROOM-SYN-6",
+        "name": "Science 306",
+        "capacity": 112,
+        "exam_capacity": 56,
+        "campus_code": "C1",
+        "building_code": "B1",
+        "periods": {
+          "1": "free",
+          "2": "free",
+          "3": "occupied",
+          "4": "free",
+          "5": "free",
+          "6": "occupied",
+          "7": "free",
+          "8": "free",
+          "9": "occupied",
+          "10": "free",
+          "11": "free"
+        }
+      },
+      {
+        "id": "ROOM-SYN-7",
+        "name": "Science 307",
+        "capacity": 124,
+        "exam_capacity": 62,
+        "campus_code": "C1",
+        "building_code": "B1",
+        "periods": {
+          "1": "free",
+          "2": "occupied",
+          "3": "free",
+          "4": "free",
+          "5": "occupied",
+          "6": "free",
+          "7": "free",
+          "8": "occupied",
+          "9": "free",
+          "10": "free",
+          "11": "occupied"
+        }
+      }
+    ]
+  },
+  "fitness": {
+    "years": [
+      {
+        "year_num": "Y26",
+        "name": "2026\u20132027"
+      }
+    ],
+    "report": {
+      "total_score": 89.5,
+      "grade": "Good",
+      "items": [
+        {
+          "key": "run",
+          "name": "Distance run",
+          "value": "4:12",
+          "unit": "min:sec",
+          "score": 88.5,
+          "grade": "Good"
+        },
+        {
+          "key": "jump",
+          "name": "Standing long jump",
+          "value": 2.18,
+          "unit": "m",
+          "score": 91.0,
+          "grade": "Excellent"
+        },
+        {
+          "key": "vital",
+          "name": "Vital capacity",
+          "value": null,
+          "unit": "ml",
+          "score": null,
+          "grade": "Not tested"
+        }
+      ]
+    }
+  },
+  "notices": {
+    "sources": [
+      {
+        "id": "academic",
+        "name": "Academic Office",
+        "enabled": true
+      },
+      {
+        "id": "library",
+        "name": "Library Updates",
+        "enabled": false
+      }
+    ],
+    "items": [
+      {
+        "id": "NOTICE-SYN-1",
+        "source": "academic",
+        "title": "Academic service update 1",
+        "published_at": "2026-11-11T01:00:00Z",
+        "summary": "Updated service hours and student support arrangements.",
+        "link": "https://example.invalid/notices/1",
+        "read": false
+      },
+      {
+        "id": "NOTICE-SYN-2",
+        "source": "academic",
+        "title": "Academic service update 2",
+        "published_at": "2026-11-11T01:00:00Z",
+        "summary": "Updated service hours and student support arrangements.",
+        "link": "https://example.invalid/notices/2",
+        "read": true
+      },
+      {
+        "id": "NOTICE-SYN-3",
+        "source": "academic",
+        "title": "Academic service update 3",
+        "published_at": "2026-11-11T01:00:00Z",
+        "summary": "Updated service hours and student support arrangements.",
+        "link": "https://example.invalid/notices/3",
+        "read": false
+      },
+      {
+        "id": "NOTICE-SYN-4",
+        "source": "academic",
+        "title": "Academic service update 4",
+        "published_at": "2026-11-11T01:00:00Z",
+        "summary": "Updated service hours and student support arrangements.",
+        "link": "https://example.invalid/notices/4",
+        "read": true
+      }
+    ]
+  },
+  "watch": {
+    "task_id": "WATCH-SYN-01",
+    "state": "Waiting for interval",
+    "configured_interval_seconds": 15,
+    "last_attempt_at": "2026-11-11T05:00:00Z",
+    "last_success_at": "2026-11-11T05:00:01Z",
+    "next_scan_at": "2026-11-11T05:00:15Z",
+    "observed_interval_seconds": 15.1,
+    "capacity": 30,
+    "enrolled": 30,
+    "heartbeat_at": "2026-11-11T05:00:02Z"
+  },
+  "activity": {
+    "items": [
+      {
+        "record_id": "LOG-SYN-001",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 1",
+        "started_at": "2026-11-11T05:01:00Z",
+        "finished_at": "2026-11-11T05:01:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-002",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 2",
+        "started_at": "2026-11-11T05:02:00Z",
+        "finished_at": "2026-11-11T05:02:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-003",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 3",
+        "started_at": "2026-11-11T05:03:00Z",
+        "finished_at": "2026-11-11T05:03:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-004",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 4",
+        "started_at": "2026-11-11T05:04:00Z",
+        "finished_at": "2026-11-11T05:04:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-005",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 5",
+        "started_at": "2026-11-11T05:05:00Z",
+        "finished_at": "2026-11-11T05:05:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-006",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 6",
+        "started_at": "2026-11-11T05:06:00Z",
+        "finished_at": "2026-11-11T05:06:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-007",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 7",
+        "started_at": "2026-11-11T05:07:00Z",
+        "finished_at": "2026-11-11T05:07:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-008",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 8",
+        "started_at": "2026-11-11T05:08:00Z",
+        "finished_at": "2026-11-11T05:08:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-009",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 9",
+        "started_at": "2026-11-11T05:09:00Z",
+        "finished_at": "2026-11-11T05:09:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-010",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 10",
+        "started_at": "2026-11-11T05:10:00Z",
+        "finished_at": "2026-11-11T05:10:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-011",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 11",
+        "started_at": "2026-11-11T05:11:00Z",
+        "finished_at": "2026-11-11T05:11:01Z",
+        "status": "Failed",
+        "duration_ms": 1000,
+        "message": "Synthetic network timeout",
+        "business_code": "2"
+      },
+      {
+        "record_id": "LOG-SYN-012",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 12",
+        "started_at": "2026-11-11T05:12:00Z",
+        "finished_at": "2026-11-11T05:12:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-013",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 13",
+        "started_at": "2026-11-11T05:13:00Z",
+        "finished_at": "2026-11-11T05:13:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-014",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 14",
+        "started_at": "2026-11-11T05:14:00Z",
+        "finished_at": "2026-11-11T05:14:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-015",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 15",
+        "started_at": "2026-11-11T05:15:00Z",
+        "finished_at": "2026-11-11T05:15:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-016",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 16",
+        "started_at": "2026-11-11T05:16:00Z",
+        "finished_at": "2026-11-11T05:16:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-017",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 17",
+        "started_at": "2026-11-11T05:17:00Z",
+        "finished_at": "2026-11-11T05:17:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-018",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 18",
+        "started_at": "2026-11-11T05:18:00Z",
+        "finished_at": "2026-11-11T05:18:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-019",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 19",
+        "started_at": "2026-11-11T05:19:00Z",
+        "finished_at": "2026-11-11T05:19:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-020",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 20",
+        "started_at": "2026-11-11T05:20:00Z",
+        "finished_at": "2026-11-11T05:20:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-021",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 21",
+        "started_at": "2026-11-11T05:21:00Z",
+        "finished_at": "2026-11-11T05:21:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-022",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 22",
+        "started_at": "2026-11-11T05:22:00Z",
+        "finished_at": "2026-11-11T05:22:01Z",
+        "status": "Failed",
+        "duration_ms": 1000,
+        "message": "Synthetic network timeout",
+        "business_code": "2"
+      },
+      {
+        "record_id": "LOG-SYN-023",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 23",
+        "started_at": "2026-11-11T05:23:00Z",
+        "finished_at": "2026-11-11T05:23:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-024",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 24",
+        "started_at": "2026-11-11T05:24:00Z",
+        "finished_at": "2026-11-11T05:24:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-025",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 25",
+        "started_at": "2026-11-11T05:25:00Z",
+        "finished_at": "2026-11-11T05:25:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-026",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 26",
+        "started_at": "2026-11-11T05:26:00Z",
+        "finished_at": "2026-11-11T05:26:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-027",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 27",
+        "started_at": "2026-11-11T05:27:00Z",
+        "finished_at": "2026-11-11T05:27:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-028",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 28",
+        "started_at": "2026-11-11T05:28:00Z",
+        "finished_at": "2026-11-11T05:28:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-029",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 29",
+        "started_at": "2026-11-11T05:29:00Z",
+        "finished_at": "2026-11-11T05:29:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-030",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 30",
+        "started_at": "2026-11-11T05:30:00Z",
+        "finished_at": "2026-11-11T05:30:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-031",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 31",
+        "started_at": "2026-11-11T05:31:00Z",
+        "finished_at": "2026-11-11T05:31:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-032",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 32",
+        "started_at": "2026-11-11T05:32:00Z",
+        "finished_at": "2026-11-11T05:32:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-033",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 33",
+        "started_at": "2026-11-11T05:33:00Z",
+        "finished_at": "2026-11-11T05:33:01Z",
+        "status": "Failed",
+        "duration_ms": 1000,
+        "message": "Synthetic network timeout",
+        "business_code": "2"
+      },
+      {
+        "record_id": "LOG-SYN-034",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 34",
+        "started_at": "2026-11-11T05:34:00Z",
+        "finished_at": "2026-11-11T05:34:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-035",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 35",
+        "started_at": "2026-11-11T05:35:00Z",
+        "finished_at": "2026-11-11T05:35:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-036",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 36",
+        "started_at": "2026-11-11T05:36:00Z",
+        "finished_at": "2026-11-11T05:36:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-037",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 37",
+        "started_at": "2026-11-11T05:37:00Z",
+        "finished_at": "2026-11-11T05:37:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-038",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 38",
+        "started_at": "2026-11-11T05:38:00Z",
+        "finished_at": "2026-11-11T05:38:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-039",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 39",
+        "started_at": "2026-11-11T05:39:00Z",
+        "finished_at": "2026-11-11T05:39:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-040",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 40",
+        "started_at": "2026-11-11T05:40:00Z",
+        "finished_at": "2026-11-11T05:40:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-041",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 41",
+        "started_at": "2026-11-11T05:41:00Z",
+        "finished_at": "2026-11-11T05:41:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-042",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 42",
+        "started_at": "2026-11-11T05:42:00Z",
+        "finished_at": "2026-11-11T05:42:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-043",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 43",
+        "started_at": "2026-11-11T05:43:00Z",
+        "finished_at": "2026-11-11T05:43:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-044",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 44",
+        "started_at": "2026-11-11T05:44:00Z",
+        "finished_at": "2026-11-11T05:44:01Z",
+        "status": "Failed",
+        "duration_ms": 1000,
+        "message": "Synthetic network timeout",
+        "business_code": "2"
+      },
+      {
+        "record_id": "LOG-SYN-045",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 45",
+        "started_at": "2026-11-11T05:45:00Z",
+        "finished_at": "2026-11-11T05:45:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-046",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 46",
+        "started_at": "2026-11-11T05:46:00Z",
+        "finished_at": "2026-11-11T05:46:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-047",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 47",
+        "started_at": "2026-11-11T05:47:00Z",
+        "finished_at": "2026-11-11T05:47:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-048",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 48",
+        "started_at": "2026-11-11T05:48:00Z",
+        "finished_at": "2026-11-11T05:48:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-049",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 49",
+        "started_at": "2026-11-11T05:49:00Z",
+        "finished_at": "2026-11-11T05:49:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-050",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 50",
+        "started_at": "2026-11-11T05:50:00Z",
+        "finished_at": "2026-11-11T05:50:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-051",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 51",
+        "started_at": "2026-11-11T05:51:00Z",
+        "finished_at": "2026-11-11T05:51:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-052",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 52",
+        "started_at": "2026-11-11T05:52:00Z",
+        "finished_at": "2026-11-11T05:52:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-053",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 53",
+        "started_at": "2026-11-11T05:53:00Z",
+        "finished_at": "2026-11-11T05:53:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-054",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 54",
+        "started_at": "2026-11-11T05:54:00Z",
+        "finished_at": "2026-11-11T05:54:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-055",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 55",
+        "started_at": "2026-11-11T05:55:00Z",
+        "finished_at": "2026-11-11T05:55:01Z",
+        "status": "Failed",
+        "duration_ms": 1000,
+        "message": "Synthetic network timeout",
+        "business_code": "2"
+      },
+      {
+        "record_id": "LOG-SYN-056",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 56",
+        "started_at": "2026-11-11T05:56:00Z",
+        "finished_at": "2026-11-11T05:56:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-057",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 57",
+        "started_at": "2026-11-11T05:57:00Z",
+        "finished_at": "2026-11-11T05:57:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-058",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 58",
+        "started_at": "2026-11-11T05:58:00Z",
+        "finished_at": "2026-11-11T05:58:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-059",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 59",
+        "started_at": "2026-11-11T05:59:00Z",
+        "finished_at": "2026-11-11T05:59:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-060",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 60",
+        "started_at": "2026-11-11T05:00:00Z",
+        "finished_at": "2026-11-11T05:00:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-061",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 61",
+        "started_at": "2026-11-11T05:01:00Z",
+        "finished_at": "2026-11-11T05:01:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-062",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 62",
+        "started_at": "2026-11-11T05:02:00Z",
+        "finished_at": "2026-11-11T05:02:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-063",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 63",
+        "started_at": "2026-11-11T05:03:00Z",
+        "finished_at": "2026-11-11T05:03:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-064",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 64",
+        "started_at": "2026-11-11T05:04:00Z",
+        "finished_at": "2026-11-11T05:04:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-065",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 65",
+        "started_at": "2026-11-11T05:05:00Z",
+        "finished_at": "2026-11-11T05:05:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-066",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 66",
+        "started_at": "2026-11-11T05:06:00Z",
+        "finished_at": "2026-11-11T05:06:01Z",
+        "status": "Failed",
+        "duration_ms": 1000,
+        "message": "Synthetic network timeout",
+        "business_code": "2"
+      },
+      {
+        "record_id": "LOG-SYN-067",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 67",
+        "started_at": "2026-11-11T05:07:00Z",
+        "finished_at": "2026-11-11T05:07:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-068",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 68",
+        "started_at": "2026-11-11T05:08:00Z",
+        "finished_at": "2026-11-11T05:08:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-069",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 69",
+        "started_at": "2026-11-11T05:09:00Z",
+        "finished_at": "2026-11-11T05:09:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-070",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 70",
+        "started_at": "2026-11-11T05:10:00Z",
+        "finished_at": "2026-11-11T05:10:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-071",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 71",
+        "started_at": "2026-11-11T05:11:00Z",
+        "finished_at": "2026-11-11T05:11:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-072",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 72",
+        "started_at": "2026-11-11T05:12:00Z",
+        "finished_at": "2026-11-11T05:12:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-073",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 73",
+        "started_at": "2026-11-11T05:13:00Z",
+        "finished_at": "2026-11-11T05:13:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-074",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 74",
+        "started_at": "2026-11-11T05:14:00Z",
+        "finished_at": "2026-11-11T05:14:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-075",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 75",
+        "started_at": "2026-11-11T05:15:00Z",
+        "finished_at": "2026-11-11T05:15:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-076",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 76",
+        "started_at": "2026-11-11T05:16:00Z",
+        "finished_at": "2026-11-11T05:16:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-077",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 77",
+        "started_at": "2026-11-11T05:17:00Z",
+        "finished_at": "2026-11-11T05:17:01Z",
+        "status": "Failed",
+        "duration_ms": 1000,
+        "message": "Synthetic network timeout",
+        "business_code": "2"
+      },
+      {
+        "record_id": "LOG-SYN-078",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 78",
+        "started_at": "2026-11-11T05:18:00Z",
+        "finished_at": "2026-11-11T05:18:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-079",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 79",
+        "started_at": "2026-11-11T05:19:00Z",
+        "finished_at": "2026-11-11T05:19:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-080",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 80",
+        "started_at": "2026-11-11T05:20:00Z",
+        "finished_at": "2026-11-11T05:20:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-081",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 81",
+        "started_at": "2026-11-11T05:21:00Z",
+        "finished_at": "2026-11-11T05:21:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-082",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 82",
+        "started_at": "2026-11-11T05:22:00Z",
+        "finished_at": "2026-11-11T05:22:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-083",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 83",
+        "started_at": "2026-11-11T05:23:00Z",
+        "finished_at": "2026-11-11T05:23:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-084",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 84",
+        "started_at": "2026-11-11T05:24:00Z",
+        "finished_at": "2026-11-11T05:24:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-085",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 85",
+        "started_at": "2026-11-11T05:25:00Z",
+        "finished_at": "2026-11-11T05:25:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-086",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 86",
+        "started_at": "2026-11-11T05:26:00Z",
+        "finished_at": "2026-11-11T05:26:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-087",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 87",
+        "started_at": "2026-11-11T05:27:00Z",
+        "finished_at": "2026-11-11T05:27:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-088",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 88",
+        "started_at": "2026-11-11T05:28:00Z",
+        "finished_at": "2026-11-11T05:28:01Z",
+        "status": "Failed",
+        "duration_ms": 1000,
+        "message": "Synthetic network timeout",
+        "business_code": "2"
+      },
+      {
+        "record_id": "LOG-SYN-089",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 89",
+        "started_at": "2026-11-11T05:29:00Z",
+        "finished_at": "2026-11-11T05:29:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-090",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 90",
+        "started_at": "2026-11-11T05:30:00Z",
+        "finished_at": "2026-11-11T05:30:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-091",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 91",
+        "started_at": "2026-11-11T05:31:00Z",
+        "finished_at": "2026-11-11T05:31:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-092",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 92",
+        "started_at": "2026-11-11T05:32:00Z",
+        "finished_at": "2026-11-11T05:32:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-093",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 93",
+        "started_at": "2026-11-11T05:33:00Z",
+        "finished_at": "2026-11-11T05:33:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-094",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 94",
+        "started_at": "2026-11-11T05:34:00Z",
+        "finished_at": "2026-11-11T05:34:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-095",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 95",
+        "started_at": "2026-11-11T05:35:00Z",
+        "finished_at": "2026-11-11T05:35:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-096",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 96",
+        "started_at": "2026-11-11T05:36:00Z",
+        "finished_at": "2026-11-11T05:36:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-097",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 97",
+        "started_at": "2026-11-11T05:37:00Z",
+        "finished_at": "2026-11-11T05:37:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-098",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 98",
+        "started_at": "2026-11-11T05:38:00Z",
+        "finished_at": "2026-11-11T05:38:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-099",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 99",
+        "started_at": "2026-11-11T05:39:00Z",
+        "finished_at": "2026-11-11T05:39:01Z",
+        "status": "Failed",
+        "duration_ms": 1000,
+        "message": "Synthetic network timeout",
+        "business_code": "2"
+      },
+      {
+        "record_id": "LOG-SYN-100",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 100",
+        "started_at": "2026-11-11T05:40:00Z",
+        "finished_at": "2026-11-11T05:40:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-101",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 101",
+        "started_at": "2026-11-11T05:41:00Z",
+        "finished_at": "2026-11-11T05:41:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-102",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 102",
+        "started_at": "2026-11-11T05:42:00Z",
+        "finished_at": "2026-11-11T05:42:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-103",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 103",
+        "started_at": "2026-11-11T05:43:00Z",
+        "finished_at": "2026-11-11T05:43:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-104",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 104",
+        "started_at": "2026-11-11T05:44:00Z",
+        "finished_at": "2026-11-11T05:44:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-105",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 105",
+        "started_at": "2026-11-11T05:45:00Z",
+        "finished_at": "2026-11-11T05:45:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-106",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 106",
+        "started_at": "2026-11-11T05:46:00Z",
+        "finished_at": "2026-11-11T05:46:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-107",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 107",
+        "started_at": "2026-11-11T05:47:00Z",
+        "finished_at": "2026-11-11T05:47:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-108",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 108",
+        "started_at": "2026-11-11T05:48:00Z",
+        "finished_at": "2026-11-11T05:48:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-109",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 109",
+        "started_at": "2026-11-11T05:49:00Z",
+        "finished_at": "2026-11-11T05:49:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-110",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 110",
+        "started_at": "2026-11-11T05:50:00Z",
+        "finished_at": "2026-11-11T05:50:01Z",
+        "status": "Failed",
+        "duration_ms": 1000,
+        "message": "Synthetic network timeout",
+        "business_code": "2"
+      },
+      {
+        "record_id": "LOG-SYN-111",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 111",
+        "started_at": "2026-11-11T05:51:00Z",
+        "finished_at": "2026-11-11T05:51:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-112",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 112",
+        "started_at": "2026-11-11T05:52:00Z",
+        "finished_at": "2026-11-11T05:52:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-113",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 113",
+        "started_at": "2026-11-11T05:53:00Z",
+        "finished_at": "2026-11-11T05:53:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-114",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 114",
+        "started_at": "2026-11-11T05:54:00Z",
+        "finished_at": "2026-11-11T05:54:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-115",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 115",
+        "started_at": "2026-11-11T05:55:00Z",
+        "finished_at": "2026-11-11T05:55:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-116",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 116",
+        "started_at": "2026-11-11T05:56:00Z",
+        "finished_at": "2026-11-11T05:56:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-117",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 117",
+        "started_at": "2026-11-11T05:57:00Z",
+        "finished_at": "2026-11-11T05:57:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-118",
+        "feature_id": "rooms",
+        "operation": "read",
+        "target_label": "Synthetic target 118",
+        "started_at": "2026-11-11T05:58:00Z",
+        "finished_at": "2026-11-11T05:58:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-119",
+        "feature_id": "fitness",
+        "operation": "read",
+        "target_label": "Synthetic target 119",
+        "started_at": "2026-11-11T05:59:00Z",
+        "finished_at": "2026-11-11T05:59:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-120",
+        "feature_id": "watch",
+        "operation": "scan",
+        "target_label": "Synthetic target 120",
+        "started_at": "2026-11-11T05:00:00Z",
+        "finished_at": "2026-11-11T05:00:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-121",
+        "feature_id": "workflow",
+        "operation": "read",
+        "target_label": "Synthetic target 121",
+        "started_at": "2026-11-11T05:01:00Z",
+        "finished_at": "2026-11-11T05:01:01Z",
+        "status": "Failed",
+        "duration_ms": 1000,
+        "message": "Synthetic network timeout",
+        "business_code": "2"
+      },
+      {
+        "record_id": "LOG-SYN-122",
+        "feature_id": "library",
+        "operation": "read",
+        "target_label": "Synthetic target 122",
+        "started_at": "2026-11-11T05:02:00Z",
+        "finished_at": "2026-11-11T05:02:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      },
+      {
+        "record_id": "LOG-SYN-123",
+        "feature_id": "wallet",
+        "operation": "scan",
+        "target_label": "Synthetic target 123",
+        "started_at": "2026-11-11T05:03:00Z",
+        "finished_at": "2026-11-11T05:03:01Z",
+        "status": "Completed",
+        "duration_ms": 1000,
+        "message": "Read completed",
+        "business_code": "1"
+      }
+    ]
+  }
+}

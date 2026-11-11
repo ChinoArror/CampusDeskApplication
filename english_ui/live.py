@@ -38,6 +38,8 @@ from desktop_ui.gateway import failure, read_json, receipt, success
 from desktop_ui.wire_response import weekly_page
 from automation import SelectionAutomation
 from registration import RegistrationService
+from activity_log import SOURCES, ActivityLog, CursorError, OperationRecorder, redact
+from student_services import LiveServiceClients, PreferenceFile, StudentServices
 from webvpn import WebVpnCodec, WebVpnError
 from workflows import WorkflowService
 
@@ -106,7 +108,7 @@ def page(rows, params, *, search=True):
 
 class LiveProvider:
     def __init__(self, prompts, postgraduate=False, account_manager=None, settings=None, selection_store=None,
-                 power=None, webvpn=None):
+                 power=None, webvpn=None, activity_log=None, service_clients=None, preferences=None):
         self.prompts = prompts
         self.account_manager = account_manager
         self.settings = settings
@@ -142,6 +144,21 @@ class LiveProvider:
         self.desktop_notices = []
         self.webvpn = webvpn or WebVpnCodec.legacy()
         self.workflows = WorkflowService(self) if self.automation else None
+        # Unified Execution activity (A01-A07) and the shared student-service adapter (P, C, V, L, R, F, N).
+        if activity_log is None:
+            from app.utils.migrate_data import DATA_DIRECTORY
+            from pathlib import Path
+            if account_manager is not None:
+                activity_log = ActivityLog(Path(DATA_DIRECTORY) / "campus-desk-activity.sqlite")
+                preferences = preferences or PreferenceFile(Path(DATA_DIRECTORY) / "campus-desk-services.json")
+            else:
+                activity_log = ActivityLog()
+        self.activity_log = activity_log
+        self.recorder = OperationRecorder(activity_log, self.account_key, secrets=self._secrets)
+        self.services = StudentServices(service_clients or LiveServiceClients(self), account=self.account_key,
+                                        preferences=preferences)
+        self.registration.activity.on_start = lambda run: self._journal_record(run, pending=True)
+        self.registration.activity.on_finish = self._journal_record
         self.handlers = {
             "weekly.list": self.weekly, "attendance.list": self.attendance,
             "catalog.list": self.catalog, "enrolled.list": self.registration.enrolled,
@@ -173,6 +190,7 @@ class LiveProvider:
         }
         if self.workflows is not None:
             self.handlers.update(self.workflows.handlers())
+        self.handlers.update(self.services.handlers())
         self.load_profiles()
 
     def load_profiles(self):
@@ -226,7 +244,130 @@ class LiveProvider:
         if self.settings is not None:
             self.settings.setValue("signedOut", sorted(self.signed_out))
 
+    # ----- unified activity -----------------------------------------------------
+
+    def account_key(self):
+        return self.account.uuid if self.account is not None else None
+
+    def _secrets(self):
+        account = self.account
+        client = self.registration.client
+        return [value for value in (getattr(account, "username", None), getattr(account, "password", None),
+                                    getattr(client, "number", None), getattr(client, "token", None)) if value]
+
+    JOURNAL_FEATURES = {"queue": ("queue", "run"), "watch": ("watch", "write"), "workflow": ("workflow", "run"),
+                        "test": ("enrollment", "test"), "withdrawal": ("withdrawal", "withdraw"),
+                        "reconciliation": ("enrollment", "reconcile"), "manual": ("enrollment", "submit"),
+                        "submit": ("enrollment", "submit"), "scheduler": ("watch", "status"),
+                        "auth": ("session", "refresh"), "session": ("session", "refresh")}
+
+    def _journal_record(self, run, pending=False):
+        """Registration runs (manual, test, queue, watch writes, workflows) as unified records with child phases."""
+        feature, operation = self.JOURNAL_FEATURES.get(run.get("kind"), ("enrollment", run.get("kind") or "write"))
+        stages = [{"stage": stage.get("stage"), "phase": stage.get("phase"),
+                   "at": datetime.fromtimestamp(stage["at"], TIMEZONE).isoformat() if stage.get("at") else None,
+                   "elapsed_ms": stage.get("elapsed_ms"), "duration_ms": stage.get("duration_ms"),
+                   "code": stage.get("code"), "message": stage.get("message"), "transport": stage.get("transport"),
+                   "target": stage.get("class_id"), "verified": stage.get("verified")}
+                  for stage in run.get("stages") or []]
+        scope = run.get("scope") or [self.account_key(), None]
+        state = "Running" if pending else run.get("state")
+        if state == "Finished":
+            # A run closed without an explicit result (a watch write): its stages decide the outcome.
+            phases = [stage.get("phase") or "" for stage in stages]
+            if any(stage.get("verified") for stage in stages):
+                state = "Completed"
+            elif any(phase in ("uncertain", "timeout", "cancelled") for phase in phases):
+                state = "Needs review"
+            elif any("reject" in phase or (phase == "submit_response" and stage.get("code") not in (None, "", "1"))
+                     for phase, stage in zip(phases, stages)):
+                state = "Rejected"
+            else:
+                state = "Completed"
+        self.activity_log.append({
+            "record_id": run["run_id"], "run_id": run["run_id"], "feature_id": feature, "operation": operation,
+            "account_key": scope[0], "batch": scope[1], "target_id": ",".join(run.get("targets") or []) or None,
+            "target_label": ", ".join(run.get("targets") or []) or run.get("kind"),
+            "started": run["started"], "finished": None if pending else run.get("finished"),
+            "status": state, "message": run.get("message") or (stages[-1]["message"] if stages else ""),
+            "business_code": next((stage["code"] for stage in reversed(stages) if stage.get("code")), None),
+            "stages": stages})
+
+    SCAN_STATUS = {"full": "No vacancy", "vacancy": "Vacancy found", "failed": "Failed", "skipped": "Skipped",
+                   "unknown": "Unknown"}
+
+    def _scan_record(self, event):
+        message = event.get("message") or ""
+        if event.get("delay_reason"):
+            message += f" (scan delayed: {event['delay_reason']})"
+        started = event.get("started") or self.registration.clock()
+        self.activity_log.append({
+            "record_id": f"scan-{event.get('key')}-{int(started * 1000)}", "feature_id": "watch",
+            "operation": "scan", "account_key": self.account_key(), "task_id": event.get("key"),
+            "target_id": event.get("key"), "target_label": event.get("label") or event.get("key"),
+            "started": started, "finished": self.registration.clock(),
+            "status": self.SCAN_STATUS.get(event.get("outcome"), "Unknown"), "message": message,
+            "retry_reason": event.get("delay_reason"),
+            "batch": (self.registration.scope() or (None, None))[1],
+            "stages": [{"stage": "Capacity read", "capacity": event.get("capacity"), "enrolled": event.get("enrolled"),
+                        "observed_interval_seconds": event.get("observed_seconds"),
+                        "configured_interval_seconds": event.get("interval_seconds"), "message": message}]})
+
+    def activity_records(self, params):
+        if self.account is None:
+            return failure("disconnected", "error.disconnected")
+        try:
+            data = self.activity_log.query(self.account_key(), features=params.get("features") or [],
+                                           from_at=params.get("from_at"), to_at=params.get("to_at"),
+                                           keyword=params.get("keyword") or "", cursor=params.get("cursor"),
+                                           limit=params.get("limit") or 50)
+        except CursorError:
+            return failure("invalid_cursor", "error.invalid_cursor")
+        except ValueError:
+            return failure("invalid_state", "error.activity_range")
+        return success(data)
+
+    def activity_detail(self, params):
+        if self.account is None:
+            return failure("disconnected", "error.disconnected")
+        record = self.activity_log.detail(self.account_key(), params["record_id"])
+        if record is None:
+            return failure("not_found", "error.not_found")
+        return success({"record": record})
+
+    @staticmethod
+    def activity_sources(_params):
+        return success({"sources": [{"id": key, "label": value["label"], "operations": list(value["operations"])}
+                                    for key, value in SOURCES.items()]})
+
+    def watch_status(self, _params):
+        """Read without the provider lock or a network bootstrap, so a busy scheduler stays observable (W02)."""
+        if self.account is None:
+            return failure("disconnected", "error.disconnected")
+        if self.automation is None:
+            return success({"items": [], "scheduler_alive": False, "heartbeat_at": None})
+        scheduler = self.automation.scheduler
+        if scheduler is not None and scheduler.account == self.account.uuid:
+            batch = scheduler.batch
+        else:
+            client = self.registration.client
+            batch = (client.batch or {}).get("code") if client is not None and client.batch else None
+            if not batch and self.settings is not None:
+                batch = self.settings.value(f"selectionBatch/{self.account.uuid}", "", type=str)
+        if not batch:
+            return success({"items": [], "scheduler_alive": False, "heartbeat_at": None})
+        return success(self.automation.watch_status((self.account.uuid, batch)))
+
     def __call__(self, request):
+        """Every user-visible operation is recorded once, after it returns and outside the provider lock."""
+        operation, params = request["operation"], request["params"]
+        if operation in ("activity.records", "activity.detail", "activity.sources", "watchlist.status"):
+            handler = {"activity.records": self.activity_records, "activity.detail": self.activity_detail,
+                       "activity.sources": self.activity_sources, "watchlist.status": self.watch_status}[operation]
+            return handler(params)
+        return self.recorder(operation, params, lambda: self._dispatch(request))
+
+    def _dispatch(self, request):
         if request["operation"] == "activity.list":
             # Progress is read from the journal's own buffer, never behind the provider lock (S02).
             if self.account is None:
@@ -893,9 +1034,8 @@ class LiveProvider:
         return success(receipt(params["id"]))
 
     def fitness(self, params):
-        from fitness.score import Fitness
-
-        service = Fitness(self.session("fitness"))
+        """1.0 rows; fractional scores (89.5) and untested items are kept instead of being dropped (F02)."""
+        service = self.services.clients.fitness()
         term = params["term"].strip()
         years = service.get_years()
         chosen = [year for year in years if term in (year.name, year.year_num)] if term else years[:1]
@@ -903,9 +1043,8 @@ class LiveProvider:
         for year in chosen:
             for item in service.get_score(year.year_num).items:
                 score = number(item.score, None)
-                if score is not None and score.is_integer():
-                    rows.append({"id": identity(year.year_num, item.key), "term": year.name,
-                                 "event": item.name, "value": score, "unit": "points", "score": int(score)})
+                rows.append({"id": identity(year.year_num, item.key), "term": year.name, "event": item.name,
+                             "value": score, "unit": "points", "score": score})
         return page(rows, params)
 
     # ----- local lists, scoped by account and registration round (S10) -----
@@ -1112,6 +1251,14 @@ class LiveProvider:
         return self.registration.executor(client, "scheduled")
 
     def report_selection(self, event):
+        phase = event.get("phase")
+        if phase == "watch_scan_result":
+            self._scan_record(event)
+        elif phase in ("scheduler_restarted", "watch_paused", "watch_blocked"):
+            self.activity_log.append({"feature_id": "watch", "operation": "status", "account_key": self.account_key(),
+                                      "target_label": event.get("key") or "Vacancy watch scheduler",
+                                      "started": self.registration.clock(), "finished": self.registration.clock(),
+                                      "status": "Needs review", "message": event.get("message") or phase})
         self.registration.activity.event(event)
 
     def withdraw(self, params):

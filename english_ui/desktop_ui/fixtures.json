@@ -448,5 +448,61 @@
       "status": "Connected",
       "expires_at": null
     }
+  ],
+  "card": [
+    {
+      "id": "campus-card",
+      "name": "Alex Morgan",
+      "balance": 86.42,
+      "pending_amount": 1.25,
+      "expiry": "2030-08-31",
+      "status": "Active"
+    }
+  ],
+  "exams": [
+    {
+      "id": "exam-0",
+      "course": "Data structures",
+      "term": "2030 Autumn",
+      "meeting": "2030-12-18 09:00-11:00",
+      "room": "Science 301",
+      "seat": "14"
+    },
+    {
+      "id": "exam-1",
+      "course": "Linear algebra",
+      "term": "2030 Autumn",
+      "meeting": "2030-12-20 14:00-16:00",
+      "room": "Main C203",
+      "seat": "22"
+    },
+    {
+      "id": "exam-2",
+      "course": "Physics laboratory",
+      "term": "2030 Autumn",
+      "meeting": "2030-12-22 09:00-10:30",
+      "room": "Science 305",
+      "seat": "7"
+    }
+  ],
+  "checkins": [
+    {
+      "id": "check-0",
+      "occurred_at": "2030-10-14T00:10:00Z",
+      "location": "Science 301",
+      "status": "On time"
+    },
+    {
+      "id": "check-1",
+      "occurred_at": "2030-10-15T00:11:00Z",
+      "location": "Main C203",
+      "status": "Late"
+    },
+    {
+      "id": "check-2",
+      "occurred_at": "2030-10-16T00:12:00Z",
+      "location": "Science 305",
+      "status": "On time"
+    }
   ]
 }
