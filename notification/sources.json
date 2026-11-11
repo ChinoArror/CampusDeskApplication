@@ -1,0 +1,1271 @@
+{
+  "version": 1,
+  "default_channel_status": "verified",
+  "sites": [
+    {
+      "id": "dean",
+      "name": "\u6559\u52a1\u5904",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u6821\u7ea7\u90e8\u95e8",
+      "home": "https://dean.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "jxtz",
+          "name": "\u6559\u5b66\u901a\u77e5",
+          "url": "https://dean.xjtu.edu.cn/jxxx/jxtz2.htm",
+          "level": "undergrad",
+          "default_on": true,
+          "filter_categories": [
+            "\u7efc\u5408\u901a\u77e5",
+            "\u5b66\u7c4d\u7ba1\u7406",
+            "\u8bfe\u7a0b\u5b89\u6392",
+            "\u8003\u8bd5\u5b89\u6392",
+            "\u57f9\u517b\u65b9\u6848",
+            "\u4e13\u4e1a\u8f85\u4fee",
+            "\u6559\u6750\u5efa\u8bbe",
+            "\u8bfe\u7a0b\u5efa\u8bbe",
+            "\u5b9e\u8df5\u6559\u5b66",
+            "\u6559\u6539\u9879\u76ee",
+            "\u7ade\u8d5b\u5927\u521b",
+            "\u7ade\u8d5b\u5b89\u6392",
+            "\u5956\u9879\u7533\u62a5",
+            "\u6821\u9645\u4ea4\u6d41",
+            "\u8d28\u91cf\u63a7\u5236"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xsc",
+      "name": "\u5b66\u751f\u5904\uff08\u77e5\u5fc3\u7f51\uff09",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u6821\u7ea7\u90e8\u95e8",
+      "home": "https://xsc.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://xsc.xjtu.edu.cn/xgdt/tzgg.htm",
+          "level": "undergrad"
+        },
+        {
+          "id": "jzxj",
+          "name": "\u5956\u52a9\u5b66\u91d1",
+          "url": "https://xsc.xjtu.edu.cn/xsjzz/jzxj.htm",
+          "level": "undergrad"
+        }
+      ]
+    },
+    {
+      "id": "gs",
+      "name": "\u7814\u7a76\u751f\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u6821\u7ea7\u90e8\u95e8",
+      "home": "https://gs.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "zsgz",
+          "name": "\u62db\u751f\u5de5\u4f5c",
+          "url": "https://gs.xjtu.edu.cn/tzgg/zsgz.htm",
+          "level": "grad",
+          "tags": [
+            "\u62db\u751f\u5de5\u4f5c"
+          ]
+        },
+        {
+          "id": "pygz",
+          "name": "\u57f9\u517b\u5de5\u4f5c",
+          "url": "https://gs.xjtu.edu.cn/tzgg/pygz.htm",
+          "level": "grad",
+          "tags": [
+            "\u57f9\u517b\u5de5\u4f5c"
+          ]
+        },
+        {
+          "id": "gjjl",
+          "name": "\u56fd\u9645\u4ea4\u6d41",
+          "url": "https://gs.xjtu.edu.cn/tzgg/gjjl.htm",
+          "level": "grad",
+          "tags": [
+            "\u56fd\u9645\u4ea4\u6d41"
+          ]
+        },
+        {
+          "id": "xwgz",
+          "name": "\u5b66\u4f4d\u5de5\u4f5c",
+          "url": "https://gs.xjtu.edu.cn/tzgg/xwgz.htm",
+          "level": "grad",
+          "tags": [
+            "\u5b66\u4f4d\u5de5\u4f5c"
+          ]
+        },
+        {
+          "id": "yggz",
+          "name": "\u7814\u5de5\u5de5\u4f5c",
+          "url": "https://gs.xjtu.edu.cn/tzgg/yggz.htm",
+          "level": "grad",
+          "tags": [
+            "\u7814\u5de5\u5de5\u4f5c"
+          ]
+        },
+        {
+          "id": "zhgz",
+          "name": "\u7efc\u5408\u5de5\u4f5c",
+          "url": "https://gs.xjtu.edu.cn/tzgg/zhgz.htm",
+          "level": "grad",
+          "tags": [
+            "\u7efc\u5408\u5de5\u4f5c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nic",
+      "name": "\u7f51\u7edc\u4fe1\u606f\u4e2d\u5fc3",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u6821\u7ea7\u90e8\u95e8",
+      "home": "https://nic.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://nic.xjtu.edu.cn/xwzx/tzgg.htm"
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "name": "\u6570\u5b66\u4e0e\u7edf\u8ba1\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u7406\u5b66",
+      "home": "https://math.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "bkspy",
+          "name": "\u672c\u79d1\u751f\u57f9\u517b",
+          "url": "https://math.xjtu.edu.cn/rcpy/bkspy.htm",
+          "level": "undergrad"
+        },
+        {
+          "id": "xsgz",
+          "name": "\u5b66\u751f\u5de5\u4f5c",
+          "url": "https://math.xjtu.edu.cn/xsgz/xshd.htm",
+          "level": "undergrad"
+        }
+      ]
+    },
+    {
+      "id": "phy",
+      "name": "\u7269\u7406\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u7406\u5b66",
+      "home": "https://phy.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://phy.xjtu.edu.cn/glfw/tzgg.htm"
+        }
+      ]
+    },
+    {
+      "id": "chem",
+      "name": "\u5316\u5b66\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u7406\u5b66",
+      "home": "https://chem.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://chem.xjtu.edu.cn/tzgg.htm"
+        },
+        {
+          "id": "xsgz",
+          "name": "\u5b66\u751f\u5de5\u4f5c",
+          "url": "https://chem.xjtu.edu.cn/xsgz/xgdt.htm",
+          "level": "undergrad"
+        }
+      ]
+    },
+    {
+      "id": "fist",
+      "name": "\u524d\u6cbf\u79d1\u5b66\u6280\u672f\u7814\u7a76\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u7406\u5b66",
+      "home": "https://fist.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "xwdt",
+          "name": "\u65b0\u95fb\u516c\u544a",
+          "url": "https://fist.xjtu.edu.cn/xwgg/xwdt.htm",
+          "note": "\u8be5\u9662\u516c\u5f00\u7ad9\u4ee5\u65b0\u95fb\u52a8\u6001\u627f\u8f7d\u516c\u544a"
+        }
+      ]
+    },
+    {
+      "id": "mec",
+      "name": "\u673a\u68b0\u5de5\u7a0b\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://mec.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "bks",
+          "name": "\u672c\u79d1\u751f\u901a\u77e5",
+          "url": "https://mec.xjtu.edu.cn/index/tzgg/bks.htm",
+          "level": "undergrad"
+        },
+        {
+          "id": "yjs",
+          "name": "\u7814\u7a76\u751f\u901a\u77e5",
+          "url": "https://mec.xjtu.edu.cn/index/tzgg/yjs.htm",
+          "level": "grad"
+        }
+      ]
+    },
+    {
+      "id": "ee",
+      "name": "\u7535\u6c14\u5de5\u7a0b\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://ee.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://ee.xjtu.edu.cn/jzxx.htm"
+        },
+        {
+          "id": "bks",
+          "name": "\u672c\u79d1\u751f",
+          "url": "https://ee.xjtu.edu.cn/jzxx/bks.htm",
+          "level": "undergrad"
+        },
+        {
+          "id": "yjs",
+          "name": "\u7814\u7a76\u751f",
+          "url": "https://ee.xjtu.edu.cn/jzxx/yjs.htm",
+          "level": "grad"
+        }
+      ]
+    },
+    {
+      "id": "epe",
+      "name": "\u80fd\u6e90\u4e0e\u52a8\u529b\u5de5\u7a0b\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://epe.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "bks",
+          "name": "\u672c\u79d1\u751f",
+          "url": "https://epe.xjtu.edu.cn/rcpy/bks.htm",
+          "level": "undergrad"
+        },
+        {
+          "id": "szdt",
+          "name": "\u5b66\u751f\u5de5\u4f5c",
+          "url": "https://epe.xjtu.edu.cn/szgz/szdt.htm",
+          "level": "undergrad"
+        }
+      ]
+    },
+    {
+      "id": "automation",
+      "name": "\u81ea\u52a8\u5316\u79d1\u5b66\u4e0e\u5de5\u7a0b\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://automation.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://automation.xjtu.edu.cn/xwdt/tzgg.htm"
+        }
+      ]
+    },
+    {
+      "id": "dice",
+      "name": "\u4fe1\u606f\u4e0e\u901a\u4fe1\u5de5\u7a0b\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://dice.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://dice.xjtu.edu.cn/xwgg/tzgg1.htm"
+        }
+      ]
+    },
+    {
+      "id": "cybersec",
+      "name": "\u7f51\u7edc\u7a7a\u95f4\u5b89\u5168\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://cybersec.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://cybersec.xjtu.edu.cn/xwzx/tzgg.htm"
+        }
+      ]
+    },
+    {
+      "id": "se",
+      "name": "\u8f6f\u4ef6\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://se.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://se.xjtu.edu.cn/xwgg/tzgg.htm"
+        }
+      ]
+    },
+    {
+      "id": "eiegrad",
+      "name": "\u7535\u5b50\u4e0e\u4fe1\u606f\u5b66\u90e8",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://eiegrad.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "qbgg",
+          "name": "\u7814\u7a76\u751f\u516c\u544a",
+          "url": "https://eiegrad.xjtu.edu.cn/tzgg/qbgg1.htm",
+          "level": "grad"
+        }
+      ]
+    },
+    {
+      "id": "iair",
+      "name": "\u4eba\u5de5\u667a\u80fd\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://iair.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://iair.xjtu.edu.cn/tzgg.htm"
+        }
+      ]
+    },
+    {
+      "id": "ele",
+      "name": "\u5fae\u7535\u5b50\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://ele.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "yjspy",
+          "name": "\u7814\u7a76\u751f\u57f9\u517b",
+          "url": "https://ele.xjtu.edu.cn/rcpy1/yjspy1.htm",
+          "level": "grad"
+        }
+      ]
+    },
+    {
+      "id": "mse",
+      "name": "\u6750\u6599\u79d1\u5b66\u4e0e\u5de5\u7a0b\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://mse.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://mse.xjtu.edu.cn/xwgg/tzgg1.htm"
+        }
+      ]
+    },
+    {
+      "id": "hsce",
+      "name": "\u4eba\u5c45\u73af\u5883\u4e0e\u5efa\u7b51\u5de5\u7a0b\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://hsce.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "bkspy",
+          "name": "\u672c\u79d1\u751f\u57f9\u517b",
+          "url": "https://hsce.xjtu.edu.cn/rcpy/bkspy.htm",
+          "level": "undergrad"
+        }
+      ]
+    },
+    {
+      "id": "slst",
+      "name": "\u751f\u547d\u79d1\u5b66\u4e0e\u6280\u672f\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u7406\u5b66",
+      "home": "https://slst.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://slst.xjtu.edu.cn/ggl/tzgg.htm"
+        },
+        {
+          "id": "bksjx",
+          "name": "\u672c\u79d1\u6559\u52a1",
+          "url": "https://slst.xjtu.edu.cn/ggl/bksjxjw.htm",
+          "level": "undergrad"
+        },
+        {
+          "id": "yjsjx",
+          "name": "\u7814\u7a76\u751f\u6559\u52a1",
+          "url": "https://slst.xjtu.edu.cn/ggl/yjsjxjw.htm",
+          "level": "grad"
+        }
+      ]
+    },
+    {
+      "id": "sae",
+      "name": "\u822a\u5929\u822a\u7a7a\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://sae.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://sae.xjtu.edu.cn/index/tzgg.htm"
+        }
+      ]
+    },
+    {
+      "id": "clet",
+      "name": "\u5316\u5b66\u5de5\u7a0b\u4e0e\u6280\u672f\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://clet.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://clet.xjtu.edu.cn/xwgg/tzgg.htm"
+        }
+      ]
+    },
+    {
+      "id": "ist",
+      "name": "\u4eea\u5668\u79d1\u5b66\u4e0e\u6280\u672f\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://ist.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://ist.xjtu.edu.cn/xwgg/tzgg.htm"
+        }
+      ]
+    },
+    {
+      "id": "sef",
+      "name": "\u7ecf\u6d4e\u4e0e\u91d1\u878d\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u4eba\u6587\u7ecf\u7ba1",
+      "home": "https://sef.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://sef.xjtu.edu.cn/xwzx/tzgg.htm"
+        }
+      ]
+    },
+    {
+      "id": "som",
+      "name": "\u7ba1\u7406\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u4eba\u6587\u7ecf\u7ba1",
+      "home": "https://som.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://som.xjtu.edu.cn/xwgg/tzgg.htm"
+        },
+        {
+          "id": "bks",
+          "name": "\u672c\u79d1\u62db\u57f9",
+          "url": "https://som.xjtu.edu.cn/zspy/bks.htm",
+          "level": "undergrad"
+        }
+      ]
+    },
+    {
+      "id": "sppa",
+      "name": "\u516c\u5171\u653f\u7b56\u4e0e\u7ba1\u7406\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u4eba\u6587\u7ecf\u7ba1",
+      "home": "https://sppa.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://sppa.xjtu.edu.cn/xwxx/tzgg.htm"
+        }
+      ]
+    },
+    {
+      "id": "rwxy",
+      "name": "\u4eba\u6587\u793e\u4f1a\u79d1\u5b66\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u4eba\u6587\u7ecf\u7ba1",
+      "home": "https://rwxy.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://rwxy.xjtu.edu.cn/index/tzgg.htm"
+        }
+      ]
+    },
+    {
+      "id": "xmtxy",
+      "name": "\u65b0\u95fb\u4e0e\u65b0\u5a92\u4f53\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u4eba\u6587\u7ecf\u7ba1",
+      "home": "https://xmtxy.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://xmtxy.xjtu.edu.cn/xwgg/tzgg.htm"
+        }
+      ]
+    },
+    {
+      "id": "marx",
+      "name": "\u9a6c\u514b\u601d\u4e3b\u4e49\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u4eba\u6587\u7ecf\u7ba1",
+      "home": "https://marx.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://marx.xjtu.edu.cn/xwgg1/tzgg.htm"
+        }
+      ]
+    },
+    {
+      "id": "sfs",
+      "name": "\u5916\u56fd\u8bed\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u4eba\u6587\u7ecf\u7ba1",
+      "home": "https://sfs.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://sfs.xjtu.edu.cn/glfw/tzgg.htm"
+        }
+      ]
+    },
+    {
+      "id": "bjb",
+      "name": "\u94b1\u5b66\u68ee\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "placements": [
+        {
+          "name": "\u94b1\u5b66\u68ee\u4e66\u9662",
+          "category": "\u4e66\u9662"
+        }
+      ],
+      "home": "https://bjb.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://bjb.xjtu.edu.cn/xydt/tzgg.htm",
+          "level": "undergrad"
+        }
+      ]
+    },
+    {
+      "id": "innovation",
+      "name": "\u521b\u65b0\u521b\u4e1a\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://due.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "jssc",
+          "name": "\u7ade\u8d5b\u4e0e\u5927\u521b\u901a\u77e5",
+          "url": "https://due.xjtu.edu.cn/jxxx/jxtz2/jsdc.htm",
+          "level": "undergrad",
+          "tags": [
+            "\u7ade\u8d5b\u5927\u521b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wljsxy",
+      "name": "\u672a\u6765\u6280\u672f\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://wljsxy.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://wljsxy.xjtu.edu.cn/xwgg/tzgg.htm"
+        }
+      ]
+    },
+    {
+      "id": "fxy",
+      "name": "\u6cd5\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u4eba\u6587\u7ecf\u7ba1",
+      "home": "https://fxy.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://fxy.xjtu.edu.cn/index/tzgg.htm",
+          "verified_on": "2026-08-04"
+        }
+      ]
+    },
+    {
+      "id": "med",
+      "name": "\u533b\u5b66\u90e8",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u533b\u5b66\u6559\u80b2",
+      "home": "http://www.med.xjtu.edu.cn/",
+      "needs_challenge": false,
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "http://www.med.xjtu.edu.cn/tzgg.htm",
+          "checked_on": "2026-08-04",
+          "note": "\u5b98\u7f51\u516c\u5f00\u680f\u76ee\u4ec5\u63d0\u4f9b HTTP\uff1b\u6293\u53d6\u8fc7\u7a0b\u4e0d\u4f20\u8f93\u8d26\u53f7\u3001Cookie \u6216\u4e2a\u4eba\u6570\u636e",
+          "selectors": {
+            "item_xpath": "//div[contains(concat(' ', normalize-space(@class), ' '), ' list2_con ')]//ul/li[.//a[@href]]",
+            "link_xpath": ".//a/@href",
+            "title_xpath": ".//a/@title",
+            "date_xpath": ".//span[contains(concat(' ', normalize-space(@class), ' '), ' date3 ')]//text()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jinhe",
+      "name": "\u91d1\u79be\u7ecf\u6d4e\u7814\u7a76\u4e2d\u5fc3",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u4eba\u6587\u7ecf\u7ba1",
+      "home": "https://jinhe.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://jinhe.xjtu.edu.cn/xpfx/tzgg.htm",
+          "verified_on": "2026-08-04"
+        }
+      ]
+    },
+    {
+      "id": "tyzx",
+      "name": "\u4f53\u80b2\u4e2d\u5fc3",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u4eba\u6587\u7ecf\u7ba1",
+      "home": "https://tyzx.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "bkjx",
+          "name": "\u672c\u79d1\u6559\u5b66",
+          "url": "https://tyzx.xjtu.edu.cn/rcpy/bkjx.htm",
+          "level": "undergrad",
+          "note": "\u516c\u5f00\u7ad9\u672a\u8bbe\u7efc\u5408\u901a\u77e5\u680f\u76ee"
+        }
+      ]
+    },
+    {
+      "id": "sce",
+      "name": "\u7ee7\u7eed\u6559\u80b2\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u4eba\u6587\u7ecf\u7ba1",
+      "home": "https://sce.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://sce.xjtu.edu.cn/tzgg.htm",
+          "checked_on": "2026-08-04",
+          "selectors": {
+            "item_xpath": "//div[contains(concat(' ', normalize-space(@class), ' '), ' article-list ') and contains(concat(' ', normalize-space(@class), ' '), ' news ')]//ul/a[li]",
+            "link_xpath": "./@href",
+            "title_xpath": "./@title",
+            "date_xpath": ".//span//text()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sie",
+      "name": "\u56fd\u9645\u6559\u80b2\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u4eba\u6587\u7ecf\u7ba1",
+      "home": "https://sie.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "channels": [
+        {
+          "id": "xwtz",
+          "name": "\u65b0\u95fb\u901a\u77e5",
+          "url": "https://sie.xjtu.edu.cn/xwtz.htm",
+          "verified_on": "2026-08-04"
+        }
+      ]
+    },
+    {
+      "id": "jsdi",
+      "name": "\u7c73\u5170\u7406\u5de5\u8054\u5408\u8bbe\u8ba1\u4e0e\u521b\u65b0\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://jsdi.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "channels": [
+        {
+          "id": "xygg",
+          "name": "\u5b66\u9662\u516c\u544a",
+          "url": "https://jsdi.xjtu.edu.cn/zhxw/xygg.htm",
+          "checked_on": "2026-08-04"
+        }
+      ]
+    },
+    {
+      "id": "gjcnpt",
+      "name": "\u56fd\u5bb6\u50a8\u80fd\u6280\u672f\u4ea7\u6559\u878d\u5408\u521b\u65b0\u5e73\u53f0",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://gjcnpt.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "channels": [
+        {
+          "id": "jxyx",
+          "name": "\u672c\u79d1\u6559\u5b66\u8fd0\u884c",
+          "url": "https://gjcnpt.xjtu.edu.cn/rcpy/bkspy/jxyx.htm",
+          "level": "undergrad",
+          "checked_on": "2026-08-04",
+          "selectors": {
+            "item_xpath": "//li[contains(concat(' ', normalize-space(@class), ' '), ' wow ')][.//div[contains(concat(' ', normalize-space(@class), ' '), ' tm ')] and .//a[@href]]",
+            "link_xpath": ".//a/@href",
+            "title_xpath": ".//a/@title",
+            "date_xpath": ".//div[contains(concat(' ', normalize-space(@class), ' '), ' tm ')]//span/text()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nse",
+      "name": "\u5353\u8d8a\u5de5\u7a0b\u5e08\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u5b66\u9662\u4e0e\u5b66\u90e8",
+      "discipline": "\u5de5\u5b66",
+      "home": "https://nse.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://nse.xjtu.edu.cn/xwdt/tzgg.htm",
+          "verified_on": "2026-08-04"
+        }
+      ]
+    },
+    {
+      "id": "pksy",
+      "name": "\u5f6d\u5eb7\u4e66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u4e66\u9662",
+      "home": "https://pksy.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://pksy.xjtu.edu.cn/tzgg.htm",
+          "level": "undergrad"
+        }
+      ]
+    },
+    {
+      "id": "wen",
+      "name": "\u6587\u6cbb\u4e66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u4e66\u9662",
+      "home": "https://wen.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://wen.xjtu.edu.cn/tzgg.htm",
+          "level": "undergrad"
+        }
+      ]
+    },
+    {
+      "id": "zlsy",
+      "name": "\u5b97\u6fc2\u4e66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u4e66\u9662",
+      "home": "https://zlsy.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://zlsy.xjtu.edu.cn/tzgg.htm",
+          "level": "undergrad"
+        }
+      ]
+    },
+    {
+      "id": "qdsy",
+      "name": "\u542f\u5fb7\u4e66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u4e66\u9662",
+      "home": "https://qdsy.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://qdsy.xjtu.edu.cn/qdzx/tzgg.htm",
+          "level": "undergrad"
+        }
+      ]
+    },
+    {
+      "id": "cy",
+      "name": "\u4ef2\u82f1\u4e66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u4e66\u9662",
+      "home": "https://cy.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a\uff08\u5b98\u7f51\u9996\u9875\uff09",
+          "url": "https://cy.xjtu.edu.cn/",
+          "level": "undergrad",
+          "checked_on": "2026-08-04",
+          "note": "\u5b98\u7f51\u72ec\u7acb\u5217\u8868\u9875\u53ea\u663e\u793a\u6708\u65e5\uff0c\u4f7f\u7528\u9996\u9875\u901a\u77e5\u516c\u544a\u533a\u7684\u5b8c\u6574\u5e74\u6708\u65e5",
+          "selectors": {
+            "item_xpath": "(//ul[.//span[contains(@class, 'date1')]])[1]/li",
+            "link_xpath": ".//a/@href",
+            "title_xpath": ".//a/@title",
+            "date_xpath": ".//span[contains(@class, 'date1')]//text()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lizhi",
+      "name": "\u52b1\u5fd7\u4e66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u4e66\u9662",
+      "home": "https://lizhi.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://lizhi.xjtu.edu.cn/xwtz/tzgg.htm",
+          "level": "undergrad"
+        }
+      ]
+    },
+    {
+      "id": "cssy",
+      "name": "\u5d07\u5b9e\u4e66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u4e66\u9662",
+      "home": "https://cssy.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://cssy.xjtu.edu.cn/tzgg.htm",
+          "level": "undergrad",
+          "checked_on": "2026-08-04",
+          "note": "\u5217\u8868\u4ec5\u663e\u793a\u6708\u65e5\uff0c\u7531\u901a\u7528\u8be6\u60c5\u9875\u65e5\u671f\u89c4\u5219\u8865\u5168\u771f\u5b9e\u5e74\u4efd\uff0c\u4e0d\u4f5c\u5e74\u4efd\u63a8\u6d4b",
+          "selectors": {
+            "item_xpath": "//div[contains(concat(' ', normalize-space(@class), ' '), ' lis_fy ')]//ul/li[.//a[@href]]",
+            "link_xpath": ".//a/@href",
+            "title_xpath": ".//a/@title",
+            "date_xpath": ".//span[contains(concat(' ', normalize-space(@class), ' '), ' fy_time ')]//text()",
+            "detail_date_xpath": "//*[contains(concat(' ', normalize-space(@class), ' '), ' nr_time ')]//text()",
+            "detail_date_max": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "nanyang",
+      "name": "\u5357\u6d0b\u4e66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u4e66\u9662",
+      "home": "https://nanyang.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "verified_on": "2026-08-04",
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://nanyang.xjtu.edu.cn/xwtz/tzgg.htm",
+          "level": "undergrad"
+        }
+      ]
+    },
+    {
+      "id": "bms",
+      "name": "\u57fa\u7840\u533b\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u533b\u5b66\u6559\u80b2",
+      "home": "https://bms.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "channels": [
+        {
+          "id": "xgdt",
+          "name": "\u5b66\u5de5\u52a8\u6001",
+          "url": "https://bms.xjtu.edu.cn/xsgz/xgdt.htm",
+          "verified_on": "2026-08-04"
+        }
+      ]
+    },
+    {
+      "id": "sph",
+      "name": "\u516c\u5171\u536b\u751f\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u533b\u5b66\u6559\u80b2",
+      "home": "https://sph.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://sph.xjtu.edu.cn/xwzx/tzgg.htm",
+          "checked_on": "2026-08-04",
+          "selectors": {
+            "item_xpath": "//div[contains(concat(' ', normalize-space(@class), ' '), ' ej_rightbot ')]",
+            "link_xpath": ".//dd/a/@href",
+            "title_xpath": ".//dd/a/@title",
+            "date_xpath": ".//dd/span/text()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pharm",
+      "name": "\u836f\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u533b\u5b66\u6559\u80b2",
+      "home": "https://pharm.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://pharm.xjtu.edu.cn/xyzx/tzgg.htm",
+          "verified_on": "2026-08-04"
+        }
+      ]
+    },
+    {
+      "id": "forensmed",
+      "name": "\u6cd5\u533b\u5b66\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u533b\u5b66\u6559\u80b2",
+      "home": "https://forensmed.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://forensmed.xjtu.edu.cn/xwgg/tzgg.htm",
+          "verified_on": "2026-08-04"
+        }
+      ]
+    },
+    {
+      "id": "nursing",
+      "name": "\u62a4\u7406\u5b66\u7cfb",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u533b\u5b66\u6559\u80b2",
+      "home": "https://nursing.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://nursing.xjtu.edu.cn/xwgg/tzgg.htm",
+          "verified_on": "2026-08-04"
+        }
+      ]
+    },
+    {
+      "id": "xjtu2h",
+      "name": "\u7b2c\u4e8c\u9644\u5c5e\u533b\u9662\uff08\u7b2c\u4e8c\u4e34\u5e8a\u533b\u5b66\u9662\uff09",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u533b\u5b66\u6559\u80b2",
+      "home": "http://www.2yuan.xjtu.edu.cn/defsyy/",
+      "needs_challenge": false,
+      "channels": [
+        {
+          "id": "bksjy",
+          "name": "\u672c\u79d1\u751f\u6559\u80b2",
+          "url": "http://www.2yuan.xjtu.edu.cn/defsyy/yxjy/bksjy.htm",
+          "level": "undergrad",
+          "checked_on": "2026-08-04",
+          "note": "\u5b98\u7f51\u516c\u5f00\u680f\u76ee\u4ec5\u63d0\u4f9b\u53ef\u7a33\u5b9a\u8bbf\u95ee\u7684 HTTP \u5165\u53e3\uff0c\u680f\u76ee\u540c\u65f6\u5305\u542b\u901a\u77e5\u4e0e\u6559\u80b2\u52a8\u6001\uff1b\u6293\u53d6\u4e0d\u4f20\u8f93\u8d26\u53f7\u3001Cookie \u6216\u4e2a\u4eba\u6570\u636e",
+          "selectors": {
+            "item_xpath": "//ul[contains(concat(' ', normalize-space(@class), ' '), ' lb-list ')]/li[.//a[@href]]",
+            "link_xpath": ".//a/@href",
+            "title_xpath": ".//a/@title",
+            "date_xpath": ".//span/text()",
+            "next_xpath": "//span[contains(concat(' ', normalize-space(@class), ' '), ' p_next ')]/a/@href"
+          }
+        },
+        {
+          "id": "yjsjy",
+          "name": "\u7814\u7a76\u751f\u6559\u80b2",
+          "url": "http://www.2yuan.xjtu.edu.cn/defsyy/yxjy/yjsjy.htm",
+          "level": "grad",
+          "checked_on": "2026-08-04",
+          "note": "\u5b98\u7f51\u516c\u5f00\u680f\u76ee\u4ec5\u63d0\u4f9b\u53ef\u7a33\u5b9a\u8bbf\u95ee\u7684 HTTP \u5165\u53e3\uff0c\u680f\u76ee\u540c\u65f6\u5305\u542b\u901a\u77e5\u4e0e\u6559\u80b2\u52a8\u6001\uff1b\u6293\u53d6\u4e0d\u4f20\u8f93\u8d26\u53f7\u3001Cookie \u6216\u4e2a\u4eba\u6570\u636e",
+          "selectors": {
+            "item_xpath": "//ul[contains(concat(' ', normalize-space(@class), ' '), ' lb-list ')]/li[.//a[@href]]",
+            "link_xpath": ".//a/@href",
+            "title_xpath": ".//a/@title",
+            "date_xpath": ".//span/text()",
+            "next_xpath": "//span[contains(concat(' ', normalize-space(@class), ' '), ' p_next ')]/a/@href"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dental",
+      "name": "\u53e3\u8154\u533b\u9662\uff08\u53e3\u8154\u533b\u5b66\u9662\uff09",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u533b\u5b66\u6559\u80b2",
+      "home": "https://www.dentalxjtu.com/",
+      "needs_challenge": false,
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://www.dentalxjtu.com/xxzx1/tzgg.htm",
+          "checked_on": "2026-08-04",
+          "selectors": {
+            "item_xpath": "//ul[contains(concat(' ', normalize-space(@class), ' '), ' nt4 ')]/li[.//a[@href]]",
+            "link_xpath": ".//a/@href",
+            "title_xpath": ".//h4//text()",
+            "date_xpath": ".//h6//text()",
+            "next_xpath": "//span[contains(concat(' ', normalize-space(@class), ' '), ' p_next ')]/a/@href"
+          }
+        },
+        {
+          "id": "bkjy",
+          "name": "\u672c\u79d1\u6559\u80b2",
+          "url": "https://www.dentalxjtu.com/rcpy/bkjy.htm",
+          "level": "undergrad",
+          "checked_on": "2026-08-04",
+          "note": "\u5b98\u7f51\u680f\u76ee\u540c\u65f6\u5305\u542b\u901a\u77e5\u4e0e\u6559\u80b2\u52a8\u6001",
+          "selectors": {
+            "item_xpath": "//ul[contains(concat(' ', normalize-space(@class), ' '), ' nt4 ')]/li[.//a[@href]]",
+            "link_xpath": ".//a/@href",
+            "title_xpath": ".//h4//text()",
+            "date_xpath": ".//h6//text()",
+            "next_xpath": "//span[contains(concat(' ', normalize-space(@class), ' '), ' p_next ')]/a/@href"
+          }
+        },
+        {
+          "id": "yjsjy",
+          "name": "\u7814\u7a76\u751f\u6559\u80b2",
+          "url": "https://www.dentalxjtu.com/rcpy/yjsjy.htm",
+          "level": "grad",
+          "checked_on": "2026-08-04",
+          "note": "\u5b98\u7f51\u680f\u76ee\u540c\u65f6\u5305\u542b\u901a\u77e5\u4e0e\u6559\u80b2\u52a8\u6001",
+          "selectors": {
+            "item_xpath": "//ul[contains(concat(' ', normalize-space(@class), ' '), ' nt4 ')]/li[.//a[@href]]",
+            "link_xpath": ".//a/@href",
+            "title_xpath": ".//h4//text()",
+            "date_xpath": ".//h6//text()",
+            "next_xpath": "//span[contains(concat(' ', normalize-space(@class), ' '), ' p_next ')]/a/@href"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghi",
+      "name": "\u5168\u7403\u5065\u5eb7\u7814\u7a76\u9662",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u533b\u5b66\u6559\u80b2",
+      "home": "https://ghi.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://ghi.xjtu.edu.cn/xwxx/tzgg.htm",
+          "checked_on": "2026-08-04",
+          "selectors": {
+            "item_xpath": "//div[contains(concat(' ', normalize-space(@class), ' '), ' list-con ')]/ul/li[.//a[@href]]",
+            "link_xpath": ".//a/@href",
+            "title_xpath": ".//a/@title",
+            "date_xpath": ".//span[contains(concat(' ', normalize-space(@class), ' '), ' date ')]/text()",
+            "next_xpath": "//a[normalize-space(.)='\u4e0b\u9875']/@href"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sicmi",
+      "name": "\u56fd\u5bb6\u533b\u5b66\u653b\u5173\u5e73\u53f0\uff08\u4e2d\u5fc3\uff09",
+      "root_group": "\u897f\u5b89\u4ea4\u901a\u5927\u5b66",
+      "category": "\u533b\u5b66\u6559\u80b2",
+      "home": "https://sicmi.xjtu.edu.cn/",
+      "needs_challenge": true,
+      "channels": [
+        {
+          "id": "tzgg",
+          "name": "\u901a\u77e5\u516c\u544a",
+          "url": "https://sicmi.xjtu.edu.cn/index/tzgg.htm",
+          "verified_on": "2026-08-04"
+        }
+      ]
+    }
+  ]
+}

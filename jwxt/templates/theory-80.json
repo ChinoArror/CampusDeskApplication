@@ -1,0 +1,131 @@
+{
+  "name": "\u7406\u8bba\u8bfe\u6a21\u7248-80\u5206",
+  "data": [
+    {
+      "name": "\u8bb2\u89e3\u6e05\u695a\u660e\u767d\uff0c\u6df1\u5165\u6d45\u51fa\u3002",
+      "ZBDM": "2d2a89d3491142cb9e1f6d7254f7997e",
+      "DAPX": "2",
+      "ZGDA": "\u65e0",
+      "TXDM": "01"
+    },
+    {
+      "name": "\u5e08\u5fb7\u5e08\u98ce\u7aef\u6b63\u3002",
+      "ZBDM": "a17dd54130bc4ea7ba81cc6a8e80922b",
+      "DAPX": "2",
+      "ZGDA": "\u65e0",
+      "TXDM": "01"
+    },
+    {
+      "name": "\u80fd\u5145\u5206\u4ecb\u7ecd\u8bfe\u7a0b\u76f8\u5173\u7684\u6700\u65b0\u53d1\u5c55\u8d8b\u52bf\u3002",
+      "ZBDM": "2f7a64d97d8240eca22485187661d439",
+      "DAPX": "2",
+      "ZGDA": "\u65e0",
+      "TXDM": "01"
+    },
+    {
+      "name": "\u6211\u5bf9\u8bfe\u7a0b\u76ee\u6807\u3001\u5b66\u79d1\u7279\u70b9\u6709\u4e86\u66f4\u6df1\u7684\u4e86\u89e3\u3002",
+      "ZBDM": "3fc9a778be5a4934859059b6c5606035",
+      "DAPX": "2",
+      "ZGDA": "\u65e0",
+      "TXDM": "01"
+    },
+    {
+      "name": "\u6559\u5b66\u8ba4\u771f\u3001\u8981\u6c42\u4e25\u683c\u3002",
+      "ZBDM": "f66c5d0789b240d3b435b182e6195870",
+      "DAPX": "2",
+      "ZGDA": "\u65e0",
+      "TXDM": "01"
+    },
+    {
+      "name": "\u6ce8\u91cd\u542f\u53d1\u5f0f\u6559\u5b66\uff0c\u9f13\u52b1\u5b66\u751f\u53c2\u4e0e\u8bfe\u5802\u4e92\u52a8\u3002",
+      "ZBDM": "a221a3eb93d548efb5265a05d6870352",
+      "DAPX": "2",
+      "ZGDA": "\u65e0",
+      "TXDM": "01"
+    },
+    {
+      "name": "\u6307\u5b9a\u7684\u9605\u8bfb\u6750\u6599\u6216\u53c2\u8003\u8d44\u6599\u6709\u4ef7\u503c\u3002",
+      "ZBDM": "9235e7f984ef45268e5ef9f79e0b8b62",
+      "DAPX": "2",
+      "ZGDA": "\u65e0",
+      "TXDM": "01"
+    },
+    {
+      "name": "\u8bfe\u7a0b\u6709\u6311\u6218\u5ea6\uff0c\u80fd\u8c03\u52a8\u6211\u7684\u5b66\u4e60\u5174\u8da3\u3002",
+      "ZBDM": "a37c4fc2da8a47da860c3faaccfb2846",
+      "DAPX": "2",
+      "ZGDA": "\u65e0",
+      "TXDM": "01"
+    },
+    {
+      "name": "\u89e3\u51b3\u5b9e\u9645\u95ee\u9898\u7684\u80fd\u529b\u5f97\u5230\u63d0\u9ad8\u3002",
+      "ZBDM": "55208943436449849d331e1cf14fb5c5",
+      "DAPX": "2",
+      "ZGDA": "\u65e0",
+      "TXDM": "01"
+    },
+    {
+      "name": "\u76f8\u6bd4\u4e8e\u5176\u4ed6\u8bfe\u7a0b\uff0c\u6211\u5b66\u4e60\u8fd9\u95e8\u8bfe\u6536\u83b7\u5f88\u5927\u3002",
+      "ZBDM": "e495924688a14902b514a7527a0e4099",
+      "DAPX": "2",
+      "ZGDA": "\u65e0",
+      "TXDM": "01"
+    },
+    {
+      "name": "\u603b\u4f53\u8bc4\u4ef7\uff08\u8bf7\u4e3a\u4f60\u7684\u8001\u5e08\u6253\u5206\uff09",
+      "ZBDM": "5ca849ad11ac422caeb316d5f269ec84",
+      "DAPX": "2",
+      "ZGDA": "\u65e0",
+      "TXDM": "01"
+    },
+    {
+      "name": "\u6211\u80fd\u591f\u8f83\u597d\u5730\u638c\u63e1\u6559\u5b66\u5185\u5bb9\u3002",
+      "ZBDM": "5e6f960ad1704e2ea9ad413ad3f5fadf",
+      "DAPX": "2",
+      "ZGDA": "\u65e0",
+      "TXDM": "01"
+    },
+    {
+      "name": "\u4f60\u662f\u5426\u539f\u610f\u5411\u4f60\u7684\u5b66\u5f1f\u5b66\u59b9\u63a8\u8350\u8fd9\u4f4d\u8001\u5e08\u7684\u8bfe\u7a0b\u3002",
+      "ZBDM": "87a7414f5a7b42f4b88b55424994a6b8",
+      "DAPX": "1",
+      "ZGDA": "\u65e0",
+      "TXDM": "01"
+    },
+    {
+      "name": "\u5bf9\u6559\u5b66\u4e2d\u4f7f\u7528\u7684\u6559\u6750\u5341\u5206\u6ee1\u610f",
+      "ZBDM": "4a45ce67d5b744618ecd9c816c15fdbf",
+      "DAPX": "2",
+      "ZGDA": "\u65e0",
+      "TXDM": "01"
+    },
+    {
+      "name": "\u6559\u6750\u5370\u5237\u6e05\u6670\uff0c\u6587\u5b57\u56fe\u6807\u89c4\u8303\uff0c\u9519\u8bef\u8f83\u5c11",
+      "ZBDM": "ec038ed05ae6415dbd433f956b0af9dd",
+      "DAPX": "2",
+      "ZGDA": "\u65e0",
+      "TXDM": "01"
+    },
+    {
+      "name": "\u6559\u6750\u601d\u60f3\u89c2\u70b9\u6b63\u786e\uff0c\u5185\u5bb9\u8868\u8ff0\u6e05\u695a\uff0c\u5bcc\u6709\u542f\u53d1\u6027\uff0c\u4fbf\u4e8e\u5b66\u4e60\u548c\u7406\u89e3\u77e5\u8bc6\uff0c\u53ef\u6ee1\u8db3\u672c\u95e8\u8bfe\u7a0b\u4f7f\u7528\u9700\u6c42",
+      "ZBDM": "15b54f4dd06a47e3a8d9b145364dd6b7",
+      "DAPX": "2",
+      "ZGDA": "\u65e0",
+      "TXDM": "01"
+    },
+    {
+      "name": "\u6559\u6750\u77e5\u8bc6\u7ed3\u6784\u5b8c\u6574\uff0c\u5185\u5bb9\u4e0e\u65f6\u4ff1\u8fdb\uff0c\u7406\u8bba\u8054\u7cfb\u5b9e\u9645\uff0c\u80fd\u53cd\u6620\u672c\u5b66\u79d1\u524d\u6cbf\u7814\u7a76\u6210\u679c",
+      "ZBDM": "27b0b668367a4761b22c757cebb85580",
+      "DAPX": "2",
+      "ZGDA": "\u65e0",
+      "TXDM": "01"
+    },
+    {
+      "name": "\u8bf7\u5199\u4e0b\u8001\u5e08\u6559\u5b66\u65b9\u9762\u7684\u4f18\u70b9\u6216\u6709\u5f85\u6539\u8fdb\u7684\u5730\u65b9\uff0c\u4ee5\u53ca\u5bf9\u4f7f\u7528\u6559\u6750\u7684\u610f\u89c1\u548c\u5efa\u8bae\uff1a",
+      "ZBDM": "9019c8ec21a0429fac0f9b9242aa7c46",
+      "DAPX": "1",
+      "ZGDA": "\u65e0",
+      "TXDM": "02"
+    }
+  ]
+}

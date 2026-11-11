@@ -1,0 +1,719 @@
+{
+  "purpose": "offline_reference_only",
+  "routes": {
+    "identity.entry": {
+      "url": "https://u-tokyo.edu/cas/login",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "session.sign_in"
+      ],
+      "wire_parameters": [
+        "service"
+      ]
+    },
+    "identity.submit": {
+      "url": "https://u-tokyo.edu/cas/login",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "session.sign_in"
+      ],
+      "wire_parameters": [
+        "username",
+        "password",
+        "execution",
+        "_eventId",
+        "submit1",
+        "fpVisitorId",
+        "captcha",
+        "currentMenu",
+        "failN",
+        "mfaState",
+        "geolocation",
+        "trustAgent"
+      ]
+    },
+    "identity.captcha": {
+      "url": "https://u-tokyo.edu/cas/captcha.jpg",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "session.sign_in"
+      ],
+      "wire_parameters": []
+    },
+    "identity.verify_gate": {
+      "url": "https://u-tokyo.edu/cas/mfa/detect",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "session.sign_in"
+      ],
+      "wire_parameters": [
+        "username",
+        "password",
+        "fpVisitorId",
+        "loginType"
+      ]
+    },
+    "identity.send_code": {
+      "url": "https://u-tokyo.edu/attest/api/guard/securephone/send",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "session.send_code"
+      ],
+      "wire_parameters": [
+        "gid"
+      ]
+    },
+    "identity.verify_code": {
+      "url": "https://u-tokyo.edu/attest/api/guard/securephone/valid",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "session.verify"
+      ],
+      "wire_parameters": [
+        "gid",
+        "code"
+      ]
+    },
+    "identity.public_key": {
+      "url": "https://u-tokyo.edu/cas/jwt/publicKey",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "session.sign_in"
+      ],
+      "wire_parameters": []
+    },
+    "schedule.term": {
+      "url": "https://u-tokyo.edu/jwapp/sys/wdkb/modules/jshkcb/dqxnxq.do",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "weekly.list"
+      ],
+      "wire_parameters": []
+    },
+    "schedule.weekly": {
+      "url": "https://u-tokyo.edu/jwapp/sys/wdkb/modules/xskcb/xskcb.do",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "weekly.list",
+        "preview.list"
+      ],
+      "wire_parameters": [
+        "XNXQDM"
+      ]
+    },
+    "schedule.exams": {
+      "url": "https://u-tokyo.edu/jwapp/sys/studentWdksapApp/modules/wdksap/wdksap.do",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "weekly.list"
+      ],
+      "wire_parameters": [
+        "XNXQDM",
+        "*order"
+      ]
+    },
+    "schedule.term_start": {
+      "url": "https://u-tokyo.edu/jwapp/sys/wdkb/modules/jshkcb/cxjcs.do",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "weekly.list",
+        "calendar.list"
+      ],
+      "wire_parameters": [
+        "XN",
+        "XQ"
+      ]
+    },
+    "attendance.semesters": {
+      "url": "https://u-tokyo.edu/student/service/timetable/semesters",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "weekly.list",
+        "attendance.list"
+      ],
+      "wire_parameters": []
+    },
+    "attendance.weekly": {
+      "url": "https://u-tokyo.edu/student/service/timetable/weekly",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "weekly.list"
+      ],
+      "wire_parameters": [
+        "semesterId"
+      ]
+    },
+    "attendance.streams": {
+      "url": "https://u-tokyo.edu/student/pc/attendance-streams/page",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "attendance.list"
+      ],
+      "wire_parameters": [
+        "pageNum",
+        "pageSize",
+        "data.startDate",
+        "data.endDate"
+      ]
+    },
+    "attendance.records": {
+      "url": "https://u-tokyo.edu/student/pc/attendance-records/page",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "attendance.list"
+      ],
+      "wire_parameters": [
+        "pageNum",
+        "pageSize",
+        "data.startDate",
+        "data.endDate"
+      ]
+    },
+    "grades.rows": {
+      "url": "https://u-tokyo.edu/jwapp/sys/cjcx/modules/cjcx/xscjcx.do",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "grades.list"
+      ],
+      "wire_parameters": [
+        "pageSize",
+        "pageNumber",
+        "querySetting"
+      ]
+    },
+    "directory.terms": {
+      "url": "https://u-tokyo.edu/jwapp/sys/kcbcx/modules/bjkcb/xnxqcx.do",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "directory.list"
+      ],
+      "wire_parameters": [
+        "*order"
+      ]
+    },
+    "directory.departments": {
+      "url": "https://u-tokyo.edu/reference/departments",
+      "method": "POST",
+      "kind": "alias",
+      "operations": [
+        "directory.list"
+      ],
+      "wire_parameters": []
+    },
+    "directory.rows": {
+      "url": "https://u-tokyo.edu/jwapp/sys/kcbcx/modules/qxkcb/qxfbkccx.do",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "directory.list"
+      ],
+      "wire_parameters": [
+        "querySetting",
+        "*order",
+        "SKXQ",
+        "KSJC",
+        "JSJC",
+        "pageSize",
+        "pageNumber"
+      ]
+    },
+    "rooms.campuses": {
+      "url": "https://u-tokyo.edu/reference/campuses",
+      "method": "POST",
+      "kind": "alias",
+      "operations": [
+        "rooms.list"
+      ],
+      "wire_parameters": []
+    },
+    "rooms.buildings": {
+      "url": "https://u-tokyo.edu/reference/buildings",
+      "method": "POST",
+      "kind": "alias",
+      "operations": [
+        "rooms.list"
+      ],
+      "wire_parameters": []
+    },
+    "rooms.rows": {
+      "url": "https://u-tokyo.edu/jwapp/sys/kxjas/modules/kxjscx/cxkxjs.do",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "rooms.list"
+      ],
+      "wire_parameters": [
+        "XXXQDM",
+        "JXLDM",
+        "KXRQ",
+        "KSJC",
+        "JSJC",
+        "pageSize",
+        "pageNumber"
+      ]
+    },
+    "registration.entry": {
+      "url": "https://u-tokyo.edu/xsxkapp/sys/xsxkapp/*default/index.do",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "catalog.list",
+        "enrolled.list",
+        "registration.submit"
+      ],
+      "wire_parameters": []
+    },
+    "registration.register": {
+      "url": "https://u-tokyo.edu/xsxkapp/sys/xsxkapp/student/register.do",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "catalog.list"
+      ],
+      "wire_parameters": [
+        "number"
+      ]
+    },
+    "registration.student": {
+      "url": "https://u-tokyo.edu/xsxkapp/sys/xsxkapp/student/{student_id}.do",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "catalog.list"
+      ],
+      "wire_parameters": []
+    },
+    "registration.batch_categories": {
+      "url": "https://u-tokyo.edu/xsxkapp/sys/xsxkapp/mobile/querySummary.do",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "catalog.list"
+      ],
+      "wire_parameters": [
+        "studentCode",
+        "electiveBatchCode"
+      ]
+    },
+    "registration.dictionary": {
+      "url": "https://u-tokyo.edu/xsxkapp/sys/xsxkapp/publicinfo/dictionary.do",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "catalog.list"
+      ],
+      "wire_parameters": [
+        "timestamp"
+      ]
+    },
+    "registration.section_detail": {
+      "url": "https://u-tokyo.edu/xsxkapp/sys/xsxkapp/publicinfo/queryjxb.do",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "catalog.list"
+      ],
+      "wire_parameters": [
+        "xklcdm",
+        "jxbid"
+      ]
+    },
+    "registration.recommended": {
+      "url": "https://u-tokyo.edu/xsxkapp/sys/xsxkapp/elective/recommendedCourse.do",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "catalog.list"
+      ],
+      "wire_parameters": [
+        "querySetting"
+      ]
+    },
+    "registration.program": {
+      "url": "https://u-tokyo.edu/xsxkapp/sys/xsxkapp/elective/programCourse.do",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "catalog.list"
+      ],
+      "wire_parameters": [
+        "querySetting"
+      ]
+    },
+    "registration.public": {
+      "url": "https://u-tokyo.edu/xsxkapp/sys/xsxkapp/elective/publicCourse.do",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "catalog.list"
+      ],
+      "wire_parameters": [
+        "querySetting"
+      ]
+    },
+    "registration.search": {
+      "url": "https://u-tokyo.edu/xsxkapp/sys/xsxkapp/elective/queryCourse.do",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "catalog.list"
+      ],
+      "wire_parameters": [
+        "querySetting",
+        "electiveBatchCode"
+      ]
+    },
+    "registration.enrolled": {
+      "url": "https://u-tokyo.edu/xsxkapp/sys/xsxkapp/elective/courseResult.do",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "enrolled.list",
+        "preview.list"
+      ],
+      "wire_parameters": [
+        "timestamp",
+        "studentCode",
+        "electiveBatchCode"
+      ]
+    },
+    "registration.enrolled_preferences": {
+      "url": "https://u-tokyo.edu/xsxkapp/sys/xsxkapp/elective/volunteerResult.do",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "enrolled.list",
+        "preview.list"
+      ],
+      "wire_parameters": [
+        "timestamp",
+        "studentCode",
+        "electiveBatchCode"
+      ]
+    },
+    "registration.enrolled_public": {
+      "url": "https://u-tokyo.edu/xsxkapp/sys/xsxkapp/elective/publicCourseResult.do",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "enrolled.list",
+        "preview.list"
+      ],
+      "wire_parameters": [
+        "timestamp",
+        "studentCode",
+        "electiveBatchCode"
+      ]
+    },
+    "registration.withdrawals": {
+      "url": "https://u-tokyo.edu/xsxkapp/sys/xsxkapp/elective/returnResults.do",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "withdrawals.list"
+      ],
+      "wire_parameters": [
+        "timestamp",
+        "studentCode",
+        "electiveBatchCode"
+      ]
+    },
+    "registration.submit": {
+      "url": "https://u-tokyo.edu/xsxkapp/sys/xsxkapp/elective/volunteer.do",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "registration.submit"
+      ],
+      "wire_parameters": [
+        "addParam"
+      ]
+    },
+    "registration.status": {
+      "url": "https://u-tokyo.edu/xsxkapp/sys/xsxkapp/elective/studentstatus.do",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "registration.status"
+      ],
+      "wire_parameters": [
+        "studentCode"
+      ]
+    },
+    "registration.withdraw": {
+      "url": "https://u-tokyo.edu/xsxkapp/sys/xsxkapp/elective/deleteVolunteer.do",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "registration.withdraw"
+      ],
+      "wire_parameters": [
+        "timestamp",
+        "deleteParam"
+      ]
+    },
+    "learning.courses": {
+      "url": "https://u-tokyo.edu/api/my-courses",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "learning.list"
+      ],
+      "wire_parameters": []
+    },
+    "learning.activities": {
+      "url": "https://u-tokyo.edu/api/courses/{course_id}/activities",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "learning.list"
+      ],
+      "wire_parameters": []
+    },
+    "learning.detail": {
+      "url": "https://u-tokyo.edu/api/activities/{activity_id}",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "learning.open"
+      ],
+      "wire_parameters": []
+    },
+    "learning.upload": {
+      "url": "https://u-tokyo.edu/api/uploads/{upload_id}/blob",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "learning.open"
+      ],
+      "wire_parameters": []
+    },
+    "learning.player": {
+      "url": "https://u-tokyo.edu/api/lessons/{lesson_id}/player-url",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "learning.open"
+      ],
+      "wire_parameters": []
+    },
+    "evaluations.tasks": {
+      "url": "https://u-tokyo.edu/api/quality/my/tasks",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "evaluations.list"
+      ],
+      "wire_parameters": []
+    },
+    "evaluations.courses": {
+      "url": "https://u-tokyo.edu/api/quality/tasks/{task_id}/grouped-courses",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "evaluations.list"
+      ],
+      "wire_parameters": []
+    },
+    "evaluations.responses": {
+      "url": "https://u-tokyo.edu/api/quality/responses/{response_id}",
+      "method": "VARIES",
+      "kind": "retained",
+      "operations": [
+        "evaluations.submit"
+      ],
+      "wire_parameters": []
+    },
+    "profile.details": {
+      "url": "https://u-tokyo.edu/profile/details",
+      "method": "VARIES",
+      "kind": "alias",
+      "operations": [
+        "profile.list"
+      ],
+      "wire_parameters": []
+    },
+    "calendar.page": {
+      "url": "https://u-tokyo.edu/xxfw/xl.htm",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "calendar.list"
+      ],
+      "wire_parameters": []
+    },
+    "wallet.card": {
+      "url": "https://u-tokyo.edu/berserker-app/ykt/tsm/queryCard",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "wallet.list"
+      ],
+      "wire_parameters": [
+        "synAccessSource"
+      ]
+    },
+    "wallet.transactions": {
+      "url": "https://u-tokyo.edu/berserker-search/search/personal/turnover",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "wallet.list"
+      ],
+      "wire_parameters": [
+        "size",
+        "current",
+        "timeFrom",
+        "timeTo",
+        "synAccessSource"
+      ]
+    },
+    "facilities.products": {
+      "url": "https://u-tokyo.edu/web/product/productData.html",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "facilities.list"
+      ],
+      "wire_parameters": [
+        "page",
+        "rows",
+        "merccode",
+        "remark"
+      ]
+    },
+    "facilities.available": {
+      "url": "https://u-tokyo.edu/web/product/findOkArea.html",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "facilities.list"
+      ],
+      "wire_parameters": [
+        "s_date",
+        "serviceid"
+      ]
+    },
+    "facilities.book": {
+      "url": "https://u-tokyo.edu/web/order/tobook.html",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "facilities.reserve"
+      ],
+      "wire_parameters": [
+        "param",
+        "yzm",
+        "json"
+      ]
+    },
+    "facilities.cancel": {
+      "url": "https://u-tokyo.edu/web/order/delorder.html",
+      "method": "POST",
+      "kind": "retained",
+      "operations": [
+        "facilities.cancel"
+      ],
+      "wire_parameters": [
+        "orderid",
+        "json"
+      ]
+    },
+    "library.search": {
+      "url": "https://u-tokyo.edu/qseat",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "library.list"
+      ],
+      "wire_parameters": []
+    },
+    "library.book": {
+      "url": "https://u-tokyo.edu/library/reservations/create",
+      "method": "VARIES",
+      "kind": "alias",
+      "operations": [
+        "library.reserve"
+      ],
+      "wire_parameters": []
+    },
+    "library.cancel": {
+      "url": "https://u-tokyo.edu/library/reservations/cancel",
+      "method": "VARIES",
+      "kind": "alias",
+      "operations": [
+        "library.cancel"
+      ],
+      "wire_parameters": []
+    },
+    "library.check_in": {
+      "url": "https://u-tokyo.edu/library/reservations/check-in",
+      "method": "VARIES",
+      "kind": "alias",
+      "operations": [
+        "library.check_in"
+      ],
+      "wire_parameters": []
+    },
+    "fitness.years": {
+      "url": "https://u-tokyo.edu/fitness/fitnessYear",
+      "method": "POST",
+      "kind": "suffix",
+      "operations": [
+        "fitness.list"
+      ],
+      "wire_parameters": [
+        "from"
+      ]
+    },
+    "fitness.score": {
+      "url": "https://u-tokyo.edu/Report/getStudentScore",
+      "method": "POST",
+      "kind": "suffix",
+      "operations": [
+        "fitness.list"
+      ],
+      "wire_parameters": [
+        "year_num"
+      ]
+    },
+    "notices.source": {
+      "url": "https://u-tokyo.edu/notices/source",
+      "method": "GET",
+      "kind": "alias",
+      "operations": [
+        "notices.list"
+      ],
+      "wire_parameters": []
+    },
+    "facilities.locked": {
+      "url": "https://u-tokyo.edu/web/product/findLockArea.html",
+      "method": "GET",
+      "kind": "retained",
+      "operations": [
+        "facilities.list"
+      ],
+      "wire_parameters": [
+        "s_date",
+        "serviceid"
+      ]
+    }
+  }
+}

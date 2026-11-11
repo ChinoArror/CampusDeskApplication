@@ -1,0 +1,452 @@
+{
+  "weekly": [
+    {
+      "id": "t-1",
+      "course": "Design Methods",
+      "day": 1,
+      "start_period": 1,
+      "end_period": 2,
+      "room": "North Studio 2",
+      "teacher": "Avery Stone"
+    },
+    {
+      "id": "t-2",
+      "course": "Applied Statistics",
+      "day": 3,
+      "start_period": 3,
+      "end_period": 4,
+      "room": "Field Hall 204",
+      "teacher": "Mina Reed"
+    },
+    {
+      "id": "t-3",
+      "course": "Design Methods",
+      "day": 4,
+      "start_period": 5,
+      "end_period": 6,
+      "room": "North Studio 2",
+      "teacher": "Avery Stone"
+    }
+  ],
+  "attendance": [
+    {
+      "id": "a-1",
+      "course": "Design Methods",
+      "date": "2030-10-14",
+      "status": "Present",
+      "method": "Classroom check-in"
+    },
+    {
+      "id": "a-2",
+      "course": "Applied Statistics",
+      "date": "2030-10-16",
+      "status": "Excused",
+      "method": "Reviewed absence"
+    }
+  ],
+  "grades": [
+    {
+      "id": "g-1",
+      "course": "Design Methods",
+      "term": "2030 Autumn",
+      "credits": 2,
+      "grade": "A",
+      "points": 4
+    },
+    {
+      "id": "g-2",
+      "course": "Applied Statistics",
+      "term": "2030 Autumn",
+      "credits": 3,
+      "grade": "B+",
+      "points": 3.3
+    }
+  ],
+  "learning": [
+    {
+      "id": "m-1",
+      "course": "Design Methods",
+      "title": "Studio brief",
+      "kind": "Document",
+      "due_date": null,
+      "state": "Available"
+    },
+    {
+      "id": "m-2",
+      "course": "Design Methods",
+      "title": "Prototype reflection",
+      "kind": "Assignment",
+      "due_date": "2030-11-01",
+      "state": "Open"
+    },
+    {
+      "id": "m-3",
+      "course": "Applied Statistics",
+      "title": "Sampling review",
+      "kind": "Video",
+      "due_date": null,
+      "state": "Available"
+    }
+  ],
+  "directory": [
+    {
+      "id": "c-1",
+      "code": "ARC-104",
+      "course": "Design Methods",
+      "term": "2030 Autumn",
+      "subject": "Design",
+      "teacher": "Avery Stone",
+      "credits": 2,
+      "meeting": "Mon 1-2; Thu 5-6",
+      "room": "North Studio 2",
+      "capacity": 24,
+      "enrolled": 20
+    },
+    {
+      "id": "c-2",
+      "code": "STA-212",
+      "course": "Applied Statistics",
+      "term": "2030 Autumn",
+      "subject": "Science",
+      "teacher": "Mina Reed",
+      "credits": 3,
+      "meeting": "Wed 3-4",
+      "room": "Field Hall 204",
+      "capacity": 30,
+      "enrolled": 30
+    }
+  ],
+  "catalog": [
+    {
+      "id": "sec-1",
+      "course_id": "course-1",
+      "code": "ARC-104",
+      "course": "Design Methods",
+      "section": "01",
+      "category": "Elective",
+      "teacher": "Avery Stone",
+      "credits": 2,
+      "meeting": "Mon 1-2",
+      "capacity": 24,
+      "enrolled": 20,
+      "conflict": false
+    },
+    {
+      "id": "sec-2",
+      "course_id": "course-1",
+      "code": "ARC-104",
+      "course": "Design Methods",
+      "section": "02",
+      "category": "Elective",
+      "teacher": "Jamie Vale",
+      "credits": 2,
+      "meeting": "Thu 5-6",
+      "capacity": 24,
+      "enrolled": 24,
+      "conflict": true
+    },
+    {
+      "id": "sec-3",
+      "course_id": "course-2",
+      "code": "STA-212",
+      "course": "Applied Statistics",
+      "section": "01",
+      "category": "Core",
+      "teacher": "Mina Reed",
+      "credits": 3,
+      "meeting": "Wed 3-4",
+      "capacity": 30,
+      "enrolled": 27,
+      "conflict": false
+    }
+  ],
+  "favorites": [
+    {
+      "id": "fav-1",
+      "section_id": "sec-1",
+      "code": "ARC-104",
+      "course": "Design Methods",
+      "teacher": "Avery Stone"
+    }
+  ],
+  "plans": [
+    {
+      "id": "plan-1",
+      "name": "Next term",
+      "target_credits": 8,
+      "section_ids": [
+        "sec-1"
+      ],
+      "notes": "Design elective shortlist"
+    }
+  ],
+  "preferences": [
+    {
+      "id": "pref-1",
+      "section_id": "sec-1",
+      "course": "Design Methods",
+      "rank": 1,
+      "status": "Draft"
+    }
+  ],
+  "watchlist": [
+    {
+      "id": "watch-1",
+      "section_id": "sec-2",
+      "course": "Design Methods",
+      "interval_seconds": 30,
+      "enabled": false,
+      "status": "Paused",
+      "last_checked_at": null,
+      "starts_at": null,
+      "ends_at": null,
+      "keep_awake": true
+    }
+  ],
+  "queue": [
+    {
+      "id": "queue-1",
+      "section_id": "sec-3",
+      "course": "Applied Statistics",
+      "priority": 1,
+      "enabled": false,
+      "starts_at": null,
+      "status": "Draft",
+      "ends_at": null,
+      "keep_awake": true,
+      "max_enrollments": 1,
+      "credit_limit": null,
+      "stop_on_failure": false
+    }
+  ],
+  "enrolled": [
+    {
+      "id": "enr-1",
+      "section_id": "sec-1",
+      "code": "ARC-104",
+      "course": "Design Methods",
+      "teacher": "Avery Stone",
+      "credits": 2,
+      "meeting": "Mon 1-2",
+      "can_withdraw": true
+    }
+  ],
+  "withdrawals": [
+    {
+      "id": "w-1",
+      "section_id": "sec-7",
+      "course": "Sound and Space",
+      "requested_at": "2030-10-10T12:00:00Z",
+      "status": "Completed",
+      "message": "Withdrawal confirmed"
+    }
+  ],
+  "preview": [
+    {
+      "id": "p-1",
+      "course": "Design Methods",
+      "day": 1,
+      "start_period": 1,
+      "end_period": 2,
+      "room": "North Studio 2",
+      "teacher": "Avery Stone",
+      "state": "Confirmed"
+    },
+    {
+      "id": "p-2",
+      "course": "Applied Statistics",
+      "day": 3,
+      "start_period": 3,
+      "end_period": 4,
+      "room": "Field Hall 204",
+      "teacher": "Mina Reed",
+      "state": "Planned"
+    }
+  ],
+  "activity": [
+    {
+      "id": "run-1",
+      "section_id": "sec-3",
+      "stage": "Submitted",
+      "elapsed_ms": 52,
+      "status": "Accepted",
+      "message": "Request received"
+    },
+    {
+      "id": "run-2",
+      "section_id": "sec-3",
+      "stage": "Confirmed",
+      "elapsed_ms": 245,
+      "status": "Completed",
+      "message": "Enrollment list checked"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "e-1",
+      "course": "Design Methods",
+      "teacher": "Avery Stone",
+      "due_date": "2030-11-12",
+      "status": "Pending"
+    }
+  ],
+  "profile": [
+    {
+      "id": "profile-1",
+      "name": "Riley Brooks",
+      "program": "Interaction Design",
+      "cohort": "2030",
+      "adviser": "Morgan Vale",
+      "status": "Active"
+    }
+  ],
+  "calendar": [
+    {
+      "id": "evt-1",
+      "term": "2030 Autumn",
+      "title": "Teaching begins",
+      "starts_on": "2030-09-02",
+      "ends_on": "2030-09-02",
+      "category": "Teaching"
+    },
+    {
+      "id": "evt-2",
+      "term": "2030 Autumn",
+      "title": "Independent study week",
+      "starts_on": "2030-10-21",
+      "ends_on": "2030-10-25",
+      "category": "Academic break"
+    }
+  ],
+  "wallet": [
+    {
+      "id": "tx-1",
+      "occurred_at": "2030-10-15T12:20:00Z",
+      "description": "Commons cafe",
+      "amount": -6.5,
+      "balance": 42.5,
+      "currency": "Demo credits"
+    },
+    {
+      "id": "tx-2",
+      "occurred_at": "2030-10-16T09:10:00Z",
+      "description": "Print desk",
+      "amount": -1.2,
+      "balance": 41.3,
+      "currency": "Demo credits"
+    }
+  ],
+  "facilities": [
+    {
+      "id": "slot-1",
+      "location": "West Recreation Hall",
+      "activity": "Badminton",
+      "starts_at": "2030-10-18T14:00:00Z",
+      "ends_at": "2030-10-18T15:00:00Z",
+      "status": "Available"
+    },
+    {
+      "id": "slot-2",
+      "location": "West Recreation Hall",
+      "activity": "Table tennis",
+      "starts_at": "2030-10-18T15:00:00Z",
+      "ends_at": "2030-10-18T16:00:00Z",
+      "status": "Reserved"
+    }
+  ],
+  "library": [
+    {
+      "id": "seat-1",
+      "location": "Central Library",
+      "room": "Quiet study",
+      "seat": "B12",
+      "starts_at": "2030-10-18T12:00:00Z",
+      "ends_at": "2030-10-18T14:00:00Z",
+      "status": "Available"
+    },
+    {
+      "id": "seat-2",
+      "location": "Central Library",
+      "room": "Quiet study",
+      "seat": "B13",
+      "starts_at": "2030-10-18T12:00:00Z",
+      "ends_at": "2030-10-18T14:00:00Z",
+      "status": "Reserved"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room-1",
+      "location": "North Campus",
+      "room": "Field Hall 204",
+      "date": "2030-10-18",
+      "from_period": 3,
+      "to_period": 4,
+      "seats": 48,
+      "available": true
+    },
+    {
+      "id": "room-2",
+      "location": "North Campus",
+      "room": "Field Hall 206",
+      "date": "2030-10-18",
+      "from_period": 3,
+      "to_period": 4,
+      "seats": 72,
+      "available": true
+    }
+  ],
+  "fitness": [
+    {
+      "id": "fit-1",
+      "term": "2030 Autumn",
+      "event": "Sprint",
+      "value": 8.2,
+      "unit": "seconds",
+      "score": 86
+    },
+    {
+      "id": "fit-2",
+      "term": "2030 Autumn",
+      "event": "Standing jump",
+      "value": 2.1,
+      "unit": "meters",
+      "score": 91
+    }
+  ],
+  "notices": [
+    {
+      "id": "notice-1",
+      "title": "Studio hours extended",
+      "source": "Academic office",
+      "published_at": "2030-10-15T09:00:00Z",
+      "summary": "The studio closes at 19:00 during project week.",
+      "read": false
+    },
+    {
+      "id": "notice-2",
+      "title": "Library orientation",
+      "source": "Library desk",
+      "published_at": "2030-10-16T11:00:00Z",
+      "summary": "Orientation begins at the information desk.",
+      "read": true
+    }
+  ],
+  "links": [
+    {
+      "id": "link-1",
+      "label": "Sample resource",
+      "kind": "Internal reference",
+      "value": "demo:resource/sample"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "acct-1",
+      "label": "Demo profile",
+      "active": true,
+      "status": "Connected",
+      "expires_at": null
+    }
+  ]
+}

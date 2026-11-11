@@ -1,0 +1,58 @@
+{
+  "registration": {
+    "code": "1",
+    "msg": "Success",
+    "totalCount": "1",
+    "dataList": [
+      {
+        "courseNumber": "ARC-104",
+        "courseName": "Design Methods",
+        "credit": "2",
+        "tcList": [
+          {
+            "teachingClassID": "sec-1",
+            "courseIndex": "01",
+            "teacherName": "Avery Stone",
+            "teachingPlace": "Mon 1-2, North Studio 2",
+            "classCapacity": "24",
+            "numberOfSelected": "20",
+            "isConflict": "0"
+          }
+        ]
+      }
+    ]
+  },
+  "rooms": {
+    "datas": {
+      "cxkxjs": {
+        "rows": [
+          {
+            "JASMC": "Field Hall 204",
+            "JXLDM_DISPLAY": "Field Hall",
+            "XXXQDM_DISPLAY": "North Campus",
+            "JASLXDM": "room-type-demo",
+            "SKZWS": 48,
+            "KSZWS": 32
+          }
+        ]
+      }
+    }
+  },
+  "weekly": {
+    "datas": {
+      "xskcb": {
+        "rows": [
+          {
+            "KCM": "Design Methods",
+            "SKJS": "Avery Stone",
+            "JASMC": "North Studio 2",
+            "SKXQ": "1",
+            "KSJC": "1",
+            "JSJC": "2",
+            "SKZC": "0000001100000000"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,6029 @@
+{
+  "version": "1.0",
+  "context": {
+    "type": "object",
+    "properties": {
+      "locale": {
+        "type": "string",
+        "minLength": 2
+      },
+      "active_account_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "locale",
+      "active_account_id"
+    ],
+    "additionalProperties": false
+  },
+  "error": {
+    "type": "object",
+    "properties": {
+      "code": {
+        "type": "string",
+        "minLength": 1
+      },
+      "message_key": {
+        "type": "string"
+      },
+      "message_args": {
+        "type": "object"
+      },
+      "retryable": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "code",
+      "message_key",
+      "message_args",
+      "retryable"
+    ],
+    "additionalProperties": false
+  },
+  "operations": {
+    "weekly.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "week": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 53
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "week",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "course": {
+                  "type": "string"
+                },
+                "day": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 7
+                },
+                "start_period": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "end_period": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "room": {
+                  "type": "string"
+                },
+                "teacher": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "course",
+                "day",
+                "start_period",
+                "end_period",
+                "room",
+                "teacher"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "attendance.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "term": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "term",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "course": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "course",
+                "date",
+                "status",
+                "method"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "grades.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "term": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "term",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "course": {
+                  "type": "string"
+                },
+                "term": {
+                  "type": "string"
+                },
+                "credits": {
+                  "type": "number"
+                },
+                "grade": {
+                  "type": "string"
+                },
+                "points": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "course",
+                "term",
+                "credits",
+                "grade",
+                "points"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "learning.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "course": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "course",
+          "kind",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "course": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "due_date": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "state": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "course",
+                "title",
+                "kind",
+                "due_date",
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "learning.open": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "directory.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "term": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "term",
+          "subject",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "code": {
+                  "type": "string"
+                },
+                "course": {
+                  "type": "string"
+                },
+                "term": {
+                  "type": "string"
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "teacher": {
+                  "type": "string"
+                },
+                "credits": {
+                  "type": "number"
+                },
+                "meeting": {
+                  "type": "string"
+                },
+                "room": {
+                  "type": "string"
+                },
+                "capacity": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "enrolled": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "code",
+                "course",
+                "term",
+                "subject",
+                "teacher",
+                "credits",
+                "meeting",
+                "room",
+                "capacity",
+                "enrolled"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "catalog.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "min_credits": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "max_credits": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "open_only": {
+            "type": "boolean"
+          },
+          "hide_conflicts": {
+            "type": "boolean"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "category",
+          "min_credits",
+          "max_credits",
+          "open_only",
+          "hide_conflicts",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "course_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "code": {
+                  "type": "string"
+                },
+                "course": {
+                  "type": "string"
+                },
+                "section": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "teacher": {
+                  "type": "string"
+                },
+                "credits": {
+                  "type": "number"
+                },
+                "meeting": {
+                  "type": "string"
+                },
+                "capacity": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "enrolled": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "conflict": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "course_id",
+                "code",
+                "course",
+                "section",
+                "category",
+                "teacher",
+                "credits",
+                "meeting",
+                "capacity",
+                "enrolled",
+                "conflict"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "favorites.add": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "section_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "section_id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "plans.add_section": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "section_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "plan_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "section_id",
+          "plan_id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "preferences.save": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "section_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "section_id",
+          "rank"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "watchlist.add": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "section_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600
+          },
+          "starts_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ends_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "keep_awake": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "section_id",
+          "interval_seconds",
+          "starts_at",
+          "ends_at",
+          "keep_awake"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "queue.add": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "section_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "section_id",
+          "priority"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "registration.submit": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "section_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "section_id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "favorites.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "section_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "code": {
+                  "type": "string"
+                },
+                "course": {
+                  "type": "string"
+                },
+                "teacher": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "section_id",
+                "code",
+                "course",
+                "teacher"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "favorites.remove": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "plans.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "name": {
+                  "type": "string"
+                },
+                "target_credits": {
+                  "type": "number"
+                },
+                "section_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "notes": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "target_credits",
+                "section_ids",
+                "notes"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "plans.create": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "target_credits": {
+            "type": "number"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "target_credits",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "plans.remove_section": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "section_id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "preferences.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "section_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "course": {
+                  "type": "string"
+                },
+                "rank": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "section_id",
+                "course",
+                "rank",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "preferences.remove": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "watchlist.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "section_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "course": {
+                  "type": "string"
+                },
+                "interval_seconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3600
+                },
+                "enabled": {
+                  "type": "boolean"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "last_checked_at": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "starts_at": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "ends_at": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "keep_awake": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "section_id",
+                "course",
+                "interval_seconds",
+                "enabled",
+                "status",
+                "last_checked_at",
+                "starts_at",
+                "ends_at",
+                "keep_awake"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "watchlist.update": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "starts_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ends_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "keep_awake": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "interval_seconds",
+          "enabled",
+          "starts_at",
+          "ends_at",
+          "keep_awake"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "watchlist.remove": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "queue.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "section_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "course": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "enabled": {
+                  "type": "boolean"
+                },
+                "starts_at": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "type": "string"
+                },
+                "ends_at": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "keep_awake": {
+                  "type": "boolean"
+                },
+                "max_enrollments": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "credit_limit": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "stop_on_failure": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "section_id",
+                "course",
+                "priority",
+                "enabled",
+                "starts_at",
+                "status",
+                "ends_at",
+                "keep_awake",
+                "max_enrollments",
+                "credit_limit",
+                "stop_on_failure"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "queue.configure": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "ends_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "keep_awake": {
+            "type": "boolean"
+          },
+          "max_enrollments": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "credit_limit": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "stop_on_failure": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "starts_at",
+          "enabled",
+          "ends_at",
+          "keep_awake",
+          "max_enrollments",
+          "credit_limit",
+          "stop_on_failure"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "queue.test": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "queue.remove": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "enrolled.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "section_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "code": {
+                  "type": "string"
+                },
+                "course": {
+                  "type": "string"
+                },
+                "teacher": {
+                  "type": "string"
+                },
+                "credits": {
+                  "type": "number"
+                },
+                "meeting": {
+                  "type": "string"
+                },
+                "can_withdraw": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "section_id",
+                "code",
+                "course",
+                "teacher",
+                "credits",
+                "meeting",
+                "can_withdraw"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "registration.withdraw": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "withdrawals.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "section_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "course": {
+                  "type": "string"
+                },
+                "requested_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "section_id",
+                "course",
+                "requested_at",
+                "status",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "preview.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "week": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 53
+          },
+          "plan_id": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "week",
+          "plan_id",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "course": {
+                  "type": "string"
+                },
+                "day": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 7
+                },
+                "start_period": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "end_period": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "room": {
+                  "type": "string"
+                },
+                "teacher": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "course",
+                "day",
+                "start_period",
+                "end_period",
+                "room",
+                "teacher",
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "activity.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "section_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "stage": {
+                  "type": "string"
+                },
+                "elapsed_ms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "status": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "section_id",
+                "stage",
+                "elapsed_ms",
+                "status",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "evaluations.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "term": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "term",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "course": {
+                  "type": "string"
+                },
+                "teacher": {
+                  "type": "string"
+                },
+                "due_date": {
+                  "anyOf": [
+                    {"type": "string", "format": "date"},
+                    {"type": "null"}
+                  ]
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "course",
+                "teacher",
+                "due_date",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "evaluations.submit": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rating": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "comment": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "rating",
+          "comment"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "profile.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "name": {
+                  "type": "string"
+                },
+                "program": {
+                  "type": "string"
+                },
+                "cohort": {
+                  "type": "string"
+                },
+                "adviser": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "program",
+                "cohort",
+                "adviser",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "calendar.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "term": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "term",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "term": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "starts_on": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "ends_on": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "category": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "term",
+                "title",
+                "starts_on",
+                "ends_on",
+                "category"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "wallet.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "from_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "to_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "from_date",
+          "to_date",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "occurred_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": "number"
+                },
+                "balance": {
+                  "type": "number"
+                },
+                "currency": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "occurred_at",
+                "description",
+                "amount",
+                "balance",
+                "currency"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "facilities.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "location": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "date",
+          "location",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "location": {
+                  "type": "string"
+                },
+                "activity": {
+                  "type": "string"
+                },
+                "starts_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "ends_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "location",
+                "activity",
+                "starts_at",
+                "ends_at",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "facilities.reserve": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "facilities.cancel": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "library.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "location": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "date",
+          "location",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "location": {
+                  "type": "string"
+                },
+                "room": {
+                  "type": "string"
+                },
+                "seat": {
+                  "type": "string"
+                },
+                "starts_at": {
+                  "anyOf": [
+                    {"type": "string", "format": "date-time"},
+                    {"type": "null"}
+                  ]
+                },
+                "ends_at": {
+                  "anyOf": [
+                    {"type": "string", "format": "date-time"},
+                    {"type": "null"}
+                  ]
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "location",
+                "room",
+                "seat",
+                "starts_at",
+                "ends_at",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "library.reserve": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "library.cancel": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "library.check_in": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rooms.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "end_period": {
+            "anyOf": [
+              {"type": "integer", "minimum": 1, "maximum": 11},
+              {"type": "null"}
+            ]
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "location",
+          "date",
+          "period",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "location": {
+                  "type": "string"
+                },
+                "room": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "from_period": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "to_period": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "seats": {
+                  "anyOf": [
+                    {"type": "integer", "minimum": 0},
+                    {"type": "null"}
+                  ]
+                },
+                "available": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "location",
+                "room",
+                "date",
+                "from_period",
+                "to_period",
+                "seats",
+                "available"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fitness.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "term": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "term",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "term": {
+                  "type": "string"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "term",
+                "event",
+                "value",
+                "unit",
+                "score"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "notices.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "from_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "source",
+          "from_date",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "title": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "published_at": {
+                  "anyOf": [
+                    {"type": "string", "format": "date-time"},
+                    {"type": "string", "format": "date"}
+                  ]
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "read": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "source",
+                "published_at",
+                "summary",
+                "read"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "notices.mark_read": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "links.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "label": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "kind",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "links.resolve": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "accounts.list": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "keyword",
+          "cursor",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "label": {
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "expires_at": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "active",
+                "status",
+                "expires_at"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "accounts.add": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "accounts.activate": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "account_id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "session.sign_in": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "login": {
+            "type": "string"
+          },
+          "secret": {
+            "type": "string",
+            "minLength": 1,
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "account_id",
+          "login",
+          "secret"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "session.verify": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "challenge_id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "account_id",
+          "challenge_id",
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "session.refresh": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "account_id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "session.sign_out": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "account_id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "registration.status": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "accounts.remove": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "account_id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "session.send_code": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "challenge_id": {
+            "type": "string"
+          },
+          "image_answer": {
+            "type": "string",
+            "minLength": 1,
+            "writeOnly": true
+          },
+          "account_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "challenge_id",
+          "image_answer",
+          "account_id"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "accepted",
+              "verification_required"
+            ]
+          },
+          "message_key": {
+            "type": "string"
+          },
+          "message_args": {
+            "type": "object"
+          },
+          "challenge_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "challenge_kind": {
+            "enum": [
+              "image_then_code",
+              "code",
+              null
+            ]
+          },
+          "challenge_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "masked_destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message_key",
+          "message_args",
+          "challenge_id",
+          "link",
+          "job_id",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination",
+          "challenge_kind",
+          "challenge_image",
+          "masked_destination"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

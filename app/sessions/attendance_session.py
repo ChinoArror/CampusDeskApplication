@@ -1,0 +1,63 @@
+from __future__ import annotations
+
+from app.sessions.common_session import CommonLoginSession
+from app.sessions.session_backend import AccessMode
+from app.utils import cfg
+from attendance.attendance import (
+    AttendanceNewLogin,
+    AttendanceNewQRCodeLogin,
+    AttendanceNewWebVPNLogin,
+    AttendanceNewWebVPNQRCodeLogin,
+    attendance_domain,
+)
+from auth.new_login import NewLogin
+
+
+class AttendanceSession(CommonLoginSession):
+    "Legacy implementation reference. See SOURCE_GUIDE.md."
+    site_key = "attendance"
+    site_name = '\u8003\u52e4\u7cfb\u7edf'
+    supports_webvpn = True
+    use_webvpn_when_off_campus = True
+
+    def _login(self, username: str, password: str, **kwargs: object) -> None:
+        is_postgraduate = kwargs.get("is_postgraduate") is True
+        login_class = AttendanceNewWebVPNLogin if self.access_mode == AccessMode.WEBVPN else AttendanceNewLogin
+        qrcode_login_class = AttendanceNewWebVPNQRCodeLogin if self.access_mode == AccessMode.WEBVPN else AttendanceNewQRCodeLogin
+        account_type = NewLogin.POSTGRADUATE if is_postgraduate else NewLogin.UNDERGRADUATE
+        self.perform_cas_login(
+            username,
+            password,
+            kwargs=kwargs,
+            password_login_factory=lambda: login_class(self, is_postgraduate=is_postgraduate, visitor_id=str(cfg.loginId.value)),
+            qrcode_login_factory=lambda: qrcode_login_class(self, is_postgraduate=is_postgraduate, visitor_id=str(cfg.loginId.value)),
+            account_type=account_type,
+            allow_qrcode_login=kwargs.get("allow_qrcode_login") is not False,
+        )
+
+        self.reset_timeout()
+        self.has_login = True
+
+    _re_login = _login
+
+    def validate_login(self) -> bool:
+        "Legacy implementation reference. See SOURCE_GUIDE.md."
+        if "X-Business-Token" not in self.headers:
+            return False
+
+        is_postgraduate = False
+        if self._login_context is not None:
+            is_postgraduate = self._login_context.kwargs.get("is_postgraduate") is True
+
+        url = f"https://{attendance_domain(is_postgraduate)}/sa/student/home"
+
+        response = self.get(url, timeout=10, _skip_auth_check=True)
+        if not response.ok:
+            return False
+
+        try:
+            result = response.json()
+        except ValueError:
+            return False
+
+        return result.get("code") == 0

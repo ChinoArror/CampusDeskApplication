@@ -1,0 +1,894 @@
+{
+  "weekly": {
+    "title": "Weekly schedule",
+    "icon": "schedule",
+    "group": "Study",
+    "columns": [
+      "course",
+      "day",
+      "start_period",
+      "end_period",
+      "room",
+      "teacher"
+    ],
+    "fields": [
+      [
+        "week",
+        "int"
+      ]
+    ],
+    "actions": []
+  },
+  "attendance": {
+    "title": "Attendance",
+    "icon": "attendance",
+    "group": "Study",
+    "columns": [
+      "course",
+      "date",
+      "status",
+      "method"
+    ],
+    "fields": [
+      [
+        "term",
+        "text"
+      ]
+    ],
+    "actions": []
+  },
+  "grades": {
+    "title": "Grades",
+    "icon": "grades",
+    "group": "Study",
+    "columns": [
+      "course",
+      "term",
+      "credits",
+      "grade",
+      "points"
+    ],
+    "fields": [
+      [
+        "term",
+        "text"
+      ]
+    ],
+    "actions": []
+  },
+  "learning": {
+    "title": "Learning materials",
+    "icon": "learning",
+    "group": "Study",
+    "columns": [
+      "course",
+      "title",
+      "kind",
+      "due_date",
+      "state"
+    ],
+    "fields": [
+      [
+        "course",
+        "text"
+      ],
+      [
+        "kind",
+        "text"
+      ]
+    ],
+    "actions": [
+      {
+        "id": "learning.open",
+        "label": "Open resource",
+        "icon": "open",
+        "selected": "id",
+        "fields": []
+      }
+    ]
+  },
+  "directory": {
+    "title": "Course directory",
+    "icon": "directory",
+    "group": "Study",
+    "columns": [
+      "code",
+      "course",
+      "term",
+      "subject",
+      "teacher",
+      "credits",
+      "meeting",
+      "room",
+      "capacity",
+      "enrolled"
+    ],
+    "fields": [
+      [
+        "term",
+        "text"
+      ],
+      [
+        "subject",
+        "text"
+      ]
+    ],
+    "actions": []
+  },
+  "catalog": {
+    "title": "Catalog",
+    "icon": "catalog",
+    "group": "Registration",
+    "columns": [
+      "code",
+      "course",
+      "section",
+      "category",
+      "teacher",
+      "credits",
+      "meeting",
+      "capacity",
+      "enrolled",
+      "conflict"
+    ],
+    "fields": [
+      [
+        "category",
+        "text"
+      ],
+      [
+        "min_credits",
+        "num?"
+      ],
+      [
+        "max_credits",
+        "num?"
+      ],
+      [
+        "open_only",
+        "bool"
+      ],
+      [
+        "hide_conflicts",
+        "bool"
+      ]
+    ],
+    "actions": [
+      {
+        "id": "favorites.add",
+        "label": "Add to favorites",
+        "icon": "favorites",
+        "selected": "section_id",
+        "fields": []
+      },
+      {
+        "id": "plans.add_section",
+        "label": "Add to plan",
+        "icon": "plans",
+        "selected": "section_id",
+        "fields": [
+          [
+            "plan_id",
+            "text"
+          ]
+        ]
+      },
+      {
+        "id": "preferences.save",
+        "label": "Save ranked preference",
+        "icon": "presets",
+        "selected": "section_id",
+        "fields": [
+          [
+            "rank",
+            "int"
+          ]
+        ]
+      },
+      {
+        "id": "watchlist.add",
+        "label": "Watch for a vacancy",
+        "icon": "watchlist",
+        "selected": "section_id",
+        "fields": [
+          [
+            "interval_seconds",
+            "int"
+          ],
+          [
+            "starts_at",
+            "dt?"
+          ],
+          [
+            "ends_at",
+            "dt?"
+          ],
+          [
+            "keep_awake",
+            "bool"
+          ]
+        ]
+      },
+      {
+        "id": "queue.add",
+        "label": "Add to queue",
+        "icon": "queue",
+        "selected": "section_id",
+        "fields": [
+          [
+            "priority",
+            "int"
+          ]
+        ]
+      },
+      {
+        "id": "registration.submit",
+        "label": "Submit enrollment",
+        "icon": "send",
+        "selected": "section_id",
+        "fields": []
+      }
+    ]
+  },
+  "favorites": {
+    "title": "Favorites",
+    "icon": "favorites",
+    "group": "Registration",
+    "columns": [
+      "code",
+      "course",
+      "teacher"
+    ],
+    "fields": [],
+    "actions": [
+      {
+        "id": "favorites.remove",
+        "label": "Remove favorite",
+        "icon": "remove",
+        "selected": "id",
+        "fields": []
+      }
+    ]
+  },
+  "plans": {
+    "title": "Plans",
+    "icon": "plans",
+    "group": "Registration",
+    "columns": [
+      "id",
+      "name",
+      "target_credits",
+      "section_ids",
+      "notes"
+    ],
+    "fields": [],
+    "actions": [
+      {
+        "id": "plans.create",
+        "label": "Create plan",
+        "icon": "add",
+        "selected": null,
+        "fields": [
+          [
+            "name",
+            "text"
+          ],
+          [
+            "target_credits",
+            "num"
+          ],
+          [
+            "notes",
+            "text"
+          ]
+        ]
+      },
+      {
+        "id": "plans.remove_section",
+        "label": "Remove section from plan",
+        "icon": "remove",
+        "selected": "id",
+        "fields": [
+          [
+            "section_id",
+            "text"
+          ]
+        ]
+      }
+    ]
+  },
+  "preferences": {
+    "title": "Ranked preferences",
+    "icon": "presets",
+    "group": "Registration",
+    "columns": [
+      "course",
+      "rank",
+      "status"
+    ],
+    "fields": [],
+    "actions": [
+      {
+        "id": "preferences.remove",
+        "label": "Remove preference",
+        "icon": "remove",
+        "selected": "id",
+        "fields": []
+      }
+    ]
+  },
+  "watchlist": {
+    "title": "Vacancy watch",
+    "icon": "watchlist",
+    "group": "Registration",
+    "columns": [
+      "course",
+      "interval_seconds",
+      "enabled",
+      "status",
+      "last_checked_at"
+    ],
+    "fields": [],
+    "actions": [
+      {
+        "id": "watchlist.update",
+        "label": "Edit watch rule",
+        "icon": "edit",
+        "selected": "id",
+        "fields": [
+          [
+            "interval_seconds",
+            "int"
+          ],
+          [
+            "enabled",
+            "bool"
+          ],
+          [
+            "starts_at",
+            "dt?"
+          ],
+          [
+            "ends_at",
+            "dt?"
+          ],
+          [
+            "keep_awake",
+            "bool"
+          ]
+        ]
+      },
+      {
+        "id": "watchlist.remove",
+        "label": "Remove watch rule",
+        "icon": "remove",
+        "selected": "id",
+        "fields": []
+      }
+    ]
+  },
+  "queue": {
+    "title": "Registration queue",
+    "icon": "queue",
+    "group": "Registration",
+    "columns": [
+      "course",
+      "priority",
+      "enabled",
+      "starts_at",
+      "status"
+    ],
+    "fields": [],
+    "actions": [
+      {
+        "id": "queue.configure",
+        "label": "Schedule run",
+        "icon": "schedule",
+        "selected": "id",
+        "fields": [
+          [
+            "starts_at",
+            "dt"
+          ],
+          [
+            "enabled",
+            "bool"
+          ],
+          [
+            "ends_at",
+            "dt?"
+          ],
+          [
+            "keep_awake",
+            "bool"
+          ],
+          [
+            "max_enrollments",
+            "int"
+          ],
+          [
+            "credit_limit",
+            "num?"
+          ],
+          [
+            "stop_on_failure",
+            "bool"
+          ]
+        ]
+      },
+      {
+        "id": "queue.test",
+        "label": "Test registration path",
+        "icon": "test",
+        "selected": "id",
+        "fields": []
+      },
+      {
+        "id": "queue.remove",
+        "label": "Remove candidate",
+        "icon": "remove",
+        "selected": "id",
+        "fields": []
+      }
+    ]
+  },
+  "enrolled": {
+    "title": "Enrolled sections",
+    "icon": "enrolled",
+    "group": "Registration",
+    "columns": [
+      "code",
+      "course",
+      "teacher",
+      "credits",
+      "meeting",
+      "can_withdraw"
+    ],
+    "fields": [],
+    "actions": [
+      {
+        "id": "registration.withdraw",
+        "label": "Withdraw section",
+        "icon": "drop",
+        "selected": "id",
+        "fields": []
+      }
+    ]
+  },
+  "withdrawals": {
+    "title": "Withdrawal history",
+    "icon": "withdrawals",
+    "group": "Registration",
+    "columns": [
+      "course",
+      "requested_at",
+      "status",
+      "message"
+    ],
+    "fields": [],
+    "actions": []
+  },
+  "preview": {
+    "title": "Schedule preview",
+    "icon": "preview",
+    "group": "Registration",
+    "columns": [
+      "course",
+      "day",
+      "start_period",
+      "end_period",
+      "room",
+      "teacher",
+      "state"
+    ],
+    "fields": [
+      [
+        "week",
+        "int"
+      ],
+      [
+        "plan_id",
+        "text"
+      ]
+    ],
+    "actions": []
+  },
+  "activity": {
+    "title": "Execution activity",
+    "icon": "activity",
+    "group": "Registration",
+    "columns": [
+      "stage",
+      "elapsed_ms",
+      "status",
+      "message"
+    ],
+    "fields": [],
+    "actions": []
+  },
+  "evaluations": {
+    "title": "Evaluations",
+    "icon": "evaluations",
+    "group": "Study",
+    "columns": [
+      "course",
+      "teacher",
+      "due_date",
+      "status"
+    ],
+    "fields": [
+      [
+        "term",
+        "text"
+      ]
+    ],
+    "actions": [
+      {
+        "id": "evaluations.submit",
+        "label": "Submit evaluation",
+        "icon": "send",
+        "selected": "id",
+        "fields": [
+          [
+            "rating",
+            "int"
+          ],
+          [
+            "comment",
+            "text"
+          ]
+        ]
+      }
+    ]
+  },
+  "profile": {
+    "title": "Student profile",
+    "icon": "profile",
+    "group": "Student services",
+    "columns": [
+      "name",
+      "program",
+      "cohort",
+      "adviser",
+      "status"
+    ],
+    "fields": [],
+    "actions": []
+  },
+  "calendar": {
+    "title": "Academic calendar",
+    "icon": "calendar",
+    "group": "Study",
+    "columns": [
+      "term",
+      "title",
+      "starts_on",
+      "ends_on",
+      "category"
+    ],
+    "fields": [
+      [
+        "term",
+        "text"
+      ]
+    ],
+    "actions": []
+  },
+  "wallet": {
+    "title": "Campus wallet",
+    "icon": "wallet",
+    "group": "Student services",
+    "columns": [
+      "occurred_at",
+      "description",
+      "amount",
+      "balance",
+      "currency"
+    ],
+    "fields": [
+      [
+        "from_date",
+        "date?"
+      ],
+      [
+        "to_date",
+        "date?"
+      ]
+    ],
+    "actions": []
+  },
+  "facilities": {
+    "title": "Facilities",
+    "icon": "facilities",
+    "group": "Student services",
+    "columns": [
+      "location",
+      "activity",
+      "starts_at",
+      "ends_at",
+      "status"
+    ],
+    "fields": [
+      [
+        "date",
+        "date?"
+      ],
+      [
+        "location",
+        "text"
+      ]
+    ],
+    "actions": [
+      {
+        "id": "facilities.reserve",
+        "label": "Reserve slot",
+        "icon": "add",
+        "selected": "id",
+        "fields": []
+      },
+      {
+        "id": "facilities.cancel",
+        "label": "Cancel reservation",
+        "icon": "close",
+        "selected": "id",
+        "fields": []
+      }
+    ]
+  },
+  "library": {
+    "title": "Library",
+    "icon": "library",
+    "group": "Student services",
+    "columns": [
+      "location",
+      "room",
+      "seat",
+      "starts_at",
+      "ends_at",
+      "status"
+    ],
+    "fields": [
+      [
+        "date",
+        "date?"
+      ],
+      [
+        "location",
+        "text"
+      ]
+    ],
+    "actions": [
+      {
+        "id": "library.reserve",
+        "label": "Reserve seat",
+        "icon": "add",
+        "selected": "id",
+        "fields": []
+      },
+      {
+        "id": "library.cancel",
+        "label": "Cancel reservation",
+        "icon": "close",
+        "selected": "id",
+        "fields": []
+      },
+      {
+        "id": "library.check_in",
+        "label": "Check in",
+        "icon": "check",
+        "selected": "id",
+        "fields": []
+      }
+    ]
+  },
+  "rooms": {
+    "title": "Room finder",
+    "icon": "rooms",
+    "group": "Student services",
+    "columns": [
+      "location",
+      "room",
+      "date",
+      "from_period",
+      "to_period",
+      "seats",
+      "available"
+    ],
+    "fields": [
+      [
+        "location",
+        "text"
+      ],
+      [
+        "date",
+        "date?"
+      ],
+      [
+        "period",
+        "int?"
+      ],
+      [
+        "end_period",
+        "int?"
+      ]
+    ],
+    "actions": []
+  },
+  "fitness": {
+    "title": "Fitness results",
+    "icon": "fitness",
+    "group": "Student services",
+    "columns": [
+      "term",
+      "event",
+      "value",
+      "unit",
+      "score"
+    ],
+    "fields": [
+      [
+        "term",
+        "text"
+      ]
+    ],
+    "actions": []
+  },
+  "notices": {
+    "title": "Notices",
+    "icon": "notices",
+    "group": "Student services",
+    "columns": [
+      "title",
+      "source",
+      "published_at",
+      "summary",
+      "read"
+    ],
+    "fields": [
+      [
+        "source",
+        "text"
+      ],
+      [
+        "from_date",
+        "date?"
+      ]
+    ],
+    "actions": [
+      {
+        "id": "notices.mark_read",
+        "label": "Mark as read",
+        "icon": "check",
+        "selected": "id",
+        "fields": []
+      }
+    ]
+  },
+  "links": {
+    "title": "Access links",
+    "icon": "links",
+    "group": "Tools",
+    "columns": [
+      "label",
+      "kind",
+      "value"
+    ],
+    "fields": [],
+    "actions": [
+      {
+        "id": "links.resolve",
+        "label": "Resolve a link",
+        "icon": "open",
+        "selected": null,
+        "fields": [
+          [
+            "value",
+            "text"
+          ]
+        ]
+      }
+    ]
+  },
+  "accounts": {
+    "title": "Accounts and session",
+    "icon": "account",
+    "group": "Tools",
+    "columns": [
+      "label",
+      "active",
+      "status",
+      "expires_at"
+    ],
+    "fields": [],
+    "actions": [
+      {
+        "id": "accounts.add",
+        "label": "Add demo profile",
+        "icon": "add",
+        "selected": null,
+        "fields": [
+          [
+            "label",
+            "text"
+          ]
+        ]
+      },
+      {
+        "id": "accounts.activate",
+        "label": "Activate profile",
+        "icon": "connect",
+        "selected": "account_id",
+        "fields": []
+      },
+      {
+        "id": "session.sign_in",
+        "label": "Sign in",
+        "icon": "sign_in",
+        "selected": "account_id",
+        "fields": [
+          [
+            "login",
+            "text"
+          ],
+          [
+            "secret",
+            "secret"
+          ]
+        ]
+      },
+      {
+        "id": "session.verify",
+        "label": "Verify code",
+        "icon": "key",
+        "selected": "account_id",
+        "fields": [
+          [
+            "challenge_id",
+            "text"
+          ],
+          [
+            "code",
+            "secret"
+          ]
+        ]
+      },
+      {
+        "id": "session.refresh",
+        "label": "Refresh session",
+        "icon": "refresh",
+        "selected": "account_id",
+        "fields": []
+      },
+      {
+        "id": "session.sign_out",
+        "label": "Sign out",
+        "icon": "disconnect",
+        "selected": "account_id",
+        "fields": []
+      },
+      {
+        "id": "accounts.remove",
+        "label": "Remove profile",
+        "icon": "remove",
+        "selected": "account_id",
+        "fields": []
+      },
+      {
+        "id": "session.send_code",
+        "label": "Send verification code",
+        "icon": "send",
+        "selected": "account_id",
+        "fields": [
+          [
+            "challenge_id",
+            "text"
+          ],
+          [
+            "image_answer",
+            "secret"
+          ]
+        ]
+      }
+    ]
+  }
+}

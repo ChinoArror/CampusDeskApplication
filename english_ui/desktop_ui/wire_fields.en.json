@@ -1,0 +1,407 @@
+{
+  "registration.query": {
+    "request_envelope": "querySetting is a form value containing JSON with data, pageSize, pageNumber, and order",
+    "request_fields": {
+      "studentCode": "Student identifier",
+      "campus": "Campus identifier",
+      "electiveBatchCode": "Registration round identifier",
+      "isMajor": "Main program selection flag",
+      "teachingClassType": "Registration category code",
+      "queryContent": "Search text and structured filter markers",
+      "checkConflict": "Conflict filter option",
+      "pageSize": "Page size",
+      "pageNumber": "Zero-based page index",
+      "order": "Sort expression"
+    },
+    "response_fields": {
+      "code": "Operation status code",
+      "msg": "Provider display message",
+      "dataList": "Course list",
+      "totalCount": "Course count",
+      "courseNumber": "Course code",
+      "courseName": "Course title",
+      "tcList": "Teaching sections",
+      "teachingClassID": "Teaching section identifier",
+      "courseIndex": "Section number",
+      "teacherName": "Instructor name",
+      "credit": "Credits",
+      "departmentName": "Offering department",
+      "courseNatureName": "Course nature",
+      "courseTypeName": "Course type",
+      "hours": "Contact hours",
+      "teachingPlace": "Meeting schedule and location",
+      "classCapacity": "Seat capacity",
+      "numberOfSelected": "Enrolled count",
+      "isFull": "Capacity full flag",
+      "isConflict": "Schedule conflict flag",
+      "isChoose": "Already enrolled flag",
+      "needBook": "Book requirement flag",
+      "hasTest": "Associated lab flag"
+    },
+    "category_values": {
+      "TJKC": "Recommended main program courses",
+      "FANKC": "Other year courses within the program",
+      "FAWKC": "Courses outside the program",
+      "XGXK": "General education courses",
+      "SYKC": "Lab courses linked to a primary course",
+      "CXKC": "Retake courses",
+      "TYKC": "Physical education courses",
+      "FXKC": "Minor program courses",
+      "QXKC": "Institution-wide course search"
+    },
+    "filter_markers": {
+      "KCXZ": "Course nature",
+      "KCLB": "Course type",
+      "ZXNJ": "Main program year",
+      "ZXYX": "Main program department",
+      "ZXZY": "Main program major",
+      "XGXKLBDM": "General education category",
+      "KCBK": "Section number",
+      "CXCKLX": "Retake type",
+      "FXNJ": "Minor program year",
+      "FXYX": "Minor program department",
+      "FXZY": "Minor program major",
+      "KKDWDM": "Offering department",
+      "XFLB": "Credit category"
+    },
+    "value_mappings": {
+      "checkConflict": {
+        "1": "Exclude conflicts",
+        "2": "Include conflicts"
+      },
+      "isFull": {
+        "0": "Has room",
+        "1": "Full"
+      },
+      "isConflict": {
+        "0": "No conflict",
+        "1": "Conflict"
+      },
+      "isChoose": {
+        "0": "Not enrolled",
+        "1": "Enrolled"
+      },
+      "code": {
+        "1": "List response succeeded",
+        "302": "Session refresh required"
+      }
+    }
+  },
+  "registration.actions": {
+    "request_fields": {
+      "addParam": "Form field containing the enrollment operation JSON",
+      "deleteParam": "Query field containing the withdrawal operation JSON",
+      "operationType": "Registration operation type",
+      "studentCode": "Student identifier",
+      "electiveBatchCode": "Registration round identifier",
+      "teachingClassId": "Teaching section identifier",
+      "campus": "Campus identifier",
+      "isMajor": "Main program selection flag",
+      "teachingClassType": "Registration category",
+      "chooseVolunteer": "Preference number",
+      "testTeachingClassID": "Associated lab section identifier",
+      "needBook": "Book requirement flag",
+      "timestamp": "Unix time in milliseconds"
+    },
+    "response_fields": {
+      "code": "Operation status code",
+      "msg": "Provider display message",
+      "canDelete": "Withdrawal permission flag",
+      "deleteOperateTime": "Withdrawal time",
+      "deleteOperateTypeName": "Withdrawal action type",
+      "deleteOperatePersonName": "Withdrawal actor display name"
+    },
+    "value_mappings": {
+      "operationType": {
+        "1": "Enroll",
+        "2": "Withdraw"
+      },
+      "canDelete": {
+        "0": "Withdrawal unavailable",
+        "1": "May withdraw"
+      },
+      "submit_code": {
+        "1": "Accepted for processing"
+      },
+      "studentstatus_code": {
+        "1": "Terminal status; verify against enrolled list",
+        "-1": "Terminal failure status; verify against enrolled list"
+      }
+    }
+  },
+  "weekly.list": {
+    "row_path": "datas.xskcb.rows",
+    "request_fields": {
+      "XNXQDM": "Academic year and term identifier"
+    },
+    "response_fields": {
+      "KCM": "Course title",
+      "SKJS": "Instructor names",
+      "JASMC": "Classroom name",
+      "SKXQ": "Weekday index",
+      "KSJC": "Start period",
+      "JSJC": "End period",
+      "SKZC": "Teaching-week bitmask",
+      "XNXQDM": "Academic year and term identifier"
+    }
+  },
+  "attendance.weekly": {
+    "row_path": "courses",
+    "request_fields": {
+      "semesterId": "Term identifier"
+    },
+    "response_fields": {
+      "courseName": "Course title",
+      "teacherName": "Instructor name",
+      "classroomName": "Classroom name",
+      "dayOfWeek": "Weekday index",
+      "startSection": "Start period",
+      "endSection": "End period",
+      "weekRanges": "Teaching week ranges"
+    }
+  },
+  "directory.list": {
+    "row_path": "datas.qxfbkccx.rows",
+    "total_path": "datas.qxfbkccx.totalSize",
+    "request_fields": {
+      "XNXQDM": "Term identifier",
+      "KCM": "Course title search",
+      "KKDWDM": "Offering department identifier",
+      "XXXQDM": "Campus identifier",
+      "XGXKLBDM": "General education category",
+      "SKXQ": "Weekday index",
+      "KSJC": "Start period",
+      "JSJC": "End period",
+      "pageSize": "Page size",
+      "pageNumber": "One-based page index"
+    },
+    "response_fields": {
+      "KCH": "Course code",
+      "KCM": "Course title",
+      "KXH": "Section code",
+      "SKJS": "Instructor names",
+      "KKDWDM_DISPLAY": "Offering department label",
+      "XF": "Credits",
+      "XS": "Contact hours",
+      "XXXQDM_DISPLAY": "Campus label",
+      "KRL": "Seat capacity",
+      "XKZRS": "Selected count",
+      "NSXKRS": "Alternate selected count",
+      "YPSJDD": "Meeting schedule and location",
+      "XGXKLBDM_DISPLAY": "General education category label",
+      "XNXQDM": "Term identifier"
+    }
+  },
+  "rooms.list": {
+    "row_path": "datas.cxkxjs.rows",
+    "request_fields": {
+      "XXXQDM": "Campus identifier",
+      "JXLDM": "Building identifier",
+      "KXRQ": "Date",
+      "KSJC": "Start period",
+      "JSJC": "End period",
+      "pageSize": "Page size",
+      "pageNumber": "One-based page index"
+    },
+    "response_fields": {
+      "JASMC": "Room name",
+      "JXLDM_DISPLAY": "Building label",
+      "JASLXDM": "Room type identifier",
+      "JASLXDM_DISPLAY": "Room type label",
+      "SKZWS": "Teaching seat capacity",
+      "KSZWS": "Exam seat capacity",
+      "XXXQDM_DISPLAY": "Campus label"
+    }
+  },
+  "grades.list": {
+    "row_path": "datas.xscjcx.rows",
+    "request_fields": {
+      "querySetting": "Serialized grade query conditions",
+      "pageSize": "Page size",
+      "pageNumber": "One-based page index"
+    },
+    "response_fields": {
+      "PSCJ": "Continuous assessment score",
+      "PSCJXS": "Continuous assessment weight percent",
+      "SYCJ": "Lab score",
+      "QMCJ": "Final exam score",
+      "QMCJXS": "Final exam weight percent",
+      "QZCJ": "Midterm score",
+      "QZCJXS": "Midterm weight percent",
+      "QTCJ1": "Additional assessment score 1",
+      "KCM": "Course title",
+      "XF": "Credits",
+      "ZCJ": "Final course grade",
+      "XFJD": "Grade points",
+      "SFJG": "Pass flag",
+      "KSLXDM_DISPLAY": "Exam type label",
+      "KCXZDM_DISPLAY": "Course nature label",
+      "CXCKDM_DISPLAY": "Retake or repeat label",
+      "TSYYDM_DISPLAY": "Special reason label"
+    }
+  },
+  "wallet.list": {
+    "row_path": "data.records",
+    "total_path": "data.total",
+    "request_fields": {
+      "size": "Page size",
+      "current": "One-based page index",
+      "timeFrom": "Start date",
+      "timeTo": "End date",
+      "synAccessSource": "Access channel"
+    },
+    "response_fields": {
+      "tranamt": "Transaction amount in minor units",
+      "turnoverType": "Transaction category display label",
+      "icon": "Transaction icon key",
+      "resume": "Transaction description",
+      "toMerchant": "Merchant name",
+      "jndatetimeStr": "Transaction date and time display text",
+      "cardBalance": "Post-transaction balance in minor units",
+      "elec_accamt": "Wallet balance in minor units",
+      "unsettle_amount": "Pending amount in minor units",
+      "barflag": "Card marked lost",
+      "freezeflag": "Card frozen",
+      "expdate": "Expiration date",
+      "cardname": "Card type"
+    }
+  },
+  "fitness.list": {
+    "request_fields": {
+      "from": "Client channel code",
+      "year_num": "Academic year"
+    },
+    "response_fields": {
+      "status": "Operation status",
+      "info": "Provider message",
+      "data": "Result object",
+      "year_num": "Academic year",
+      "total_score": "Total score",
+      "total_grade": "Total grade",
+      "report_type": "Report type",
+      "report_status": "Report status"
+    }
+  },
+  "learning.list": {
+    "response_fields": {
+      "id": "Resource identifier",
+      "course_id": "Course identifier",
+      "type": "Activity type",
+      "title": "Activity title",
+      "module_id": "Module identifier",
+      "start_time": "Start time",
+      "end_time": "End time",
+      "published": "Published flag",
+      "instructors": "Instructor list",
+      "academic_year": "Academic year",
+      "semester": "Academic term",
+      "department": "Offering department"
+    }
+  },
+  "identity.verify": {
+    "request_fields": {
+      "gid": "Verification session identifier",
+      "code": "One-time verification code"
+    },
+    "response_fields": {
+      "code": "Operation result code",
+      "message": "Provider display message",
+      "data.status": "Verification status"
+    },
+    "value_mappings": {
+      "code": {
+        "0": "Successful provider response"
+      },
+      "data.status": {
+        "2": "Verified"
+      }
+    }
+  },
+  "attendance.streams": {
+    "row_path": "rows",
+    "total_path": "total",
+    "request_fields": {
+      "pageNum": "One-based page index",
+      "pageSize": "Page size",
+      "data.startDate": "First date",
+      "data.endDate": "Last date"
+    },
+    "response_fields": {
+      "id": "Check-in event identifier",
+      "classroomName": "Room name",
+      "collectTime": "Check-in time",
+      "effective": "Matched a course attendance window"
+    }
+  },
+  "attendance.records": {
+    "row_path": "rows",
+    "total_path": "total",
+    "response_fields": {
+      "resultId": "Attendance result identifier",
+      "semesterId": "Term identifier",
+      "startSection": "Start period",
+      "endSection": "End period",
+      "courseWeek": "Teaching week",
+      "classroomName": "Room name",
+      "teacherName": "Instructor name",
+      "attendanceDate": "Class date",
+      "attendanceStatus": "Attendance status code"
+    },
+    "value_mappings": {
+      "attendanceStatus": {
+        "PENDING": "Pending",
+        "NORMAL": "Present",
+        "LATE": "Late",
+        "ABSENT": "Absent",
+        "LEAVE": "Excused absence",
+        "NOT_REQUIRED": "Attendance not required"
+      }
+    }
+  },
+  "evaluations.list": {
+    "response_fields": {
+      "id": "Evaluation task or response identifier in its context",
+      "plan_instance": "Active evaluation plan instance",
+      "primary_name": "Localized plan title",
+      "course_id": "Course identifier",
+      "course_name": "Course title",
+      "course_code": "Course code",
+      "teaching_class_code": "Teaching section code",
+      "lecturers": "Instructor names",
+      "surveys": "Questionnaires for the course",
+      "response_id": "Response identifier",
+      "status": "Response status"
+    }
+  },
+  "facilities.list": {
+    "row_path": "object",
+    "response_fields": {
+      "id": "Area identifier",
+      "sname": "Area name",
+      "stockid": "Inventory identifier",
+      "stock.time_no": "Time slot",
+      "stock.price": "Slot price",
+      "status": "Area slot state",
+      "stock.using_num": "Used quantity",
+      "stock.all_count": "Total capacity"
+    }
+  },
+  "facilities.actions": {
+    "request_fields": {
+      "param": "Encoded booking payload",
+      "yzm": "Verification answer",
+      "orderid": "Order identifier",
+      "json": "Request JSON response flag"
+    },
+    "response_fields": {
+      "result": "Operation result code",
+      "message": "Provider display message"
+    }
+  },
+  "library.search": {
+    "response_fields": {
+      "scount": "Seat inventory summary",
+      "seat": "Seat state keyed by seat identifier"
+    }
+  }
+}

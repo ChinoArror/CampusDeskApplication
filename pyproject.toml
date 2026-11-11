@@ -1,0 +1,58 @@
+[project]
+name = "MyToolbox"
+version = "0.1.0"
+requires-python = ">=3.10, <3.14"
+readme = "README.md"
+description = "A desktop application offering a variety of services for Xi'an Jiaotong University, including attendance check, schedule inquiry, and one-key teaching evaluation."
+dependencies = [
+    "requests>=2.33.0",
+    "fake-useragent~=2.2.0",
+    "pycryptodome~=3.21.0",
+    "pyqt-fluent-widgets~=1.8.7; sys_platform == 'darwin' or sys_platform == 'win32' or (sys_platform == 'linux' and platform_machine == 'x86_64')",
+    "QtAwesome>=1.4,<2",
+    "jsonschema>=4.23,<5",
+    "pyqt5-frameless-window~=0.7.4; sys_platform == 'darwin' or sys_platform == 'win32' or (sys_platform == 'linux' and platform_machine == 'x86_64')",
+    "pyqt5>=5.15.11; sys_platform == 'darwin' or (sys_platform == 'linux' and platform_machine == 'x86_64')",
+    "pyqt5>=5.15.11; sys_platform == 'win32'",
+    "pyqt5-qt5>=5.15,<=5.15.2; sys_platform == 'win32'",
+    "platformdirs~=4.3.6",
+    "peewee~=3.17.8",
+    "icalendar~=6.1.0",
+    "packaging~=24.2",
+    "markdown~=3.7",
+    "pygments>=2.18,<3",
+    "colorama~=0.4.6",
+    "psutil~=7.0.0",
+    "tqdm~=4.67.1",
+    "lxml>=6.1.0",
+    "plyer~=2.1.0",
+    "pytz~=2025.2",
+    "pyjwt~=2.15.0",
+    "keyring~=25.6.0",
+    "Cython~=3.2.1; sys_platform == 'darwin'",
+    "pyobjus>=1.2.4; sys_platform == 'darwin'",
+    "pyobjc-framework-Cocoa>=11,<13; sys_platform == 'darwin'",
+    "urllib3>=2.7.0",
+    "pillow>=12.3.0",
+    "numpy>=2.2,<3",
+    "typing-extensions>=4.0.0",
+]
+
+[tool.uv]
+package = false
+required-environments = [
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "sys_platform == 'win32' and platform_machine == 'x86'",
+    "sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'linux' and platform_machine == 'aarch64'",
+]
+
+[dependency-groups]
+dev = [
+    "pillow>=12.0.0",
+    "pyinstaller>=6.17.0",
+    "pyqt5-stubs>=5.15",
+    "cryptography>=44,<47",
+]

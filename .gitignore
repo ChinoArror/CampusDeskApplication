@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.har
+*.lwp
+*.sqlite*
+*.db
+*.log
+*.pem
+*.key
+.pytest_cache/
+outputs/
+dist/
+build/

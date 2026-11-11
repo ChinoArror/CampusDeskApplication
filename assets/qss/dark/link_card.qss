@@ -1,0 +1,4 @@
+LinkCardView, LinkCardView #view {
+    background-color: transparent;
+    border: none;
+}
