@@ -3118,6 +3118,11 @@
           "plan_id": {
             "type": "string"
           },
+          "include_candidates": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include queued and watched sections as planning overlays."
+          },
           "cursor": {
             "anyOf": [
               {

@@ -517,7 +517,7 @@ class TaskTest(RouterCase):
         for section in ("cs201-3", "ec301-1", "ph110-1", "pe120-1"):
             self.call("plans.add_section", {"plan_id": plan, "section_id": section})
         self.call("queue.add", {"section_id": "gen-43-1", "priority": 1})
-        week5 = self.call("preview.list", dict(default_query("preview"), week=5, plan_id=plan))
+        week5 = self.call("preview.list", dict(default_query("preview"), week=5, plan_id=plan, include_candidates=True))
         week6 = self.call("preview.list", dict(default_query("preview"), week=6, plan_id=plan))
         states = {row["course"]: row["state"] for row in week5["items"]}
         self.assertEqual(states["Design foundations"], "Confirmed")

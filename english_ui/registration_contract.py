@@ -106,6 +106,10 @@ def register_registration_extension():
     _widen_items("withdrawals.list", {"teacher": STRING, "operator": STRING, "credits": NULLABLE_NUMBER,
                                       "campus": STRING, "time_known": BOOL, "original_time": STRING})
     _widen_items("preview.list", {"conflicts_with": STRING, "source": STRING})
+    operations["preview.list"]["request"]["properties"]["include_candidates"] = {
+        "type": "boolean", "default": False,
+        "description": "Include queued and watched sections as planning overlays.",
+    }
     _widen_items("preferences.list", {"warnings": STRING})
     _widen_items("watchlist.list", {"observed_interval_seconds": NULLABLE_NUMBER})
 

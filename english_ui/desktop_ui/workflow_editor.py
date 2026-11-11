@@ -18,6 +18,7 @@ import copy
 import uuid
 from datetime import datetime
 
+from PyQt5 import sip
 from PyQt5.QtCore import QMimeData, QPointF, QRectF, Qt, QTimer, pyqtSignal
 from PyQt5.QtGui import QColor, QDrag, QFont, QFontMetrics, QKeySequence, QPainter, QPainterPath, QPen
 from PyQt5.QtWidgets import (
@@ -1135,7 +1136,8 @@ class WorkflowPage(QWidget):
                             lambda result, problem: self._validated(result, problem, generation, sequence))
 
     def _validated(self, data, error, generation, sequence=None):
-        if generation != self.generation or error or (sequence is not None and sequence != self.validate_seq):
+        if sip.isdeleted(self) or generation != self.generation or error or (
+                sequence is not None and sequence != self.validate_seq):
             return
         self.diagnostics = data["diagnostics"]
         self.preview = data["preview"]
@@ -1331,6 +1333,8 @@ class WorkflowPage(QWidget):
         self.node_selected(node_id)
 
     def node_selected(self, node_id):
+        if sip.isdeleted(self):
+            return
         if node_id == self.selected_id and node_id is not None:
             return
         self.selected_id = node_id
@@ -1341,6 +1345,9 @@ class WorkflowPage(QWidget):
     # ----- inspector --------------------------------------------------------
 
     def _render_inspector(self):
+        # A node-list inspector has no issue layout. Clear the reference before
+        # its previous content is retired and a validation response can arrive.
+        self.issue_notes = None
         content = QWidget()
         layout = QVBoxLayout(content)
         layout.setContentsMargins(12, 10, 12, 10)
@@ -1446,11 +1453,13 @@ class WorkflowPage(QWidget):
         self.node_scroll.setWidget(content)
         self._inspector_node = node_id
         if position:
-            QTimer.singleShot(0, lambda: bar.setValue(min(position, bar.maximum())))
+            QTimer.singleShot(0, lambda: None if sip.isdeleted(bar) else
+                              bar.setValue(min(position, bar.maximum())))
 
     def _render_issue_notes(self):
         layout = getattr(self, "issue_notes", None)
-        if layout is None:
+        if layout is None or sip.isdeleted(layout):
+            self.issue_notes = None
             return
         while layout.count():
             item = layout.takeAt(0)
@@ -1474,7 +1483,9 @@ class WorkflowPage(QWidget):
         deadline.changed.connect(lambda: self._set_soon(node["id"], "deadline", deadline.value()))
         form.addRow("Deadline", deadline)
         awake = Switch("Keep this computer awake")
+        awake.blockSignals(True)
         awake.setChecked(node.get("keep_awake", True))
+        awake.blockSignals(False)
         awake.setEnabled(editable)
         awake.toggled.connect(lambda value: self.update_node(node["id"], keep_awake=value))
         form.addRow("", awake)
@@ -1524,7 +1535,9 @@ class WorkflowPage(QWidget):
                     row["seats"] if row else None, row["state"] if row else "Not in the pool"]
             layout.addWidget(muted_label(" · ".join(tag for tag in tags if tag), wrap=True))
         retry = Switch("Retry once after a busy response")
+        retry.blockSignals(True)
         retry.setChecked(int(node.get("busy_retries", 1)) > 0)
+        retry.blockSignals(False)
         retry.setEnabled(editable)
         retry.toggled.connect(lambda value: self.update_node(node["id"], busy_retries=1 if value else 0))
         form.addRow("", retry)
@@ -1717,15 +1730,22 @@ class WorkflowPage(QWidget):
                             lambda data, error: self._polled(data, error, generation))
 
     def _polled(self, data, error, generation):
-        if generation != self.generation or error or self.run_source == "dry":
+        if sip.isdeleted(self) or generation != self.generation or error or self.run_source == "dry":
             return
-        previous = (self.run or {}).get("state")
+        old_run = self.run or {}
+        previous = old_run.get("state")
+        editable = self.editable()
+        node_state = old_run.get("nodes", {}).get(self.selected_id)
         self.run = data["run"]
         self.run_source = "run" if self.run else None
         self.state = data["state"]
-        self._apply_run()
-        self._render_run()
-        if self.selected_id:
+        current_run = self.run or {}
+        if any(old_run.get(key) != current_run.get(key) for key in ("nodes", "edges", "state", "active")):
+            self._apply_run()
+        if old_run != current_run:
+            self._render_run()
+        if self.selected_id and (editable != self.editable() or
+                                 node_state != current_run.get("nodes", {}).get(self.selected_id)):
             self._render_inspector()
         self.update_controls()
         self._sync_live()

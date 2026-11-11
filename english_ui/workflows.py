@@ -545,6 +545,10 @@ class WorkflowService:
                     run.update(state="waiting", reason="The round is not open yet. Waiting until the deadline.")
                     self.runner.save(run)
                 continue
+            # This bootstrap can replace the business token held by a client
+            # created for a previous catalog read. All run reads and writes
+            # must use the client whose session was just validated.
+            self.registration.client = client
             graph["state"] = "running"
             self._put(graph)
             run["state"] = "armed"

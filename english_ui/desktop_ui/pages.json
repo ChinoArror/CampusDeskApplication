@@ -489,6 +489,10 @@
       [
         "plan_id",
         "text"
+      ],
+      [
+        "include_candidates",
+        "bool"
       ]
     ],
     "actions": []

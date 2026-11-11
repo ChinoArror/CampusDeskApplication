@@ -1100,7 +1100,7 @@ class LiveProvider:
                 return failure("not_found", "error.not_found")
             plan_sections = {key: self.plan_sections[key] for key in plan["section_ids"] if key in self.plan_sections}
         layers = {}
-        if self.automation is not None:
+        if params.get("include_candidates") and self.automation is not None:
             scope = self.registration.scope()
             if scope:
                 watch = [entry["key"] for entry in self.automation.store.list(*scope, "watch")]

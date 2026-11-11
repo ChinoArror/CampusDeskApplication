@@ -194,6 +194,9 @@ class Notice(QFrame):
     def _show_remaining(self):
         fraction = self.remaining_ms / self.timeout_ms if self.timeout_ms else 0
         self.progress.setValue(round(fraction * PROGRESS_STEPS))
+        # QProgressBar may throttle repaints despite intermediate value changes,
+        # especially under the notice's shadow effect. Paint every timer frame.
+        self.progress.update()
 
     def _tick(self):
         """Count down by the wall time that actually passed, so the bar moves smoothly at any frame rate."""

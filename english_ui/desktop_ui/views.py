@@ -125,6 +125,7 @@ def label_for(tr, name):
         "confirm_section_id": "Exact section", "acknowledged": "I understand this sends one enrollment",
         "secret": "Passphrase", "code": "Code", "open_only": "Open seats only",
         "hide_conflicts": "Hide conflicts", "interval_seconds": "Interval (seconds)",
+        "include_candidates": "Show queued and watched courses",
     }
     return tr("field." + name, labels.get(name, name.replace("_", " ").capitalize()))
 
@@ -764,7 +765,7 @@ class WorkspacePage(QWidget):
             self.grid.row_selected.connect(lambda _row: self.update_actions())
             self.content.addWidget(self.grid)
             self.legend = muted_label(tr(
-                "schedule.legend", "Solid block: confirmed. Dashed, hatched block: planned. Arrow keys move between blocks."))
+                "schedule.legend", "Solid block: confirmed. Dashed, hatched blocks: planned, queued or watched. Arrow keys move between blocks."))
             self.legend.setWordWrap(True)
             body.addWidget(self.legend)
             self.legend.setVisible(self.key == "preview")
@@ -1995,18 +1996,22 @@ class WorkspacePage(QWidget):
                                labels=(tr("schedule.planned", "Planned"), tr("schedule.overlap", "Overlap")))
             return
         columns = [tr("field.day", "Day"), label_for(tr, "period"), label_for(tr, "course"), label_for(tr, "room")]
+        if self.key == "preview":
+            columns.append(label_for(tr, "state"))
         self.table.clear()
         self.table.setColumnCount(len(columns))
         self.table.setHorizontalHeaderLabels(columns)
         self.table.setRowCount(len(self._agenda))
         for index, row in enumerate(self._agenda):
             values = (names[row["day"] - 1], f"{row['start_period']}-{row['end_period']}", row["course"], row["room"])
+            if self.key == "preview":
+                values += (row["state"],)
             for column, value in enumerate(values):
                 item = QTableWidgetItem(value)
                 item.setToolTip(value)
                 self.table.setItem(index, column, item)
         header = self.table.horizontalHeader()
         header.setStretchLastSection(False)
-        for column in range(4):
+        for column in range(len(columns)):
             header.setSectionResizeMode(column, QHeaderView.Stretch if column >= 2 else QHeaderView.ResizeToContents)
         self.table.clearSelection()

@@ -593,7 +593,10 @@ class RegistrationService:
             return paginate([], params, total=0, meta=self._meta(client, [], {}, now_iso(self.clock), True, 0, 0))
         local = (params["open_only"] or params["hide_conflicts"] or params["min_credits"] is not None
                  or params["max_credits"] is not None or not category or sort != "default")
-        conflict = "1" if params["hide_conflicts"] else "2"
+        # Read the same catalog as the site's default query. The alternate
+        # checkConflict value has no verified exclusion semantics; filter the
+        # returned per-section isConflict flags locally across all pages.
+        conflict = "2"
         key = json.dumps([self.scope(), categories, params["keyword"].strip(), filters, conflict], sort_keys=True)
         cursor = params.get("cursor")
         if local:

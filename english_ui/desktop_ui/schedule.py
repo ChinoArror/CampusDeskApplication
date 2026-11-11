@@ -51,7 +51,7 @@ class ScheduleGrid(QWidget):
     def minimumSizeHint(self) -> QSize:
         return QSize(360, 220)
 
-    def set_rows(self, rows: list[dict], day_names: list[str], empty_text: str, planned_states: tuple = ("Planned",),
+    def set_rows(self, rows: list[dict], day_names: list[str], empty_text: str, planned_states: tuple = ("Planned", "Queued", "Watching"),
                  labels: tuple = ("Planned", "Overlap")) -> None:
         """Show contract rows; weekend columns appear only when they hold a meeting."""
         self._blocks = sorted((Block(row, row.get("state") in planned_states) for row in rows),
@@ -149,7 +149,9 @@ class ScheduleGrid(QWidget):
         painter.setRenderHint(QPainter.Antialiasing, False)
 
         text_width = block.rect.width() - 14
-        tags = [label for label, shown in zip(self._labels, (block.planned, block.overlap)) if shown]
+        tags = ([str(block.row.get("state") or self._labels[0])] if block.planned else [])
+        if block.overlap:
+            tags.append(self._labels[1])
         lines = [(bold, block.row["course"]), (small, block.row["room"]), (small, block.row.get("teacher", "")),
                  (small, ' \xb7 '.join(tags))]
         painter.setPen(QColor(Color.TEXT))

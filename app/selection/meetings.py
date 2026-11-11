@@ -22,12 +22,31 @@ NATIVE = re.compile(
     '(?P<weeks>\\d{1,2}(?:\\s*' + RANGE + '\\s*\\d{1,2})?(?:\\s*[,\uff0c]\\s*\\d{1,2}(?:\\s*' + RANGE +
     '\\s*\\d{1,2})?)*)\\s*(?P<parity>[' + ODD + EVEN + '])?\\s*\u5468'
     '[^\uff1b;\\n]*?(?:\u661f\u671f|\u5468)(?P<day>[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u65e5\u5929])'
-    '[^\uff1b;\\n]*?(?P<period>\\d{1,2})(?:\\s*' + RANGE + '\\s*(?P<end>\\d{1,2}))?\\s*\u8282'
+    '[^\uff1b;\\n]*?(?:\u7b2c)?(?P<period>\\d{1,2})(?:\\s*\u8282?\\s*' + RANGE + '\\s*'
+    '(?:\u7b2c)?(?P<end>\\d{1,2}))?\\s*\u8282'
     '(?P<room>[^\uff1b;\\n]*)')
 ENGLISH = re.compile(
     r"(?P<weeks>\d{1,2}(?:\s*-\s*\d{1,2})?(?:\s*,\s*\d{1,2}(?:\s*-\s*\d{1,2})?)*)\s*"
     r"(?:(?P<parity>odd|even)\s+)?weeks?\s+(?P<day>mon|tue|wed|thu|fri|sat|sun)\w*\s+"
     r"(?P<period>\d{1,2})(?:\s*-\s*(?P<end>\d{1,2}))?\s*periods?(?P<room>[^;\n]*)", re.IGNORECASE)
+
+
+WEEK_HEADERS = (
+    re.compile(r"(?:^|(?<=[,\uff0c;\uff1b\n]))\s*\d{1,2}(?:\s*" + RANGE + r"\s*\d{1,2})?(?:\s*[,\uff0c]\s*\d{1,2}(?:\s*" + RANGE
+               + r"\s*\d{1,2})?)*\s*[\u5355\u53cc]?\s*\u5468"),
+    re.compile(r"(?:^|(?<=[,;\n]))\s*\d{1,2}(?:\s*-\s*\d{1,2})?(?:\s*,\s*\d{1,2}(?:\s*-\s*\d{1,2})?)*\s*"
+               r"(?:(?:odd|even)\s+)?weeks?\b", re.IGNORECASE),
+)
+
+
+def _meeting_parts(text: str) -> list[str]:
+    """Bound each meeting before its room can consume the next schedule."""
+    boundaries = {0, len(text)}
+    for header in WEEK_HEADERS:
+        boundaries.update(match.start() for match in header.finditer(text))
+    starts = sorted(boundaries)
+    parts = [text[start:stop].strip(" ,\uff0c;\uff1b\n") for start, stop in zip(starts, starts[1:])]
+    return [part for part in parts if part]
 
 
 def _week_set(spec: str, parity: str | None) -> list[int]:
@@ -52,8 +71,10 @@ def parse_meetings(text: str | None) -> list[dict]:
     if not text:
         return []
     result = []
+    parts = _meeting_parts(text)
     for pattern, days in ((NATIVE, None), (ENGLISH, ENGLISH_DAY)):
-        for match in pattern.finditer(text):
+        matches = (match for part in parts for match in pattern.finditer(part))
+        for match in matches:
             period, end = int(match.group("period")), int(match.group("end") or match.group("period"))
             weeks = _week_set(match.group("weeks"), (match.group("parity") or "").lower() or None)
             if not weeks or not 1 <= period <= end <= 16:
@@ -72,7 +93,8 @@ def unreadable_parts(text: str | None) -> list[str]:
     """Segments of a schedule string that produced no meeting (kept as original text)."""
     if not text:
         return []
-    parts = [part.strip() for part in re.split('[;\uff1b\\n]', text) if part.strip()]
+    parts = [part.strip() for chunk in _meeting_parts(text)
+             for part in re.split('[;\uff1b\\n]', chunk) if part.strip()]
     return [part for part in parts if not parse_meetings(part)]
 
 

@@ -37,8 +37,10 @@ class FixtureTransport:
                     row.get(field, row.get("starts_at", "2030 Autumn"))).casefold()]
         if page in ("weekly", "preview") and params["week"] not in (7, 8):
             rows = []
-        if page == "preview" and not params["plan_id"]:
-            rows = [row for row in rows if row["state"] == "Confirmed"]
+        if page == "preview":
+            rows = [row for row in rows if row["state"] == "Confirmed"
+                    or (row["state"] == "Planned" and params["plan_id"])
+                    or (row["state"] in ("Queued", "Watching") and params.get("include_candidates"))]
         if params.get("period") is not None:
             rows = [row for row in rows if row["from_period"] <= params["period"] <= row["to_period"]]
         if params.get("end_period") is not None:
