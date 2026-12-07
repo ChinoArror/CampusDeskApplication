@@ -151,39 +151,30 @@ class NotificationTest(UICase):
         self.window.set_appearance(Appearance(mode="dark", animations=False))
         self.assertTrue(notice.isVisible(), "notices survive a theme change")
 
-    def test_deferred_enrollment_cancel_and_deadline_race(self):
+    def test_manual_enrollment_dispatches_without_a_countdown(self):
         catalog = self.open("catalog")
         catalog.set_filters(category="TJKC")
         settle(self.window)
         catalog._reselect("ma210-1")
         row = catalog.selected()
-        deferred = catalog.send_action(spec(catalog, "registration.submit"), {"section_id": "ma210-1"}, row, "Submit")
-        notice = deferred.notice
-        self.assertTrue(notice.pending)
-        cancel = next(button for button in notice.action_buttons if button.text() == "Cancel")
-        cancel.click()
-        self.assertFalse(deferred.fire(), "a cancelled request can never be dispatched afterwards")
-        settle(self.window)
-        self.assertEqual(self.client().writes, [], "cancelled before dispatch: zero provider writes")
-        self.assertIn("not sent", notice.text_detail)
-        race = catalog.send_action(spec(catalog, "registration.submit"), {"section_id": "ma210-1"}, row, "Submit")
-        self.assertTrue(race.fire())
-        self.assertFalse(race.cancel(), "at the deadline dispatch wins and cancel reports it")
+        result = catalog.send_action(spec(catalog, "registration.submit"), {"section_id": "ma210-1"}, row, "Submit")
+        self.assertIsNone(result)
+        self.assertFalse(self.window.deferred)
         settle(self.window)
         self.assertEqual(self.client().writes, [("submit", "ma210-1")])
-        final = race.notice
+        final = catalog.last_notice
         self.assertTrue(wait_for(lambda: final.tone == "success" and not final.pending))
         labels = [button.text() for button in final.action_buttons]
-        self.assertNotIn("Undo", labels, "a sent enrollment never offers Undo")
-        self.assertIn("Withdraw…", labels, "compensation is a separate, confirmed withdrawal")
+        self.assertNotIn("Undo", labels)
+        self.assertIn("Withdraw…", labels)
 
     def test_account_change_cancels_deferred_work_and_uncertain_has_no_undo(self):
         catalog = self.open("catalog")
         catalog.set_filters(category="TJKC")
         settle(self.window)
         catalog._reselect("ma210-1")
-        deferred = catalog.send_action(spec(catalog, "registration.submit"), {"section_id": "ma210-1"},
-                                       catalog.selected(), "Submit")
+        deferred = self.window.defer(5000, lambda: None)
+        deferred.notice = self.window.toast("Scheduled local action", pending=True)
         self.window.invalidate_pages()
         self.assertEqual(deferred.state, "cancelled")
         self.assertIn("account changed", deferred.notice.text_detail)
@@ -193,7 +184,7 @@ class NotificationTest(UICase):
         settle(self.window)
         catalog._reselect("ma210-1")
         catalog.send_action(spec(catalog, "registration.submit"), {"section_id": "ma210-1"},
-                            catalog.selected(), "Submit").fire()
+                            catalog.selected(), "Submit")
         settle(self.window)
         notice = catalog.last_notice
         self.assertEqual(notice.tone, "warn")
@@ -357,7 +348,7 @@ class CatalogViewTest(UICase):
         self.client().submit_delay = 0.8
         catalog._reselect("ma210-1")
         catalog.send_action(spec(catalog, "registration.submit"), {"section_id": "ma210-1"},
-                            catalog.selected(), "Submit").fire()
+                            catalog.selected(), "Submit")
         self.window.show_route("activity")
         activity = self.window.pages["activity"]
         view = activity.view

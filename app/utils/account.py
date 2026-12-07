@@ -105,7 +105,7 @@ class Account(QObject):
         return cls.from_diction(data)
 
     def __repr__(self):
-        return f"Account(username={self.username}, password={self.password}, nickname={self.nickname})"
+        return f"{type(self).__name__}()"
 
 
 def request_mfa(account: Account | None) -> None:

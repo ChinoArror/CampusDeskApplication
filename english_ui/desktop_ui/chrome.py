@@ -1,6 +1,7 @@
 """App-owned title bars and rounded modal panels."""
 
 import os
+from pathlib import Path
 
 from PyQt5.QtCore import QRectF, Qt
 from PyQt5.QtGui import QColor, QIcon, QPainter, QPainterPath, QPixmap
@@ -16,6 +17,11 @@ TITLE_HEIGHT = 28
 
 
 def campus_mark():
+    supplied = Path(__file__).resolve().parents[2] / "assets" / "icons" / "campus-desk.ico"
+    if not supplied.is_file():
+        supplied = Path(__file__).resolve().parents[1] / "assets" / "icons" / "campus-desk.ico"
+    if supplied.is_file():
+        return QIcon(str(supplied))
     pixmap = QPixmap(64, 64)
     pixmap.fill(Qt.transparent)
     painter = QPainter(pixmap)

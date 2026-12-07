@@ -16,11 +16,12 @@ from __future__ import annotations
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from PyQt5.QtCore import QDate, QDateTime, QEvent, QTime, Qt, pyqtSignal
+from PyQt5.QtCore import QDate, QDateTime, QEvent, QLocale, QTime, Qt, pyqtSignal
 from PyQt5.QtGui import QColor, QTextCharFormat
 from PyQt5.QtWidgets import (
-    QCalendarWidget, QDateTimeEdit, QDialogButtonBox, QHBoxLayout, QLabel, QListWidget, QListWidgetItem,
-    QSpinBox, QToolButton, QWidget,
+    QAbstractSpinBox, QApplication, QCalendarWidget, QDateEdit, QDateTimeEdit, QDialogButtonBox,
+    QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem, QPushButton, QSpinBox,
+    QToolButton, QVBoxLayout, QWidget,
 )
 
 from . import icons
@@ -85,6 +86,7 @@ class ThemedCalendar(QCalendarWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
+        self.setLocale(QLocale(QLocale.English, QLocale.UnitedStates))
         self.setGridVisible(False)
         self.setVerticalHeaderFormat(QCalendarWidget.NoVerticalHeader)
         self.setHorizontalHeaderFormat(QCalendarWidget.ShortDayNames)
@@ -150,6 +152,100 @@ class ThemedCalendar(QCalendarWidget):
     def showEvent(self, event):
         self.retheme()
         super().showEvent(event)
+
+
+class DatePopup(QFrame):
+    """Small anchored calendar shared by date-only filters."""
+
+    def __init__(self, field):
+        super().__init__(field, Qt.Popup | Qt.FramelessWindowHint | Qt.NoDropShadowWindowHint)
+        self.field = field
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(6, 6, 6, 6)
+        layout.setSpacing(4)
+        self.calendar = ThemedCalendar(self)
+        self.calendar.setFixedSize(286, 220)
+        self.calendar.clicked.connect(self.choose)
+        self.calendar.activated.connect(self.choose)
+        layout.addWidget(self.calendar)
+        self.today = QPushButton("Today", self)
+        self.today.clicked.connect(self.choose_today)
+        layout.addWidget(self.today)
+
+    def choose(self, day):
+        self.field.setDate(day)
+        self.hide()
+        self.field.setFocus()
+
+    def choose_today(self):
+        now = datetime.now(CAMPUS_TIMEZONE)
+        self.choose(QDate(now.year, now.month, now.day))
+
+    def open(self):
+        self.calendar.setSelectedDate(self.field.date())
+        self.calendar.setCurrentPage(self.field.date().year(), self.field.date().month())
+        self.calendar.retheme()
+        self.setStyleSheet(f"QFrame {{ background: {Color.SURFACE}; border: 1px solid {Color.BORDER}; }}")
+        self.adjustSize()
+        point = self.field.mapToGlobal(self.field.rect().bottomLeft())
+        screen = QApplication.screenAt(point) or QApplication.primaryScreen()
+        if screen:
+            bounds = screen.availableGeometry()
+            point.setX(max(bounds.left(), min(point.x(), bounds.right() - self.width() + 1)))
+            if point.y() + self.height() > bounds.bottom():
+                point.setY(self.field.mapToGlobal(self.field.rect().topLeft()).y() - self.height())
+        self.move(point)
+        self.show()
+        self.calendar.setFocus()
+
+
+class CompactDateEdit(QDateEdit):
+    """QDateEdit-compatible field with a compact, English, themed calendar."""
+
+    def __init__(self, value=None, parent=None):
+        super().__init__(value or QDate.currentDate(), parent)
+        self.setDisplayFormat("yyyy-MM-dd")
+        self.setLocale(QLocale(QLocale.English, QLocale.UnitedStates))
+        self.setCalendarPopup(False)
+        self.setReadOnly(True)
+        self.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.lineEdit().installEventFilter(self)
+        self.popup = DatePopup(self)
+        self.pick = QToolButton(self)
+        self.pick.setAccessibleName("Choose date")
+        self.pick.setToolTip("Choose date")
+        icons.bind_icon(self.pick, "day")
+        self.pick.clicked.connect(self.popup.open)
+        self.setMinimumWidth(130)
+
+    def calendarWidget(self):
+        return self.popup.calendar
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.pick.setGeometry(max(0, self.width() - 28), 2, 26, max(0, self.height() - 4))
+        self.lineEdit().setTextMargins(0, 0, 28, 0)
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.LeftButton:
+            self.popup.open()
+            event.accept()
+        else:
+            super().mousePressEvent(event)
+
+    def eventFilter(self, watched, event):
+        if watched is self.lineEdit() and event.type() == QEvent.MouseButtonRelease:
+            if event.button() == Qt.LeftButton:
+                self.popup.open()
+                return True
+        return super().eventFilter(watched, event)
+
+    def keyPressEvent(self, event):
+        if event.key() in (Qt.Key_Space, Qt.Key_Return, Qt.Key_Enter, Qt.Key_Down):
+            self.popup.open()
+            event.accept()
+        else:
+            super().keyPressEvent(event)
 
 
 def campus_from_iso(value: str | None) -> datetime:

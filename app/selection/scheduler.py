@@ -305,6 +305,10 @@ class SelectionScheduler:
             query = (item["category"], item["course_number"])
             try:
                 if query not in queried:
+                    # Catalog reads may have rotated the token since this
+                    # scheduler was created. Refresh once for this scan batch.
+                    if not queried:
+                        self.client.bootstrap()
                     self.last_query = now
                     queried[query] = self.client.list_courses(item["category"], keyword=item["course_number"])[0]
                 rows = queried[query]
@@ -315,6 +319,11 @@ class SelectionScheduler:
                 self._auth_pause(now)
                 return False
             except Exception as exc:  # noqa: BLE001 - a failed read is recorded and retried at the next due time.
+                expected = getattr(self.client, "expected_batch", None)
+                if expected and self.client.batch.get("code") != expected:
+                    self._pause_scope("round_changed", self._safe_error(exc))
+                    self._emit("watch_scan_result", outcome="skipped", message=self._safe_error(exc), **report)
+                    return False
                 failures.append(self._safe_error(exc))
                 continue
             for course in rows:

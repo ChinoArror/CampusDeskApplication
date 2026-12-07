@@ -16,11 +16,12 @@ from datetime import date, datetime, timedelta
 from PyQt5.QtCore import QDate, QSize, Qt, QTimer, pyqtSignal
 from PyQt5.QtGui import QColor, QPixmap
 from PyQt5.QtWidgets import (
-    QAbstractItemView, QApplication, QComboBox, QDateEdit, QFrame, QGridLayout, QHBoxLayout, QHeaderView, QLabel,
+    QAbstractItemView, QApplication, QComboBox, QFrame, QGridLayout, QHBoxLayout, QHeaderView, QLabel,
     QScrollArea, QSizePolicy, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
 )
 
 from . import icons
+from .datetime_picker import CompactDateEdit
 from .theme import Color, Metrics, polish_controls
 from .widgets import Banner, make_field, muted_label, styled_button
 
@@ -199,9 +200,7 @@ def cell(text, tone="", align=None, tooltip=""):
 
 
 def date_edit(value: date, name):
-    edit = QDateEdit(QDate(value.year, value.month, value.day))
-    edit.setCalendarPopup(True)
-    edit.setDisplayFormat("yyyy-MM-dd")
+    edit = CompactDateEdit(QDate(value.year, value.month, value.day))
     edit.setAccessibleName(name)
     edit.setMinimumWidth(130)  # The full date stays readable next to the calendar button.
     return edit
@@ -301,6 +300,9 @@ class ServicePage(QWidget):
 
     # ----- plumbing --------------------------------------------------------------
 
+    def error_text(self, error):
+        return self.window.error_text(error)
+
     def call(self, operation, params, done, *, busy=True, quiet=False):
         """A provider call whose late result is dropped when the page or account moved on."""
         self.generation += 1 if busy else 0
@@ -317,7 +319,7 @@ class ServicePage(QWidget):
                 self.loaded = True
                 self.refresh_button.setEnabled(True)
             if error and not quiet:
-                self.banner.show_message(self.window.error_text(error), "warn" if error.code == "disconnected"
+                self.banner.show_message(self.error_text(error), "warn" if error.code == "disconnected"
                                          else "error", "Try again", lambda: self.refresh(force=True))
             elif not error and busy and self.banner.tone() == "error":
                 self.banner.clear()

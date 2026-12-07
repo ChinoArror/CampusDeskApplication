@@ -14,10 +14,11 @@ from datetime import datetime, time as day_time, timedelta, timezone
 
 from PyQt5.QtCore import QDate, QPoint, Qt, QTimer
 from PyQt5.QtWidgets import (
-    QComboBox, QDateEdit, QHBoxLayout, QLabel, QMenu, QSplitter, QToolButton, QVBoxLayout, QWidget,
+    QComboBox, QHBoxLayout, QLabel, QMenu, QSplitter, QToolButton, QVBoxLayout, QWidget,
 )
 
 from .service_pages import FactGrid, ServicePage, cell, data_table, local_time, section, show
+from .datetime_picker import CompactDateEdit
 from .theme import Color, polish_controls
 from .widgets import make_field, muted_label, styled_button
 
@@ -118,10 +119,9 @@ class ActivityView(QWidget):
             self.range.addItem(label, value)
         self.range.currentIndexChanged.connect(self._range_changed)
         today = QDate.currentDate()
-        self.from_date = QDateEdit(today.addDays(-7))
-        self.to_date = QDateEdit(today)
+        self.from_date = CompactDateEdit(today.addDays(-7))
+        self.to_date = CompactDateEdit(today)
         for edit, name in ((self.from_date, "From date"), (self.to_date, "To date")):
-            edit.setCalendarPopup(True)
             edit.setDisplayFormat("yyyy-MM-dd")
             edit.setAccessibleName(name)
             edit.setMinimumWidth(130)

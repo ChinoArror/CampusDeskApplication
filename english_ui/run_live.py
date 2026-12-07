@@ -173,7 +173,7 @@ def main():
     if (not args.owner_live or os.environ.get("CAMPUS_DESK_OWNER_LIVE") != "1"
             or os.environ.get("CAMPUS_DESK_OFFLINE_ROOT")):
         parser.error("Live mode is reserved for the account owner. Use run.py and check.py for offline development.")
-    root = Path(__file__).resolve().parents[1]
+    root = Path(sys.executable).resolve().parent if "__compiled__" in globals() else Path(__file__).resolve().parents[1]
     directory = args.verify_after_sign_in.resolve() if args.verify_after_sign_in else None
     sys.path.insert(0, str(root))
     os.chdir(root)

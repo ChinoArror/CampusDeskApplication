@@ -70,6 +70,14 @@ class SelectionAutomation:
     def _start(self, client, scope):
         if self.scheduler and (self.scheduler.account, self.scheduler.batch) == scope:
             if self.scheduler.alive():
+                if self.scheduler.retry_after == float("inf"):
+                    # An explicit rule re-enable or successful session restore
+                    # supplies a newly validated client to the existing thread.
+                    self.scheduler.client = client
+                    self.scheduler.executor = self.provider._executor(client)
+                    self.scheduler.retry_after = 0
+                    self.scheduler.blocked_reason = None
+                    self.scheduler.next_scan.clear()
                 return
             # An existing scheduler whose thread died is replaced, never trusted as healthy (W04).
             self.restarts += 1
@@ -112,7 +120,12 @@ class SelectionAutomation:
 
     def call(self, operation, params):
         provider = self.provider
-        client = provider.selection()
+        # Listing persisted rules must not rotate the scheduler's business token.
+        client = provider.registration.client if operation == "watchlist.list" else None
+        if client is None:
+            client = provider.selection()
+            if operation == "watchlist.list":
+                provider.registration.client = client
         scope = provider.account.uuid, client.batch["code"]
         if provider.settings:
             provider.settings.setValue(f"selectionBatch/{scope[0]}", scope[1])

@@ -805,7 +805,10 @@ class StudentServices:
                 errors.append({"source_id": source.id, "source": source.display_name, "message": message})
                 status[source.id] = {**status.get(source.id, {}), "error": message, "error_at": now_iso(self.clock)}
                 continue
-            rules = [rule.casefold() for rule in settings["rules"].get(source.id, [])]
+            # Subscription rules govern the background feed. Explicit source
+            # browsing shows that source regardless of its subscription policy.
+            rules = [] if params.get("source_ids") else [
+                rule.casefold() for rule in settings["rules"].get(source.id, [])]
             for item in notices:
                 published = item.date.isoformat() if item.date else None
                 if start and (published is None or published < start):

@@ -1,0 +1,4 @@
+# Build tooling; application dependencies remain in pyproject.toml and uv.lock.
+nuitka==4.3.5
+ordered-set==4.1.0
+zstandard==0.25.0

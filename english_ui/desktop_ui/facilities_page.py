@@ -31,6 +31,10 @@ def blend(color, alpha):
 
 
 class FacilitiesPage(ServicePage):
+    def error_text(self, error):
+        return (super().error_text(error) +
+                "\nBooking service hours: 08:40-21:40 (Asia/Shanghai, UTC+08:00).")
+
     def __init__(self, window):
         super().__init__(window, "facilities", "Facilities",
                          "Book sports and activity venues. Choose a venue and date, select one or more available "

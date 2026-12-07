@@ -17,7 +17,7 @@ from __future__ import annotations
 from PyQt5.QtCore import QElapsedTimer, QEvent, QObject, QTimer, Qt, pyqtSignal
 from PyQt5.QtGui import QColor
 from PyQt5.QtWidgets import (
-    QApplication, QFrame, QGraphicsDropShadowEffect, QHBoxLayout, QLabel, QProgressBar, QPushButton, QSizePolicy, QToolButton,
+    QApplication, QFrame, QGraphicsDropShadowEffect, QGridLayout, QHBoxLayout, QLabel, QProgressBar, QPushButton, QSizePolicy, QToolButton,
     QVBoxLayout, QWidget,
 )
 
@@ -53,30 +53,30 @@ class Notice(QFrame):
         outer = QVBoxLayout(self)
         outer.setContentsMargins(10, 8, 6, 6)
         outer.setSpacing(4)
-        top = QHBoxLayout()
-        top.setSpacing(8)
+        top = QGridLayout()
+        top.setHorizontalSpacing(8)
+        top.setVerticalSpacing(2)
+        top.setColumnStretch(1, 1)
         self.icon = QLabel()
-        self.icon.setFixedSize(16, 16)
-        top.addWidget(self.icon, 0, Qt.AlignTop)
-        texts = QVBoxLayout()
-        texts.setSpacing(2)
+        self.icon.setAlignment(Qt.AlignCenter)
+        top.addWidget(self.icon, 0, 0, Qt.AlignTop)
         self.title = QLabel()
         self.title.setObjectName("noticeTitle")
         self.title.setWordWrap(True)
+        self.title.setAlignment(Qt.AlignLeft | Qt.AlignTop)
         self.detail = QLabel()
         self.detail.setWordWrap(True)
         self.detail.setProperty("role", "muted")
         self.detail.setTextInteractionFlags(Qt.TextSelectableByMouse)
-        texts.addWidget(self.title)
-        texts.addWidget(self.detail)
-        top.addLayout(texts, 1)
+        top.addWidget(self.title, 0, 1)
+        top.addWidget(self.detail, 1, 1)
         self.close_button = QToolButton()
         self.close_button.setAutoRaise(True)
         self.close_button.setAccessibleName("Dismiss notification")
         self.close_button.setToolTip("Dismiss (Esc)")
         icons.bind_icon(self.close_button, "close")
         self.close_button.clicked.connect(self.dismiss)
-        top.addWidget(self.close_button, 0, Qt.AlignTop)
+        top.addWidget(self.close_button, 0, 2, Qt.AlignTop)
         outer.addLayout(top)
         self.full_detail = QLabel()
         self.full_detail.setWordWrap(True)
@@ -85,7 +85,7 @@ class Notice(QFrame):
         outer.addWidget(self.full_detail)
         self.buttons = QHBoxLayout()
         self.buttons.setSpacing(6)
-        self.buttons.setContentsMargins(24, 0, 0, 0)
+        self.buttons.setContentsMargins(26, 0, 0, 0)
         self.details_button = QPushButton("Details")
         self.details_button.setCheckable(True)
         self.details_button.toggled.connect(self._toggle_details)
@@ -173,6 +173,11 @@ class Notice(QFrame):
             self.dismiss()
 
     def refresh_icon(self):
+        self.title.ensurePolished()
+        line_height = max(18, self.title.fontMetrics().height())
+        self.title.setContentsMargins(0, (line_height - self.title.fontMetrics().height()) // 2, 0, 0)
+        self.icon.setFixedSize(18, line_height)
+        self.close_button.setFixedSize(line_height, line_height)
         key, tone = TONE_ICONS.get("pending" if self.pending else self.tone, TONE_ICONS["info"])
         self.icon.setPixmap(icons.make_icon(key, tone).pixmap(18, 18))
 

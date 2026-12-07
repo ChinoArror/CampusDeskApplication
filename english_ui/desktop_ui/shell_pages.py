@@ -6,7 +6,7 @@ from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QColor
 from PyQt5.QtWidgets import (
     QButtonGroup, QColorDialog, QComboBox, QFrame, QGridLayout, QHBoxLayout, QLabel, QPushButton,
-    QScrollArea, QVBoxLayout, QWidget,
+    QScrollArea, QSpinBox, QVBoxLayout, QWidget,
 )
 
 from . import icons
@@ -376,6 +376,30 @@ class SettingsPage(QWidget):
         self.note = muted_label("", wrap=True)
         layout.addWidget(self.note)
         layout.addWidget(rule())
+        provider = getattr(window.gateway.transport, "provider", window.gateway.transport)
+        registration = getattr(provider, "registration", None)
+        if registration is not None:
+            layout.addWidget(heading("Selection executor"))
+            poll_row = QFrame()
+            poll_layout = QHBoxLayout(poll_row)
+            poll_layout.setContentsMargins(0, 0, 0, 0)
+            poll_label = QLabel("Status polling interval")
+            self.selection_poll_interval = QSpinBox()
+            self.selection_poll_interval.setAccessibleName("Selection status polling interval in milliseconds")
+            self.selection_poll_interval.setRange(10, 5000)
+            self.selection_poll_interval.setSuffix(" ms")
+            self.selection_poll_interval.setSingleStep(10)
+            self.selection_poll_interval.setValue(round(registration.poll_interval * 1000))
+            self.selection_poll_interval.setFixedWidth(120)
+            poll_label.setBuddy(self.selection_poll_interval)
+            poll_layout.addWidget(poll_label)
+            poll_layout.addWidget(self.selection_poll_interval)
+            poll_layout.addStretch(1)
+            self.selection_poll_interval.valueChanged.connect(registration.set_poll_interval_ms)
+            layout.addWidget(poll_row)
+            layout.addWidget(muted_label("Applies to manual enrollment, vacancy watch and workflows. "
+                                        "The next status read starts after the previous read and this interval.", wrap=True))
+            layout.addWidget(rule())
         layout.addWidget(heading(tr("settings.keys", "Keyboard")))
         layout.addWidget(muted_label(tr(
             "settings.keys_text",

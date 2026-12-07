@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
+from PyQt5 import sip
 from PyQt5.QtCore import QTimer
 from PyQt5.QtWidgets import QFrame, QHBoxLayout, QLabel, QVBoxLayout
 
@@ -46,6 +47,7 @@ class WatchPage(WorkspacePage):
         self.status_timer.setInterval(STATUS_MS)
         self.status_timer.timeout.connect(self.read_status)
         self.envelope = None
+        self.status_pending = False
 
     def refresh(self):
         super().refresh()
@@ -53,16 +55,47 @@ class WatchPage(WorkspacePage):
         self.status_timer.start()
 
     def read_status(self):
-        if not self.isVisible() and self.envelope is not None:
+        if sip.isdeleted(self):
             return
+        if self.status_pending or (not self.isVisible() and self.envelope is not None):
+            return
+        self.status_pending = True
+        status_generation = self.generation
 
         def done(data, error):
+            if sip.isdeleted(self):
+                return
+            self.status_pending = False
+            if status_generation != self.generation:
+                return
             if error:
                 self.scheduler_state.setText("Scheduler status unavailable")
                 self.scheduler_note.setText(self.window.error_text(error))
                 return
             self.show_status(data)
+            if self.loading or not self.isVisible():
+                return
+            self.status_pending = True
+            generation = self.generation
+
+            def rows_done(result, problem):
+                if sip.isdeleted(self):
+                    return
+                self.status_pending = False
+                if problem or generation != self.generation:
+                    return
+                def stable(rows):
+                    return [{key: value for key, value in row.items() if key != "heartbeat_at"} for row in rows]
+                if stable(result["items"]) != stable(self.rows):
+                    self.render(result["items"])
+            self.window.request("watchlist.list", {**self.params, "keyword": self.search.text().strip(),
+                                                  "cursor": self.cursor, "limit": 40}, rows_done)
         self.window.request("watchlist.status", {}, done)
+
+    def _live_refresh(self, generation):
+        # The single status timer owns background reads. A normal fetch would
+        # reset selection, loading feedback and actions on every heartbeat.
+        return
 
     def show_status(self, data):
         self.envelope = data
@@ -71,6 +104,8 @@ class WatchPage(WorkspacePage):
         alive = data["scheduler_alive"]
         if not items:
             title, tone = "No watch rules", Color.MUTED
+        elif alive and any(item.get("state") == "auth_required" for item in armed):
+            title, tone = "Scheduler waiting for sign-in", Color.CONFLICT
         elif alive:
             title, tone = f"Scheduler running · {len(armed)} active rule{'s' if len(armed) != 1 else ''}", \
                 Color.AVAILABLE

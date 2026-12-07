@@ -115,7 +115,7 @@ class LiveProvider:
         self.signed_out = set(settings.value("signedOut", [], type=list)) if settings else set()
         self.postgraduate = postgraduate
         self.lock = RLock()
-        self.profiles = {"campus": {"label": "Campus account", "account": None}}
+        self.profiles = {"campus": {"label": "DefultUser", "account": None}}
         self.active = "campus"
         self.account = None
         self.clients = {}
@@ -200,7 +200,7 @@ class LiveProvider:
             if cfg.keepSessionOnExit.value and account.uuid not in self.signed_out:
                 account.session_manager.restore_persisted_state(account)
             account.session_manager.set_mfa_provider(self.prompts)
-            self.profiles[account.uuid] = {"label": account.nickname or "Campus account", "account": account}
+            self.profiles[account.uuid] = {"label": "DefultUser", "account": account}
         current = self.account_manager.current
         if current:
             self.profiles.pop("campus", None)

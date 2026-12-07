@@ -108,7 +108,8 @@ def main(directory: Path):
             QTest.qWait(200)
             save(window, prefix + "notice-cancel-window")
             router.client("acct-1").submit_delay = 1.2
-            deferred.fire()
+            if deferred is not None:
+                deferred.fire()
             window.show_route("activity")
             QTest.qWait(700)
             save(window, prefix + "activity-live")

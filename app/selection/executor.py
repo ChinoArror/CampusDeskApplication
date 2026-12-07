@@ -13,7 +13,7 @@ class SelectionExecutor:
     _registry_lock = threading.Lock()
     _student_locks: dict[str, threading.Lock] = {}
 
-    def __init__(self, client, *, poll_interval: float = 0.1,
+    def __init__(self, client, *, poll_interval: float | Callable[[], float] = 0.1,
                  sleep: Callable[[float], None] = time.sleep,
                  progress: Callable[[dict[str, Any]], None] | None = None):
         self.client = client
@@ -22,6 +22,58 @@ class SelectionExecutor:
         self.progress = progress or (lambda event: None)
         self.lock = threading.Lock()
         self.cancel = threading.Event()
+
+    def _interval(self) -> float:
+        value = self.poll_interval() if callable(self.poll_interval) else self.poll_interval
+        return max(0.0, float(value))
+
+    def _submit_while_polling(self, item, class_id, started, stages):
+        """Observe shared status during the write, without attributing it yet.
+
+        The caller retains the student writer lock until this worker is joined,
+        including cancellation and read failures. A read failure cannot cancel
+        an HTTP write that may already have reached the service.
+        """
+        done = threading.Event()
+        outcome = {}
+
+        def submit():
+            submitted_at = time.perf_counter()
+            try:
+                outcome["response"] = self.client.submit(item)
+            except Exception as exc:
+                outcome["error"] = exc
+            finally:
+                outcome["duration_ms"] = round((time.perf_counter() - submitted_at) * 1000, 3)
+                done.set()
+
+        worker = threading.Thread(target=submit, name="selection-submit")
+        worker.start()
+        try:
+            while not done.is_set() and not self.cancel.is_set():
+                poll_started = time.perf_counter()
+                try:
+                    status = self.client.student_status()
+                except Exception as exc:
+                    # Recheck after the submit response. This early read can
+                    # describe a previous operation or a transient connection.
+                    self._event("status_error", class_id, started,
+                                message=str(exc), during_submit=True)
+                    break
+                stage = {"phase": "status", "duration_ms": round(
+                    (time.perf_counter() - poll_started) * 1000, 3),
+                    "code": status.get("code"), "message": self._safe_message(status.get("msg")),
+                    "during_submit": True, "attributed": False}
+                stages.append(stage)
+                self._event("status", class_id, started, **{k: v for k, v in stage.items() if k != "phase"})
+                # Wake as soon as the response arrives. A zero test interval
+                # still yields execution to the HTTP worker.
+                done.wait(max(self._interval(), 0.001))
+        finally:
+            worker.join()
+        if "error" in outcome:
+            raise outcome["error"]
+        return outcome["response"], outcome["duration_ms"]
 
     def _event(self, phase: str, class_id: str, started: float, **extra) -> None:
         if isinstance(extra.get("message"), str):
@@ -42,9 +94,8 @@ class SelectionExecutor:
             return {"class_id": class_id, "result": "already_selected", "stages": stages,
                     "total_ms": round((time.perf_counter() - started) * 1000, 3)}
         self._event("submit_started", class_id, started)
-        submit_start = time.perf_counter()
         try:
-            response = self.client.submit(item)
+            response, submit_ms = self._submit_while_polling(item, class_id, started, stages)
         except SelectionAuthRequired:
             self._event("auth_required", class_id, started)
             raise
@@ -54,7 +105,7 @@ class SelectionExecutor:
             self._event("uncertain", class_id, started, message=str(exc))
             return {"class_id": class_id, "result": "uncertain", "message": str(exc),
                     "stages": stages, "total_ms": round((time.perf_counter() - started) * 1000, 3)}
-        stages.append({"phase": "submit", "duration_ms": round((time.perf_counter() - submit_start) * 1000, 3),
+        stages.append({"phase": "submit", "duration_ms": submit_ms,
                        "code": response.get("code"), "message": self._safe_message(response.get("msg"))})
         self._event("submit_response", class_id, started, code=response.get("code"), message=response.get("msg"),
                     duration_ms=stages[-1]["duration_ms"])
@@ -93,7 +144,7 @@ class SelectionExecutor:
                 if status.get("code") == "-1":
                     return {"class_id": class_id, "result": "failed", "message": self._safe_message(status.get("msg")),
                             "stages": stages, "total_ms": round((time.perf_counter() - started) * 1000, 3)}
-            self.sleep(self.poll_interval)
+            self.sleep(self._interval())
         result = "cancelled" if self.cancel.is_set() else "timeout"
         self._event(result, class_id, started)
         return {"class_id": class_id, "result": result, "stages": stages,
@@ -110,6 +161,8 @@ class SelectionExecutor:
                 if self.cancel.is_set():
                     break
                 results.append(self._one(item))
+                if results[-1]["result"] in ("uncertain", "timeout", "cancelled"):
+                    break
             return {"steps": results, "total_ms": round((time.perf_counter() - started) * 1000, 3)}
 
     def withdraw(self, class_id: str) -> dict[str, Any]:
@@ -168,6 +221,6 @@ class SelectionExecutor:
                     if state.get("code") == "-1":
                         return {"class_id": class_id, "result": "failed", "message": self._safe_message(state.get("msg")),
                                 "stages": stages, "total_ms": round((time.perf_counter() - start) * 1000, 3)}
-                self.sleep(self.poll_interval)
+                self.sleep(self._interval())
             return {"class_id": class_id, "result": "uncertain", "message": '\u9000\u9009\u72b6\u6001\u5c1a\u672a\u786e\u8ba4\uff0c\u8bf7\u5237\u65b0\u5df2\u9009\u5217\u8868',
                     "stages": stages, "total_ms": round((time.perf_counter() - start) * 1000, 3)}

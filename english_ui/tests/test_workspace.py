@@ -289,7 +289,7 @@ class ActionTest(WorkspaceCase):
         self.assertIn("likely to be rejected", " ".join(label.text() for label in dialog.findChildren(type(dialog.error))))
         dialog.deleteLater()
         catalog.send_action(action(catalog, "registration.submit"), {"section_id": "sec-2"}, row,
-                            "Submit enrollment").fire()
+                            "Submit enrollment")
         settle(self.window)
         self.assertEqual(notice(self.window).tone, "error")
         self.assertIn("full or conflicts", notice(self.window).text_detail)
@@ -299,7 +299,7 @@ class ActionTest(WorkspaceCase):
         catalog = self.open("catalog")
         row = self.select(catalog, "sec-3")
         catalog.send_action(action(catalog, "registration.submit"), {"section_id": "sec-3"}, row,
-                            "Submit enrollment").fire()
+                            "Submit enrollment")
         self.assertTrue(wait_for(lambda: notice(self.window) and "accepted" in notice(self.window).title.text()))
         self.assertTrue(notice(self.window).pending)
         self.assertNotIn("registration.status", self.transport.operations)

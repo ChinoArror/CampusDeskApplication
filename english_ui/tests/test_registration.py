@@ -246,7 +246,12 @@ class ExecutionTest(RouterCase):
         self.assertTrue(any(running and "Status poll" in stages for stages, running in seen))
         rows = self.call("activity.list", default_query("activity"))["items"]
         run = [row for row in rows if row["run_id"] == rows[0]["run_id"]]
-        self.assertEqual([row["stage"] for row in run][:2], ["Submit started", "Submit"])
+        stages = [row["stage"] for row in run]
+        self.assertEqual(stages[0], "Submit started")
+        self.assertLess(stages.index("Status poll"), stages.index("Submit"),
+                        "status polling overlaps the slow submission")
+        self.assertLess(stages.index("Submit"), stages.index("Exact verification"),
+                        "exact verification follows submission acknowledgement")
         self.assertIn("Exact verification", [row["stage"] for row in run])
         self.assertTrue(all(row["completed"] == 1 and row["total"] == 1 for row in run))
         self.assertGreaterEqual(next(row for row in run if row["stage"] == "Submit")["stage_ms"], 500)

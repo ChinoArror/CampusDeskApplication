@@ -13,3 +13,6 @@ __pycache__/
 outputs/
 dist/
 build/
+/release/
+accounts.json
+sessions.json

@@ -3,7 +3,7 @@ from __future__ import annotations
 import os
 
 from typing import TYPE_CHECKING
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 
 from auth import ServerError
 from auth.constant import CAMPUS_CARD_LOGIN_URL, MOBILE_BROWSER_UA
@@ -26,7 +26,8 @@ class CampusCardSession(CommonLoginSession):
 
     TOKEN_URL = "https://ncard.xjtu.edu.cn/berserker-auth/oauth/token"
     USER_URL = "https://ncard.xjtu.edu.cn/berserker-base/user?synAccessSource=h5"
-    TOKEN_BASIC_AUTH = os.environ.get("CAMPUS_DESK_CARD_CLIENT_AUTH", "")
+    # Public OAuth application identity from the existing desktop adapter; not a user credential.
+    TOKEN_BASIC_AUTH = os.environ.get("CAMPUS_DESK_CARD_CLIENT_AUTH", "Basic bW9iaWxlX3NlcnZpY2VfcGxhdGZvcm06bW9iaWxlX3NlcnZpY2VfcGxhdGZvcm1fc2VjcmV0")
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
@@ -34,6 +35,7 @@ class CampusCardSession(CommonLoginSession):
         self.card_account = ""
         self.user_name = ""
         self.student_no = ""
+        self._pending_card_urls = []
         self.headers["synAccessSource"] = "h5"
 
     def clear_site_state(self) -> None:
@@ -42,6 +44,7 @@ class CampusCardSession(CommonLoginSession):
         self.card_account = ""
         self.user_name = ""
         self.student_no = ""
+        self._pending_card_urls = []
         self.headers["synAccessSource"] = "h5"
 
     def restore_site_snapshot(self, snapshot: SiteSnapshot) -> None:
@@ -52,6 +55,7 @@ class CampusCardSession(CommonLoginSession):
         self.card_account = ""
         self.user_name = ""
         self.student_no = ""
+        self._pending_card_urls = []
         self.headers["synAccessSource"] = "h5"
 
     def _store_token(self) -> None:
@@ -98,9 +102,7 @@ class CampusCardSession(CommonLoginSession):
             username,
             password,
             kwargs=kwargs,
-            password_login_factory=lambda: NewLogin(
-                CAMPUS_CARD_LOGIN_URL, session=self, visitor_id=str(cfg.loginId.value)
-            ),
+            password_login_factory=self._password_login,
             qrcode_login_factory=None,
             allow_qrcode_login=False,
         )
@@ -111,17 +113,41 @@ class CampusCardSession(CommonLoginSession):
 
     _re_login = _login
 
+    def _password_login(self):
+        login = NewLogin(CAMPUS_CARD_LOGIN_URL, session=self, visitor_id=str(cfg.loginId.value))
+        # All successful password/MFA/account-choice paths call this hook.
+        login.postLogin = self._remember_login_response
+        return login
+
+    def _remember_login_response(self, response) -> None:
+        for hop in [*getattr(response, "history", []), response]:
+            address = str(getattr(hop, "url", ""))
+            location = getattr(hop, "headers", {}).get("Location", "")
+            for candidate in (address, urljoin(address, location) if location else ""):
+                if candidate and candidate not in self._pending_card_urls:
+                    self._pending_card_urls.append(candidate)
+
+    def _consume_login_response(self) -> bool:
+        candidates, self._pending_card_urls = self._pending_card_urls, []
+        return any(self._try_ticket(candidate) for candidate in candidates)
+
     def _complete_login(self) -> bool:
-        response = self.get(CAMPUS_CARD_LOGIN_URL, allow_redirects=True, timeout=20, _skip_auth_check=True)
-        if self._try_ticket(response.url):
+        if self._consume_login_response():
             return True
-        response = self.get(CAMPUS_CARD_LOGIN_URL, allow_redirects=True, timeout=20, _skip_auth_check=True)
-        return self._try_ticket(response.url)
+        for _attempt in range(2):
+            response = self.get(CAMPUS_CARD_LOGIN_URL, allow_redirects=True, timeout=20, _skip_auth_check=True)
+            self._remember_login_response(response)
+            if self._consume_login_response():
+                return True
+        return False
 
     def _try_ticket(self, url: str) -> bool:
-        if "ticket=" not in url or "ncard.xjtu.edu.cn" not in url:
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or parsed.hostname != "ncard.xjtu.edu.cn":
             return False
-        ticket = unquote(parse_qs(urlparse(url).query).get("ticket", [""])[0])
+        query = parse_qs(parsed.query)
+        fragment = parse_qs(parsed.fragment.partition("?")[2] or parsed.fragment)
+        ticket = query.get("ticket", fragment.get("ticket", [""]))[0]
         if not ticket:
             return False
         token_response = self.post(

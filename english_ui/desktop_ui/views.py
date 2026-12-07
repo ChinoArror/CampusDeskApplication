@@ -7,14 +7,14 @@ from pathlib import Path
 from PyQt5.QtCore import QDate, Qt, QTimer
 from PyQt5.QtGui import QColor, QPixmap
 from PyQt5.QtWidgets import (
-    QAbstractItemView, QComboBox, QDateEdit, QDialog, QDialogButtonBox, QFileDialog,
+    QAbstractItemView, QComboBox, QDialog, QDialogButtonBox, QFileDialog,
     QDoubleSpinBox, QFormLayout, QFrame, QGridLayout, QHeaderView, QHBoxLayout, QLabel, QLineEdit,
     QMenu, QPushButton, QSizePolicy, QSpinBox, QStackedWidget, QTableWidget, QTableWidgetItem, QTreeWidget,
     QTreeWidgetItem, QVBoxLayout, QWidget,
 )
 
 from .chrome import ModalPanel
-from .datetime_picker import DateTimeField, ThemedCalendar
+from .datetime_picker import CompactDateEdit, DateTimeField
 from .details import FlowLayout, detail_tags, plural, tag_label
 from .gateway import CONTRACT, PAGES
 from .icons import ICON_SIZE, bind_icon, make_icon
@@ -45,7 +45,7 @@ DANGER_ACTIONS = {
 # Removing a local record can be undone against the exact stored record (U01).
 UNDOABLE = {"favorites.remove": "favorites", "preferences.remove": "preferences"}
 # A manual enrollment may wait a few seconds for Cancel; scheduled writes are never delayed.
-DEFERRED_ACTIONS = {"registration.submit": 5000}
+DEFERRED_ACTIONS = {}
 TONE_ROLE = Qt.UserRole + 5
 LIVE_REFRESH_MS = 500
 # Internal bookkeeping fields shown elsewhere (context line, status column) or not useful to people.
@@ -238,10 +238,7 @@ class Field:
                       Switch("", tr("value.on", "On"), tr("value.off", "Off")))
             widget.setChecked(bool(initial))
         elif self.kind == "date":
-            widget = QDateEdit(QDate.fromString(initial, Qt.ISODate) if initial else QDate.currentDate())
-            widget.setDisplayFormat("yyyy-MM-dd")
-            widget.setCalendarPopup(True)
-            widget.setCalendarWidget(ThemedCalendar())
+            widget = CompactDateEdit(QDate.fromString(initial, Qt.ISODate) if initial else QDate.currentDate())
         elif self.kind == "dt":
             widget = DateTimeField(initial)
         else:

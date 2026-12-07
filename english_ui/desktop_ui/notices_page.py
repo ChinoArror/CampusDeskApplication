@@ -25,8 +25,8 @@ from .widgets import CheckBox, Switch, make_field, muted_label, styled_button
 class NoticesPage(ServicePage):
     def __init__(self, window):
         super().__init__(window, "notices", "Notices",
-                         "Notices from the sources you follow. Read state is kept on this computer; the original "
-                         "page opens only when you choose Open.", scroll=False)
+                         "Choose a source to browse its notices. Open original opens the selected notice in your browser.",
+                         scroll=False)
         self.settings_button = styled_button("Subscriptions", "settings", tooltip="Sources, rules and polling")
         self.settings_button.clicked.connect(self.edit_subscriptions)
         self.actions.insertWidget(0, self.settings_button)
@@ -56,7 +56,7 @@ class NoticesPage(ServicePage):
         self.source_list = QListWidget()
         self.source_list.setObjectName("picker")
         self.source_list.setAccessibleName("Notice sources")
-        self.source_list.itemChanged.connect(self._source_toggled)
+        self.source_list.currentItemChanged.connect(lambda item, _old: self._source_selected(item))
         left_layout.addWidget(self.source_list, 1)
         self.split.addWidget(left)
         middle = QWidget()
@@ -113,28 +113,33 @@ class NoticesPage(ServicePage):
         self.call("notices.sources", {}, done)
 
     def _show_sources(self):
+        selected = self.source_list.currentItem()
+        source_id = selected.data(Qt.UserRole) if selected else None
+        position = self.source_list.verticalScrollBar().value()
         self.source_list.blockSignals(True)
         self.source_list.clear()
         errors = {error["source_id"]: error["message"] for error in self.errors}
         for source in self.sources:
-            state = errors.get(source["id"]) or source.get("last_error") if source["enabled"] else None
-            subtitle = ("Not followed" if not source["enabled"] else
-                        f"Error: {state}" if state else
-                        f"Read {source['last_success_at'][11:16]} UTC" if source.get("last_success_at") else "Followed")
-            item = QListWidgetItem(f"{source['name']}\n{subtitle}")
+            state = errors.get(source["id"]) or source.get("last_error")
+            subtitle = (f"Error: {state}" if state else
+                        f"Read {source['last_success_at'][11:16]} UTC" if source.get("last_success_at") else "")
+            item = QListWidgetItem(source["name"] + (f"\n{subtitle}" if subtitle else ""))
             item.setData(Qt.UserRole, source["id"])
-            item.setFlags(item.flags() | Qt.ItemIsUserCheckable)
-            item.setCheckState(Qt.Checked if source["enabled"] else Qt.Unchecked)
+            item.setFlags(item.flags() & ~Qt.ItemIsUserCheckable)
             if state:
                 item.setForeground(QColor(Color.FULL))
                 item.setToolTip(state)
             self.source_list.addItem(item)
+            if source["id"] == source_id:
+                self.source_list.setCurrentItem(item)
+        if self.source_list.currentItem() is None and self.source_list.count():
+            self.source_list.setCurrentRow(0)
+        self.source_list.verticalScrollBar().setValue(position)
         self.source_list.blockSignals(False)
 
-    def _source_toggled(self, item):
-        enabled = [self.source_list.item(row).data(Qt.UserRole) for row in range(self.source_list.count())
-                   if self.source_list.item(row).checkState() == Qt.Checked]
-        self.save_subscriptions(enabled)
+    def _source_selected(self, item):
+        if item is not None:
+            self.load_feed()
 
     def save_subscriptions(self, enabled, rules=None, minutes=None, desktop=None):
         params = {"enabled": enabled,
@@ -152,10 +157,20 @@ class NoticesPage(ServicePage):
         self.window.request("notices.update_subscriptions", params, done)
 
     def load_feed(self):
-        params = {"from_date": iso_date(self.from_date), "keyword": self.search.text().strip(), "limit": 200}
+        source = self.source_list.currentItem()
+        self.items = []
+        self.rows = []
+        self._show_items()
+        if source is None:
+            self.count.setText("No notice sources available")
+            return
+        params = {"source_ids": [source.data(Qt.UserRole)], "from_date": iso_date(self.from_date),
+                  "keyword": self.search.text().strip(), "limit": 200}
+        self.count.setText("Loading notices…")
 
         def done(data, error):
             if error:
+                self.count.setText("Could not load this source. Choose Refresh to try again.")
                 return
             self.items = data["items"]
             self.rows = self.items
@@ -191,7 +206,9 @@ class NoticesPage(ServicePage):
             if notice["id"] == current:
                 self.items_list.setCurrentItem(entry)
         self.items_list.blockSignals(False)
-        self.count.setText(f"{len(shown)} of {len(self.items)} notices")
+        if shown and self.items_list.currentItem() is None:
+            self.items_list.setCurrentRow(0)
+        self.count.setText(f"{len(shown)} of {len(self.items)} notices" if shown else "No matching notices")
         self.show_detail(self.items_list.currentItem())
 
     def _notice(self, item):

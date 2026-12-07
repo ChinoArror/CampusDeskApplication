@@ -396,7 +396,7 @@ def paginate(rows: list[dict[str, Any]], params: dict[str, Any], *, total: int |
 class RegistrationService:
     def __init__(self, client: Callable[[], Any], store, account: Callable[[], tuple[str, str] | None], *,
                  clock: Callable[[], float] = time.time, server_page_size: int = SERVER_PAGE_SIZE,
-                 poll_interval: float = 0.35, sleep: Callable[[float], None] = time.sleep,
+                 poll_interval: float = 0.1, sleep: Callable[[float], None] = time.sleep,
                  notify: Callable[[str, str], None] | None = None):
         """`client` returns a bootstrapped selection client for the active account.
 
@@ -408,6 +408,12 @@ class RegistrationService:
         self.clock = clock
         self.server_page_size = server_page_size
         self.poll_interval = poll_interval
+        saved_poll = store.get("application", "settings", "config", "executor") if store is not None else None
+        if saved_poll is not None:
+            try:
+                self.poll_interval = max(10, min(5000, int(saved_poll["poll_interval_ms"]))) / 1000
+            except (KeyError, TypeError, ValueError):
+                pass
         self.sleep = sleep
         self.notify = notify or (lambda title, detail: None)
         self.client: Any = None
@@ -788,6 +794,13 @@ class RegistrationService:
 
     # ----- executor, activity and writes ----------------------------------
 
+    def set_poll_interval_ms(self, value: int) -> None:
+        if isinstance(value, bool) or not isinstance(value, int) or not 10 <= value <= 5000:
+            raise ValueError("Choose a polling interval from 10 to 5000 ms.")
+        if self.store is not None:
+            self.store.put("application", "settings", "config", "executor", {"poll_interval_ms": value})
+        self.poll_interval = value / 1000
+
     def executor(self, client, flow: str, listener=None) -> JournalingExecutor:
         journal = self.activity.event
 
@@ -795,7 +808,7 @@ class RegistrationService:
             journal(event)
             if listener is not None:
                 listener(event)
-        base = SelectionExecutor(client, poll_interval=self.poll_interval, sleep=self.sleep, progress=progress)
+        base = SelectionExecutor(client, poll_interval=lambda: self.poll_interval, sleep=self.sleep, progress=progress)
         return JournalingExecutor(base, self.writes, self.scope, flow)
 
     def activity_rows(self, params):

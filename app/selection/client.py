@@ -101,6 +101,12 @@ class SelectionClient:
             headers["token"] = self.token
         # A mutation must never be silently replayed by CommonLoginSession.
         lock = getattr(getattr(self.session, "backend", None), "login_lock", None)
+        # The executor holds the provider/student operation guards. Only this
+        # read may overlap its in-flight enrollment write; serializing its HTTP
+        # I/O behind login_lock would prevent status polling until write ack.
+        # Automatic authentication/replay remains disabled for both requests.
+        if path == "/elective/studentstatus.do":
+            lock = None
         with lock if lock is not None else nullcontext():
             response = self.session.request(method, API + path, headers=headers, timeout=20,
                                             _skip_auth_check=True, **kwargs)
